@@ -19,6 +19,8 @@ For example, a schema can require a field to contain a string. Checking a record
 
 RAMEN Core resolves references between model elements and checks the model's declarations. This includes imported models, inherited definitions, relationship restrictions, and annotation shapes.
 
+JSON Schema checks that node and data type names contain 1–40 Unicode code points. Core additionally checks identifier syntax and name conflicts.
+
 A RAMEN project must import the RAMEN reference model, either directly or through another model. The models it depends on must be available for these checks.
 
 ## Check recorded data
