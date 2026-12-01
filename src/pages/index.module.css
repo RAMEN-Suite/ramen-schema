@@ -88,7 +88,9 @@
   }
 
   .actions:focus-within {
-    animation: none;
+    /* Keep focused links visible while the entrance animation continues underneath. */
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

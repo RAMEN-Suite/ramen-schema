@@ -98,7 +98,9 @@
   }
 
   .card:focus-visible {
-    animation: none;
+    /* Reveal keyboard focus without cancelling and restarting the entrance animation. */
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
