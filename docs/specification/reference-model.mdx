@@ -23,12 +23,12 @@ The RAMEN reference model defines the shared node types and relationships that p
 
 The base types provide these properties. Project types inherit them and can add their own.
 
-| Property   | Available on              | Requirement                                                       |
-| ---------- | ------------------------- | ----------------------------------------------------------------- |
-| `uuid`     | All four base types       | One UUID that serves as the record's key.                         |
-| `label`    | `Collection` and `Entity` | One human-readable name.                                          |
-| `type`     | `Annotation`              | One name selecting a project-declared annotation shape.           |
-| `selector` | `Annotation`              | An optional object identifying the annotated part of the content. |
+| Property   | Available on              | Requirement                                                      |
+| ---------- | ------------------------- | ---------------------------------------------------------------- |
+| `uuid`     | All four base types       | One UUID that serves as the record's key.                        |
+| `label`    | `Collection` and `Entity` | One human-readable name.                                         |
+| `type`     | `Annotation`              | One name selecting a project-declared annotation shape.          |
+| `selector` | `Annotation`              | An optional object identifying the annotated part of the object. |
 
 Projects define content properties such as `text` or `url`; the base `Content` type does not prescribe them.
 
@@ -73,7 +73,7 @@ Constraints restrict the values a property accepts. For example, a project can r
 
 An **annotation shape** defines the additional properties and permitted connections for one kind of annotation. The annotation's `type` selects that shape; its `typeId` identifies the node type, such as the shared `Annotation` type.
 
-A **selector** identifies a part of the annotated content. RAMEN uses the selector pattern from the W3C Web Annotation Data Model. A `TextPositionSelector` with `start: 0` and `end: 5` selects “Gaius” at the start of “Gaius wrote.” The start is included and the end is excluded. [W3C selector definitions](https://www.w3.org/TR/annotation-model/#selectors).
+A **selector** identifies a part of the annotated object, such as a passage in a text or a region in an image. RAMEN uses the selector pattern from the W3C Web Annotation Data Model. A `TextPositionSelector` with `start: 0` and `end: 5` selects “Gaius” at the start of “Gaius wrote.” The start is included and the end is excluded. [W3C selector definitions](https://www.w3.org/TR/annotation-model/#selectors).
 
 <Figure
   id="fig:annotation-reference"
