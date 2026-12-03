@@ -21,6 +21,7 @@
 *.tgz binary
 *.7z binary
 *.pdf binary
+*.ttf binary
 *.woff binary
 *.woff2 binary
 

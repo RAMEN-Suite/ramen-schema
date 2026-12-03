@@ -57,7 +57,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'images/social-card.png',
+    image: 'images/social-card.jpg',
 
     metadata: [
       {
