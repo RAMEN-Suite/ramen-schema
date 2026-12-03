@@ -10,7 +10,13 @@ const config: Config = {
   headTags: [
     {
       tagName: 'link',
-      attributes: { rel: 'preload', href: '/fonts/RobotoFlex.woff2', as: 'font', type: 'font/woff2', crossorigin: 'anonymous' },
+      attributes: {
+        rel: 'preload',
+        href: '/fonts/RobotoFlex-Latin.woff',
+        as: 'font',
+        type: 'font/woff',
+        crossorigin: 'anonymous',
+      },
     },
   ],
 

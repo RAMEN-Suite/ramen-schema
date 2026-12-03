@@ -1,11 +1,21 @@
 @font-face {
   font-family: "Roboto Flex";
-  /* Keep the static URL aligned with the preload in docusaurus.config.ts. */
+  /* Latin subset with only the wght and opsz axes; keep the URL aligned with the preload in docusaurus.config.ts. */
   /* webpackIgnore: true */
-  src: url("/fonts/RobotoFlex.woff2") format("woff2");
+  src: url("/fonts/RobotoFlex-Latin.woff") format("woff");
   font-weight: 100 1000;
   font-style: normal;
   font-display: swap;
+}
+
+/* Metric-matched fallback so a late font swap does not shift the layout. */
+@font-face {
+  font-family: "Roboto Flex Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 100.3%;
+  ascent-override: 92.5%;
+  descent-override: 24.3%;
+  line-gap-override: 0%;
 }
 
 :root {
@@ -54,7 +64,8 @@
   --ifm-color-primary-lighter: #900815;
   --ifm-color-primary-lightest: #a20918;
 
-  --ifm-font-family-base: "Roboto Flex", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ifm-font-family-base:
+    "Roboto Flex", "Roboto Flex Fallback", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ifm-line-height-base: 1.5;
 
   --ifm-heading-font-weight: 750;
