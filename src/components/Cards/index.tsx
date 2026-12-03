@@ -15,14 +15,14 @@ const tools = [
     title: 'Annotate with Miso',
     description: 'Capture content, annotate passages and image regions, and link them to entities.',
     image: '/images/cards/card_miso.svg',
-    alt: 'A selected phrase in Miso is linked to the person Antje Brons',
+    alt: 'The Miso editor with a selected phrase, a menu of annotation types, and a panel linking the new annotation to Antje Brons',
     to: '/tools/miso',
   },
   {
     title: 'Publish with Shoyu',
     description: 'Publish an edition whose content, annotations, and connections readers can explore.',
     image: '/images/cards/card_shoyu.svg',
-    alt: 'A published letter in Shoyu with a linked person record and a graph of related records',
+    alt: 'A public edition website built with Shoyu, showing a person page with related letters and a graph of connected records',
     to: '/tools/shoyu',
   },
 ];

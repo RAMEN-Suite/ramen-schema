@@ -1,41 +1,94 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 600 400">
-  <title>Annotating a letter in Miso</title>
-  <desc>The address Frau Kommerzienrat is annotated as a person reference, corresponding to TEI rs type person, and linked to Antje Brons.</desc>
+  <title>Annotating a letter in the Miso editor</title>
+  <desc>In the Miso editor, the phrase Frau Kommerzienrat is selected. A menu offers the annotation types Person, Place and Comment, and a side panel links the new person annotation to Antje Brons.</desc>
   <defs>
     <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
       <circle cx="7" cy="7" r=".85" fill="#d9d9dd"/>
     </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b0d16" flood-opacity=".14"/>
+    </filter>
   </defs>
   <path fill="#f4f4f5" d="M0 0h600v400H0z"/>
   <path fill="url(#grid)" d="M0 0h600v400H0z"/>
 
   <g font-family="Roboto Flex, system-ui, sans-serif">
-    <rect x="30" y="54" width="540" height="292" rx="9" fill="#fff" stroke="#d9d9dd" stroke-width="1.5"/>
-    <path d="M30 101h540M367 101v245" stroke="#e4e4e7"/>
-    <text x="50" y="84" fill="#0b0d16" font-size="17" font-weight="700">Edition</text>
-    <text x="386" y="84" fill="#0b0d16" font-size="17" font-weight="700">Annotations</text>
+    <!-- Editor window -->
+    <rect x="26" y="34" width="548" height="332" rx="9" fill="#fff" stroke="#d9d9dd" stroke-width="1.5"/>
+    <path d="M35 34h530a9 9 0 0 1 9 9v27H26V43a9 9 0 0 1 9-9Z" fill="#f7f7f8"/>
+    <path d="M26 70h548M26 104h548M380 104v262" stroke="#e4e4e7"/>
+    <text x="44" y="58" fill="#7a0712" font-size="15" font-weight="750">Miso</text>
+    <text x="88" y="58" fill="#71717a" font-size="13">Letters / 1898-12-19</text>
+    <rect x="478" y="45" width="80" height="21" rx="10.5" fill="#edf3ee"/>
+    <text x="518" y="60" fill="#205135" font-size="12" font-weight="650" text-anchor="middle">Draft saved</text>
 
-    <g fill="#373843" font-size="16">
-      <text x="50" y="140" font-style="italic">Realanstalt am Donnersberg</text>
-      <text x="50" y="164">STATION MARNHEIM</text>
-      <text x="50" y="187">PFALZ.</text>
-      <text x="50" y="230">19. XII. 1898.</text>
-      <rect x="147" y="253" width="172" height="27" rx="4" fill="#faeeef" stroke="#b96068" stroke-width="1.4"/>
-      <text x="50" y="272">Hochgeehrte</text>
-      <text x="154" y="272" fill="#7a0712" font-weight="650">Frau Kommerzienrat!</text>
-      <text x="50" y="319">Als Sie gegen Ende des Jahres 1885 …</text>
+    <!-- Toolbar -->
+    <g font-size="15" font-weight="700" fill="#3f3f46" text-anchor="middle">
+      <text x="52" y="92">B</text>
+      <text x="78" y="92" font-style="italic" font-weight="500">I</text>
+      <text x="104" y="92" text-decoration="underline" font-weight="500">U</text>
+    </g>
+    <path d="M124 80v16" stroke="#e4e4e7"/>
+    <rect x="136" y="76" width="96" height="24" rx="5" fill="#7a0712"/>
+    <path d="M147 95l3-8 6-6 4 4-6 6Zm1 1h8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="166" y="93" fill="#fff" font-size="13" font-weight="650">Annotate</text>
+    <g fill="none" stroke="#52525b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M251 91l-3 3a3.5 3.5 0 0 1-5-5l3-3m4-1 3-3a3.5 3.5 0 0 1 5 5l-3 3m-7 0 5-5"/>
+      <path d="M276 82h16v11h-9l-4 4v-4h-3Z"/>
     </g>
 
-    <path d="M251 253v-9h132" fill="none" stroke="#b96068" stroke-width="1.5"/>
-    <circle cx="251" cy="253" r="3" fill="#7a0712"/>
-    <rect x="382" y="170" width="172" height="137" rx="7" fill="#fff" stroke="#98b29d" stroke-width="1.5"/>
-    <rect x="395" y="183" width="96" height="24" rx="4" fill="#edf3ee"/>
-    <text x="443" y="200" fill="#205135" font-size="14" font-weight="700" text-anchor="middle">person</text>
-    <text x="395" y="231" fill="#52525b" font-size="14" font-weight="650">Linked person</text>
-    <rect x="395" y="244" width="146" height="42" rx="5" fill="#f3f8fc" stroke="#cbdfed"/>
-    <circle cx="410" cy="265" r="3" fill="#5592bf"/>
-    <text x="421" y="270" fill="#0b0d16" font-size="15" font-weight="650">Antje Brons</text>
+    <!-- Text with line numbers -->
+    <g fill="#a1a1aa" font-size="12" text-anchor="end">
+      <text x="50" y="138">1</text>
+      <text x="50" y="164">2</text>
+      <text x="50" y="190">3</text>
+      <text x="50" y="230">4</text>
+      <text x="50" y="256">5</text>
+    </g>
+    <g fill="#27272a" font-family="Georgia, serif" font-size="15">
+      <text x="62" y="138" font-style="italic">Realanstalt am Donnersberg</text>
+      <text x="62" y="164">STATION MARNHEIM, PFALZ.</text>
+      <text x="62" y="190">19. XII. 1898.</text>
+      <rect x="148" y="215" width="146" height="22" fill="#cfe1f7"/>
+      <text x="62" y="230" textLength="82" lengthAdjust="spacingAndGlyphs">Hochgeehrte</text>
+      <text x="151" y="230" fill="#0b0d16" textLength="140" lengthAdjust="spacingAndGlyphs">Frau Kommerzienrat!</text>
+      <text x="62" y="256" textLength="248" lengthAdjust="spacingAndGlyphs">Als Sie gegen Ende des Jahres 1885 …</text>
+    </g>
+    <!-- Selection handles and caret -->
+    <g fill="#3a7bd5">
+      <path d="M148 213v26" stroke="#3a7bd5" stroke-width="1.5"/>
+      <circle cx="148" cy="211" r="3.5"/>
+      <path d="M294 213v26" stroke="#3a7bd5" stroke-width="1.5"/>
+      <circle cx="294" cy="241" r="3.5"/>
+    </g>
+
+    <!-- Annotation type menu -->
+    <g filter="url(#shadow)">
+      <rect x="168" y="250" width="150" height="104" rx="7" fill="#fff" stroke="#e4e4e7"/>
+    </g>
+    <text x="180" y="270" fill="#71717a" font-size="11" font-weight="650" letter-spacing=".06em">ANNOTATE AS</text>
+    <rect x="174" y="278" width="138" height="24" rx="5" fill="#faeeef"/>
+    <circle cx="188" cy="290" r="4" fill="#b96068"/>
+    <text x="200" y="295" fill="#7a0712" font-size="14" font-weight="650">Person</text>
+    <circle cx="188" cy="314" r="4" fill="#8ead7e"/>
+    <text x="200" y="319" fill="#27272a" font-size="14">Place</text>
+    <circle cx="188" cy="338" r="4" fill="#9d8ec1"/>
+    <text x="200" y="343" fill="#27272a" font-size="14">Comment</text>
+
+    <!-- Annotation side panel -->
+    <text x="398" y="132" fill="#0b0d16" font-size="15" font-weight="700">New annotation</text>
+    <text x="398" y="160" fill="#71717a" font-size="12" font-weight="650">Type</text>
+    <rect x="398" y="168" width="158" height="28" rx="5" fill="#faeeef" stroke="#e9cfd2"/>
+    <circle cx="412" cy="182" r="4" fill="#b96068"/>
+    <text x="424" y="187" fill="#7a0712" font-size="14" font-weight="650">Person</text>
+    <text x="398" y="222" fill="#71717a" font-size="12" font-weight="650">Refers to</text>
+    <rect x="398" y="230" width="158" height="28" rx="5" fill="#fff" stroke="#3a7bd5" stroke-width="1.5"/>
+    <text x="408" y="249" fill="#0b0d16" font-size="14">Antje Brons</text>
+    <g fill="none" stroke="#71717a" stroke-width="1.5" stroke-linecap="round"><circle cx="537" cy="243" r="5"/><path d="M541 247l4 4"/></g>
+    <text x="398" y="284" fill="#71717a" font-size="12" font-weight="650">Note</text>
+    <rect x="398" y="292" width="158" height="38" rx="5" fill="#fafafa" stroke="#e4e4e7"/>
+    <path d="M408 306h110M408 318h70" stroke="#e4e4e7" stroke-width="5" stroke-linecap="round"/>
   </g>
 
-  <path d="M308 270l4 27 7-8 6 11 5-3-6-11 10-1Z" fill="#0b0d16" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M272 286l4 27 7-8 6 11 5-3-6-11 10-1Z" fill="#0b0d16" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
 </svg>

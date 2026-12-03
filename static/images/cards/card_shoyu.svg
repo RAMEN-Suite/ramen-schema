@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 600 400">
-  <title>A published digital edition in Shoyu</title>
-  <desc>The published Antje Brons correspondence shows a letter, a linked person and a graph of related records.</desc>
+  <title>Exploring a published edition in Shoyu</title>
+  <desc>A public edition website built with Shoyu shows the person page of Antje Brons with the letters that mention her, a timeline and a graph of connected letters, people and places.</desc>
   <defs>
     <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
       <circle cx="7" cy="7" r=".85" fill="#d9d9dd"/>
@@ -10,44 +10,70 @@
   <path fill="url(#grid)" d="M0 0h600v400H0z"/>
 
   <g font-family="Roboto Flex, system-ui, sans-serif">
-    <rect x="28" y="46" width="544" height="306" rx="9" fill="#fff" stroke="#d9d9dd" stroke-width="1.5"/>
-    <path d="M37 46h526a9 9 0 0 1 9 9v31H28V55a9 9 0 0 1 9-9Z" fill="#edeef0"/>
-    <g fill="#999aa2">
-      <circle cx="45" cy="66" r="3"/>
-      <circle cx="57" cy="66" r="3"/>
-      <circle cx="69" cy="66" r="3"/>
+    <!-- Browser frame -->
+    <rect x="26" y="34" width="548" height="332" rx="9" fill="#fff" stroke="#d9d9dd" stroke-width="1.5"/>
+    <path d="M35 34h530a9 9 0 0 1 9 9v25H26V43a9 9 0 0 1 9-9Z" fill="#edeef0"/>
+    <g fill="#b4b5bc">
+      <circle cx="43" cy="51" r="3"/>
+      <circle cx="54" cy="51" r="3"/>
+      <circle cx="65" cy="51" r="3"/>
     </g>
-    <rect x="93" y="55" width="385" height="23" rx="5" fill="#fff"/>
-    <text x="285" y="71" fill="#52525b" font-size="13" text-anchor="middle">Digital edition / Correspondence / Letter</text>
+    <rect x="160" y="41" width="280" height="20" rx="5" fill="#fff"/>
+    <text x="300" y="55" fill="#71717a" font-size="12" text-anchor="middle">your-edition.org/people/antje-brons</text>
 
-    <rect x="28" y="86" width="544" height="49" fill="#451624"/>
-    <text x="48" y="116" fill="#fff" font-size="18" font-weight="700">Antje Brons correspondence</text>
-    <text x="550" y="115" fill="#f2dfe1" font-size="13" font-weight="650" text-anchor="end">Published edition</text>
+    <!-- Site header -->
+    <rect x="26" y="68" width="548" height="40" fill="#451624"/>
+    <text x="44" y="94" fill="#fff" font-family="Georgia, serif" font-size="17">Brons Correspondence</text>
+    <g fill="#f2dfe1" font-size="13" font-weight="650">
+      <text x="380" y="93">Letters</text>
+      <text x="436" y="93">People</text>
+      <text x="490" y="93">Places</text>
+    </g>
+    <path d="M436 99h40" stroke="#fff" stroke-width="2"/>
 
-    <g fill="#24242b">
-      <text x="51" y="173" font-size="15" font-weight="650">Letter · 19 December 1898</text>
-      <g font-family="Georgia, serif" font-size="16">
-        <text x="51" y="211" font-style="italic">Realanstalt am Donnersberg</text>
-        <text x="51" y="235">STATION MARNHEIM</text>
-        <rect x="140" y="254" width="164" height="25" rx="4" fill="#faeeef"/>
-        <text x="51" y="272">Hochgeehrte</text>
-        <text x="146" y="272" fill="#7a0712" text-decoration="underline">Frau Kommerzienrat!</text>
-        <text x="51" y="310">Als Sie gegen Ende des Jahres 1885 …</text>
-      </g>
+    <!-- Person page -->
+    <text x="46" y="134" fill="#7a0712" font-size="11" font-weight="700" letter-spacing=".08em">PERSON</text>
+    <text x="46" y="162" fill="#0b0d16" font-family="Georgia, serif" font-size="26">Antje Brons</text>
+    <path d="M46 180h220M46 194h180" stroke="#e4e4e7" stroke-width="6" stroke-linecap="round"/>
+
+    <text x="46" y="226" fill="#3f3f46" font-size="12" font-weight="700">Mentioned in</text>
+    <g font-size="13">
+      <rect x="46" y="234" width="236" height="30" rx="5" fill="#faeeef"/>
+      <path d="M56 241h10l4 4v12H56Z" fill="#fff" stroke="#b96068" stroke-width="1.2"/>
+      <text x="78" y="254" fill="#7a0712" font-weight="650">Letter · 19 December 1898</text>
+      <rect x="46" y="270" width="236" height="30" rx="5" fill="#fafafa" stroke="#ececee"/>
+      <path d="M56 277h10l4 4v12H56Z" fill="#fff" stroke="#a1a1aa" stroke-width="1.2"/>
+      <path d="M78 285h120" stroke="#d9d9dd" stroke-width="6" stroke-linecap="round"/>
+      <rect x="46" y="306" width="236" height="30" rx="5" fill="#fafafa" stroke="#ececee"/>
+      <path d="M56 313h10l4 4v12H56Z" fill="#fff" stroke="#a1a1aa" stroke-width="1.2"/>
+      <path d="M78 321h96" stroke="#d9d9dd" stroke-width="6" stroke-linecap="round"/>
     </g>
 
-    <path d="M388 171l55 21 55-25m-55 25 39 39" fill="none" stroke="#9394a0" stroke-width="1.5"/>
-    <circle cx="388" cy="171" r="12" fill="#e8f0e5" stroke="#8ead7e"/>
-    <circle cx="443" cy="192" r="15" fill="#eeebf8" stroke="#9d8ec1"/>
-    <circle cx="498" cy="167" r="10" fill="#f3f8fc" stroke="#78aace"/>
-    <circle cx="482" cy="231" r="17" fill="#faeeef" stroke="#b96068" stroke-width="1.5"/>
-    <path d="M304 266h61" stroke="#b96068" stroke-width="1.5" stroke-dasharray="4 3"/>
-    <rect x="365" y="237" width="183" height="82" rx="7" fill="#fff" stroke="#d9d9dd"/>
-    <text x="380" y="262" fill="#7a0712" font-size="13" font-weight="700">Person</text>
-    <text x="380" y="288" fill="#0b0d16" font-size="17" font-weight="700">Antje Brons</text>
-    <g fill="none" stroke="#7a0712" stroke-width="1.5" stroke-linecap="round">
-      <circle cx="512" cy="277" r="3.5"/>
-      <path d="M505 289v-1a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v1"/>
+    <!-- Graph panel -->
+    <rect x="306" y="122" width="250" height="184" rx="7" fill="#fbfbfb" stroke="#ececee"/>
+    <g fill="none" stroke="#a1a1aa" stroke-width="1.4">
+      <path d="M431 210 370 160M431 210 500 150M431 210 520 230M431 210 360 260M431 210 455 278M500 150 520 230M370 160 340 205"/>
     </g>
+    <circle cx="370" cy="160" r="12" fill="#faeeef" stroke="#b96068"/>
+    <circle cx="500" cy="150" r="10" fill="#fff" stroke="#a1a1aa"/>
+    <circle cx="520" cy="230" r="13" fill="#e8f0e5" stroke="#8ead7e"/>
+    <circle cx="360" cy="260" r="10" fill="#eeebf8" stroke="#9d8ec1"/>
+    <circle cx="455" cy="278" r="9" fill="#fff" stroke="#a1a1aa"/>
+    <circle cx="340" cy="205" r="8" fill="#e8f0e5" stroke="#8ead7e"/>
+    <circle cx="431" cy="210" r="22" fill="#7a0712"/>
+    <text x="431" y="248" fill="#0b0d16" font-size="12" font-weight="700" text-anchor="middle" stroke="#fbfbfb" stroke-width="4" paint-order="stroke">Antje Brons</text>
+    <g fill="#fff" stroke="none">
+      <circle cx="431" cy="203" r="5"/>
+      <path d="M421 220v-2a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v2Z"/>
+    </g>
+    <g font-size="12" fill="#52525b">
+      <circle cx="312" cy="326" r="4" fill="#b96068"/>
+      <text x="320" y="330">Letters</text>
+      <circle cx="378" cy="326" r="4" fill="#8ead7e"/>
+      <text x="386" y="330">Places</text>
+      <circle cx="440" cy="326" r="4" fill="#9d8ec1"/>
+      <text x="448" y="330">People</text>
+    </g>
+
   </g>
 </svg>
