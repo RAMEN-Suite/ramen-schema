@@ -68,9 +68,11 @@
   background: var(--ramen-surface);
 }
 
-.actions :global(.button--secondary):hover {
-  color: var(--ramen-red);
-  background: var(--ramen-selection);
+@media (hover: hover) {
+  .actions :global(.button--secondary):hover {
+    color: var(--ramen-red);
+    background: var(--ramen-selection);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

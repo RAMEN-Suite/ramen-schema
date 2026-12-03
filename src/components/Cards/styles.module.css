@@ -32,9 +32,11 @@
   text-decoration: none;
 }
 
-.card:hover {
-  border-color: var(--ramen-border-strong);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--ramen-border-strong);
+    transform: translateY(-2px);
+  }
 }
 
 .card:focus-visible {
