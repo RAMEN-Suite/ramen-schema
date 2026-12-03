@@ -426,25 +426,21 @@ async function synchroniseArchive(options: ExportOptions, archive: ArchiveState,
 }
 
 function createCatalog(coreVersion: string, current: CurrentSpecifications, archive: ArchiveState): SpecificationCatalog {
-  const schemas: readonly SchemaDownload[] = current.schemas.map(
-    (schema: CurrentSchema): SchemaDownload => ({
-      filename: schema.filename,
-      id: schema.id,
-      path: schema.path,
-      title: schema.title,
-    }),
-  );
+  const schemas: readonly SchemaDownload[] = current.schemas.map((schema: CurrentSchema): SchemaDownload => ({
+    filename: schema.filename,
+    id: schema.id,
+    path: schema.path,
+    title: schema.title,
+  }));
   const archivedResources: readonly ArchivedDownload[] = archive.manifest.resources
     .filter((resource: ArchivedResource): boolean => !current.paths.has(resource.path))
     .sort((left: ArchivedResource, right: ArchivedResource): number => left.path.localeCompare(right.path))
-    .map(
-      (resource: ArchivedResource): ArchivedDownload => ({
-        id: resource.id,
-        path: resource.path,
-        title: resource.title,
-        kind: resource.kind,
-      }),
-    );
+    .map((resource: ArchivedResource): ArchivedDownload => ({
+      id: resource.id,
+      path: resource.path,
+      title: resource.title,
+      kind: resource.kind,
+    }));
 
   return { coreVersion, referenceModel: current.referenceModelPath, schemas, archivedResources };
 }
@@ -511,12 +507,10 @@ async function readCoreSpecifications(): Promise<CoreSpecifications> {
     .map((entry: Dirent): string => entry.name)
     .sort();
   const schemas: readonly SchemaFile[] = await Promise.all(
-    filenames.map(
-      async (filename: string): Promise<SchemaFile> => ({
-        filename,
-        contents: await readFile(join(directory, filename)),
-      }),
-    ),
+    filenames.map(async (filename: string): Promise<SchemaFile> => ({
+      filename,
+      contents: await readFile(join(directory, filename)),
+    })),
   );
 
   return { coreVersion, schemas };
