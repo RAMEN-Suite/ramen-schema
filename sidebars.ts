@@ -25,34 +25,35 @@ const sidebars: SidebarsConfig = {
         'specification/example',
       ],
     },
-    {
-      type: 'category',
-      label: 'Tools',
-      link: {
-        type: 'generated-index',
-        slug: '/tools',
-        description: 'Tools for modelling, capturing, linking, and publishing RAMEN data.',
-      },
-      items: [
-        {
-          type: 'category',
-          label: 'Nori',
-          link: { type: 'doc', id: 'tools/nori/index' },
-          items: [
-            'tools/nori/create-project',
-            'tools/nori/node-types',
-            'tools/nori/properties',
-            'tools/nori/relationships',
-            'tools/nori/annotation-types',
-            'tools/nori/check-and-export',
-          ],
-        },
-        'tools/miso',
-        'tools/shoyu',
-      ],
-    },
     'examples',
     'publications',
+  ],
+  // The tools get their own sidebar, so each guide starts at the top level instead of under a Tools category.
+  toolsSidebar: [
+    { type: 'doc', id: 'tools/index', label: 'Overview' },
+    {
+      type: 'category',
+      label: 'Nori – Project Modelling',
+      link: { type: 'doc', id: 'tools/nori/index' },
+      collapsed: false,
+      items: [
+        'tools/nori/create-project',
+        'tools/nori/node-types',
+        'tools/nori/properties',
+        'tools/nori/data-types',
+        'tools/nori/relationships',
+        'tools/nori/annotation-types',
+        'tools/nori/check-and-export',
+        {
+          type: 'category',
+          label: 'Advanced',
+          collapsed: false,
+          items: ['tools/nori/advanced/model-levels', 'tools/nori/advanced/reuse', 'tools/nori/advanced/ai-assistance'],
+        },
+      ],
+    },
+    'tools/miso',
+    'tools/shoyu',
   ],
 };
 

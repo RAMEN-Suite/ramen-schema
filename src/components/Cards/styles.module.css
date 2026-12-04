@@ -2,6 +2,21 @@
   padding: 0 0 clamp(3rem, 6vw, 5rem);
 }
 
+.docCards {
+  margin: 2rem 0;
+}
+
+/* Inside docs content, keep the link and heading styles of `.markdown` off the cards. */
+.docCards .card {
+  font-weight: 400;
+}
+
+.docCards .title {
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -97,6 +112,11 @@
 
   .card:nth-child(3) {
     animation-delay: 860ms;
+  }
+
+  .docCards .card {
+    /* Docs pages show the cards at once instead of after the home page hero. */
+    animation: none;
   }
 
   .card:focus-visible {

@@ -10,7 +10,7 @@ import Figure, { FigRef } from '@site/src/components/Figure';
 
 The _Reusable Abstraction Model for Editorial Needs_ (RAMEN) helps scholarly projects structure and connect their data. Projects adapt its shared model to their sources and research questions. [Tools](/tools) can then use the same definitions to capture, annotate, and publish data.
 
-For example, a correspondence edition can organise a letter and its transcription, annotate a name in the text, and link that occurrence to a person. The same person can then be linked to mentions in other letters.
+For example, a correspondence project can organise a letter and its transcription, annotate a name in the text, and link that occurrence to a person. The same person can then be linked to mentions in other letters.
 
 ## A Shared Conceptual Model
 
@@ -48,7 +48,7 @@ The four node types support three overlapping areas of editorial work:
 
 ## Project-Specific Refinement
 
-A **project model** defines the types of objects a project records. A correspondence edition might need `Letter`, `Witness` (a surviving copy of a letter), `Text`, `Person`, and `Place`.
+A **project model** defines the types of objects a project records. A correspondence project might need `Letter`, `Witness` (a surviving copy of a letter), `Text`, `Person`, and `Place`.
 
 **Refinement** gives a RAMEN base type a more specific project role. For example, `Letter` refines `Collection` and inherits its properties. Tools can recognise it as a collection and also use the properties and rules defined for letters.
 
@@ -76,7 +76,7 @@ The model defines the rules; **recorded data** contains the individual letters, 
 
 ## Working with Existing Standards
 
-Projects can retain established formats such as TEI for text encoding or reference images made available through IIIF. RAMEN describes how this content is organised, annotated, and connected to other objects in the edition. The [content examples](/concepts/content#using-teixml-and-ramen) show one way to map TEI-encoded names to annotations and entities.
+Projects can retain established formats such as TEI for text encoding or reference images made available through IIIF. RAMEN describes how this content is organised, annotated, and connected to other objects in the project. The [content examples](/concepts/content#using-teixml-and-ramen) show one way to map TEI-encoded names to annotations and entities.
 
 A paragraph or table can remain encoded within a document. A separate node is useful when the project needs to link to it or describe, validate, or publish it as an object in its own right.
 

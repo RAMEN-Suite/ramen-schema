@@ -1,6 +1,6 @@
 ---
 title: Why RAMEN?
-description: Why editions need a shared model and how RAMEN supports project-specific choices.
+description: Why scholarly projects need a shared model and how RAMEN supports project-specific choices.
 slug: /concepts/why-ramen
 ---
 
@@ -8,7 +8,7 @@ import Figure from '@site/src/components/Figure';
 
 # Why RAMEN?
 
-Digital scholarly editions work with different sources and research questions. Their data models need to reflect these differences. When tools depend on one project's model, however, reusing them in another edition can require substantial changes.
+Scholarly projects, such as digital editions, work with different sources and research questions. Their data models need to reflect these differences. When tools depend on one project's model, however, reusing them in another project can require substantial changes.
 
 RAMEN provides a shared reference model that projects refine for their material. It distinguishes content, collections, annotations, and entities. Projects define their own types, properties, and permitted connections within this structure.
 
@@ -30,9 +30,9 @@ This provides a basis for reuse; it does not by itself make every tool compatibl
 
 ## Recording Statements as Annotations
 
-An identification can depend on a source, remain uncertain, or be disputed. RAMEN represents such statements as annotation nodes. Projects can give them properties for evidence or certainty, and editors can attach further annotations to them. A comment can therefore question an identification while preserving the original statement.
+An identification can depend on a source, remain uncertain, or be disputed. RAMEN represents such statements as annotation nodes. Projects can give them properties for evidence or certainty, and researchers can attach further annotations to them. A comment can therefore question an identification while preserving the original statement.
 
-Annotations remain separate from the content they describe. Several annotations can refer to the same or overlapping passages. This lets editors record different interpretations without changing the source text. See [Modelling Knowledge](/concepts/knowledge#commenting-on-statements).
+Annotations remain separate from the content they describe. Several annotations can refer to the same or overlapping passages. This lets researchers record different interpretations without changing the source text. See [Modelling Knowledge](/concepts/knowledge#commenting-on-statements).
 
 ## Scope
 
@@ -44,6 +44,6 @@ RAMEN specifies models and exchange formats. Storage, interfaces, and editorial 
 
 AI tools can suggest transcriptions, name annotations, or identifications. In RAMEN, such suggestions are stored like any other record and must fit the project model. Validation checks that fit; it does not establish whether a reading or identification is correct.
 
-Because a suggestion is an annotation, editors can review, comment on, or reject it while the original suggestion stays visible. Projects can declare [provenance properties](/concepts/related-standards#provenance) to record which software created a suggestion and when. Whether to store confidence values is a project choice.
+Because a suggestion is an annotation, researchers can review, comment on, or reject it while the original suggestion stays visible. Projects can declare [provenance properties](/concepts/related-standards#provenance) to record which software created a suggestion and when. Whether to store confidence values is a project choice.
 
 A suggested passage must also match the text it points to. Tools compute its position against the exact version of the text, as described in [Editing Annotated Content](/concepts/content#editing-annotated-content). Applications can then retrieve and cite the connected passages, but whether they support an answer still requires review.

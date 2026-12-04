@@ -27,10 +27,15 @@ const tools = [
   },
 ];
 
-export default function Cards(): ReactNode {
+type CardsProps = {
+  /** Renders the cards inside a docs page instead of the full-width home page section. */
+  inDocs?: boolean;
+};
+
+export default function Cards({ inDocs = false }: CardsProps): ReactNode {
   return (
-    <section className={styles.cards} aria-label="RAMEN tools">
-      <div className={`container ${styles.grid}`}>
+    <section className={inDocs ? styles.docCards : styles.cards} aria-label="RAMEN tools">
+      <div className={inDocs ? styles.grid : `container ${styles.grid}`}>
         {tools.map(({ title, description, image, alt, to }) => (
           <Link className={styles.card} to={to} key={title}>
             <div className={styles.imageWrap}>

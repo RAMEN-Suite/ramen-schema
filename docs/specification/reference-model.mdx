@@ -63,7 +63,7 @@ Properties describe individual objects. A property definition specifies its name
 | Key        | A required, single value that uniquely identifies a record within the declaring type and its refinements in the validated graph. |
 | Constraint | An additional rule, such as a pattern or a date format.                                                                          |
 
-The reference model also provides string-based data types with predefined constraints, including `URI` for absolute URIs and `DateTime` for dates and times with a timezone. Projects can use these types without declaring them again.
+The reference model also provides string-based data types with predefined constraints: `UUID`, `Date` for calendar dates such as `1898-12-19`, `DateTime` for dates and times with a timezone, `URI` for absolute URIs, and `Email`. Projects can use these types without declaring them again, or declare [their own](#project-data-types).
 
 Bounds are written as `lowerBound` and `upperBound`. A required single value uses `1` and `1`; an optional single value uses `0` and `1`. An upper bound of `-1` sets no maximum; the lower bound still applies.
 
@@ -88,6 +88,40 @@ A regular expression matches anywhere in the value unless it is anchored with `^
 ```
 
 Tools can register further rule languages with RAMEN Core. Data stored with such rules can only be fully validated where the same languages are available. See [validation](/specification/validation#property-values) for how these rules are applied.
+
+## Project data types
+
+A project can declare its own data types for values that several properties share. A data type names a `baseType`, one of `String`, `Boolean`, `Integer`, `Float`, or `Object`, and can add constraints, a list of permitted values, or both. Every property that uses the type then applies these rules, in addition to the property's own constraints.
+
+A shelfmark type, for example, accepts only values such as `BR-0042`:
+
+```json
+{
+  "kind": "DataType",
+  "id": "shelfmark",
+  "name": "Shelfmark",
+  "baseType": "String",
+  "constraints": [{ "id": "shelfmark-pattern", "name": "Shelfmark pattern", "language": "regex", "expression": "^BR-[0-9]{4}$" }]
+}
+```
+
+**Literals** list the permitted values of a type. Each literal has a `name` and the value stored in the data: `literal` for a `String` type, or a numeric `value` for an `Integer` or `Float` type. Without `literal`, a `String` literal stores its `name`. A recorded value must match one of the literals; names and stored values must be unique within the type.
+
+```json
+{
+  "kind": "DataType",
+  "id": "letter-kind",
+  "name": "LetterKind",
+  "baseType": "String",
+  "literals": [
+    { "id": "letter", "name": "Letter", "literal": "letter" },
+    { "id": "postcard", "name": "Postcard", "literal": "postcard" },
+    { "id": "telegram", "name": "Telegram", "literal": "telegram" }
+  ]
+}
+```
+
+A literal can carry its own constraints, which apply only to values matching it. Project data types appear in the model's `classifiers` next to its node types. [Nori](/tools/nori/data-types) creates them under **Data types**.
 
 ## Annotation shapes and selectors
 
