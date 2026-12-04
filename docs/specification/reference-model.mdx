@@ -42,7 +42,7 @@ Relationship direction matters. Read each example from the source on the left to
 | `HAS_ANNOTATION` | Attaches an annotation to an object.                | A `Text` has an `Annotation`.         |
 | `REFERS_TO`      | Connects an annotation to the object it refers to.  | An `Annotation` refers to a `Person`. |
 
-All four base types can have annotations through `HAS_ANNOTATION`. An annotation can `REFERS_TO` a collection, content item, or entity. A project explicitly declares which relationships its types may use.
+All four base types can have annotations through `HAS_ANNOTATION`. An annotation can `REFERS_TO` a collection, content item, or entity. A project explicitly declares which relationships its types may use: each project relationship refines one of these three and names a source type and a target type.
 
 ## Refining the model for a project
 
@@ -67,13 +67,35 @@ The reference model also provides string-based data types with predefined constr
 
 Bounds are written as `lowerBound` and `upperBound`. A required single value uses `1` and `1`; an optional single value uses `0` and `1`. An upper bound of `-1` sets no maximum; the lower bound still applies.
 
-Constraints restrict the values a property accepts. For example, a project can require a non-empty title, an identifier matching a pattern, or a score between `0` and `1`. See [validation](/specification/validation#property-values) for examples and the [Core constraint guide](https://ramen-suite.github.io/ramen-core/guides/rmf/constraint-languages.html) for supported rule languages.
+Constraints restrict the values a property accepts. For example, a project can require a non-empty title, an identifier matching a pattern, or a score between `0` and `1`. Each constraint names a rule `language` and an `expression`:
+
+| Language      | Expression                                             | Example                                            |
+| ------------- | ------------------------------------------------------ | -------------------------------------------------- |
+| `format`      | One of `uri`, `uuid`, `date`, `date-time`, or `email`. | `"date"` accepts `1898-12-19`.                     |
+| `regex`       | A regular expression tested against a string value.    | `"\\S"` requires at least one non-space character. |
+| `json-schema` | A JSON Schema object applied to the value.             | `{ "minimum": 0, "maximum": 1 }` limits a score.   |
+
+A regular expression matches anywhere in the value unless it is anchored with `^` and `$`; `^[A-Z]{2}[0-9]+$` therefore checks the whole value. A constraint can also carry a `message` shown when the rule fails and a `severity`. The default severity `error` makes validation fail; `warn` and `info` report the finding without failing.
+
+```json
+{
+  "id": "letter-title-not-blank",
+  "name": "Title not blank",
+  "language": "regex",
+  "expression": "\\S",
+  "message": "The title must not be blank."
+}
+```
+
+Tools can register further rule languages with RAMEN Core. Data stored with such rules can only be fully validated where the same languages are available. See [validation](/specification/validation#property-values) for how these rules are applied.
 
 ## Annotation shapes and selectors
 
-An **annotation shape** defines the additional properties and permitted connections for one kind of annotation. The annotation's `type` selects that shape; its `typeId` identifies the node type, such as the shared `Annotation` type.
+An **annotation shape** defines the additional properties and permitted connections for one kind of annotation. In recorded data, an annotation's `type` property selects its shape, while its `typeId` names its node type, such as the shared `Annotation` type.
 
-A **selector** identifies a part of the annotated object, such as a passage in a text or a region in an image. RAMEN uses the selector pattern from the W3C Web Annotation Data Model. A `TextPositionSelector` with `start: 0` and `end: 5` selects “Gaius” at the start of “Gaius wrote.” The start is included and the end is excluded. [W3C selector definitions](https://www.w3.org/TR/annotation-model/#selectors).
+A shape lists every relationship its annotations may use, each with a direction and bounds. A `persName` shape, for example, can require one incoming `HAS_ANNOTATION` from a text and one outgoing `REFERS_TO` to a person. Relationships the shape does not list are not allowed for that kind of annotation, and shape bounds cannot widen the bounds of the relationship itself. The [worked example](/specification/example#the-annotation-shape) shows a complete shape.
+
+A **selector** identifies a part of the annotated object, such as a passage in a text or a region in an image. RAMEN uses the selector pattern from the W3C Web Annotation Data Model. A `TextPositionSelector` with `start: 0` and `end: 5` selects “Gaius” at the start of “Gaius wrote.” The start is included and the end is excluded.
 
 <Figure
   id="fig:annotation-reference"
@@ -85,7 +107,14 @@ A **selector** identifies a part of the annotated object, such as a passage in a
   minWidth={600}
 />
 
-A selector object must declare a non-empty `type`. Core checks this requirement; the consuming tool checks and interprets selector-specific fields such as `start` and `end`. Project constraints can add further checks. See the Core guides for [annotation shapes](https://ramen-suite.github.io/ramen-core/guides/ramen/annotations.html) and [selectors](https://ramen-suite.github.io/ramen-core/guides/ramen/selectors.html).
+A selector object must declare a non-empty `type`. Core checks only this requirement. The consuming tool checks and interprets selector-specific fields such as `start` and `end`, and whether the selection fits the content. Project constraints can add further checks, for example a `json-schema` constraint requiring `start` and `end` to be non-negative integers.
+
+| Selector               | Fields                | Locates                                      |
+| ---------------------- | --------------------- | -------------------------------------------- |
+| `TextPositionSelector` | `start`, `end`        | A text range by character positions.         |
+| `FragmentSelector`     | `value`, `conformsTo` | An image region such as `xywh=50,40,120,90`. |
+
+Projects can use other selector types if their tools support them.
 
 ## Model metadata
 
@@ -103,7 +132,7 @@ For example, a shared correspondence model can refine `Collection` into `Letter`
 
 A project model defines which node types may be connected and how many connections are allowed. These limits are called **cardinalities**. For example, a project can define `Witness` as a refinement of `Collection` and require each witness to be part of exactly one `Letter`.
 
-Each end of a relationship has its own bounds. For `Witness PART_OF Letter`, `to.bounds` counts letters per witness, while `from.bounds` counts witnesses per letter. Requiring one letter per witness does not limit how many witnesses a letter can have.
+Each end of a relationship has its own bounds. Read the bounds at one end as “how many records at this end for one record at the other end”. For `Witness PART_OF Letter`, `to.bounds` counts letters per witness, while `from.bounds` counts witnesses per letter. Requiring one letter per witness does not limit how many witnesses a letter can have.
 
 <Figure
   id="fig:relationship-bounds"
@@ -117,8 +146,17 @@ Each end of a relationship has its own bounds. For `Witness PART_OF Letter`, `to
 
 Inherited relationship definitions can be refined and their bounds narrowed. See [validation](/specification/validation) for how these rules are checked.
 
+## Ordering members
+
+`PART_OF` records membership, not sequence. To record an order, a project attaches an ordering annotation to the collection and declares the properties it needs. Two patterns are common:
+
+- **One list:** the annotation refers to all members and stores their record IDs in a declared `sequence` property, for example `["witness-record-a1", "witness-record-b1"]`.
+- **One position per member:** one annotation per member refers to that member and stores a declared numeric `position`, such as `1` or `2`.
+
+The order belongs to that collection; the same object can have a different position elsewhere. RAMEN assigns no built-in meaning to `sequence`, `position`, or a property called `sort`. Tools interpret these values and check membership, duplicate positions, and missing entries as the project requires.
+
+A tool can also keep a `NEXT` chain between members internally. `NEXT` is not a RAMEN relationship, so such links stay outside the data passed to Core, and the tool checks the chain for cycles, branches, or missing members itself. For exchange as RAMEN data, use a declared ordering annotation.
+
 ## Download and use the reference model
 
-The <a href={specification.referenceModel}>RAMEN reference model JSON file</a> contains the machine-readable definitions. RAMEN Core exports the same model as `RAMEN_MODEL` from `@ramen-suite/core/ramen`.
-
-The [Core modelling guide](https://ramen-suite.github.io/ramen-core/guides/ramen/overview.html) explains how to create project models in code.
+The <a href={specification.referenceModel}>RAMEN reference model JSON file</a> contains the machine-readable definitions. RAMEN Core exports the same model as `RAMEN_MODEL` from `@ramen-suite/core/ramen`. The [worked example](/specification/example) lists the qualified IDs projects use to refer to its types.

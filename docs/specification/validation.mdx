@@ -17,9 +17,7 @@ For example, a schema can require a field to contain a string. Checking a record
 
 ## Check the project model
 
-RAMEN Core resolves references between model elements and checks the model's declarations. This includes imported models, inherited definitions, relationship restrictions, and annotation shapes.
-
-JSON Schema checks that node and data type names contain 1–40 Unicode code points. Core additionally checks identifier syntax and name conflicts.
+RAMEN Core resolves references between model elements and checks the model's declarations. This includes imported models, inherited definitions, relationship restrictions, annotation shapes, names, and identifiers. For example, node and data type names must have 1–40 characters and must not conflict with other names in the project.
 
 A RAMEN project must import the RAMEN reference model, either directly or through another model. The models it depends on must be available for these checks.
 
@@ -39,7 +37,7 @@ Different rules answer different questions:
 | Constraint     | A score must be between `0` and `1`.                               | The value is `1.5`.                          |
 | Key            | A `uuid` must be unique within its declaring type and refinements. | Two records in that scope use the same UUID. |
 
-Requiring a string does not by itself exclude an empty string. A length constraint supplies that additional rule. The [Core constraint guide](https://ramen-suite.github.io/ramen-core/guides/rmf/constraint-languages.html) explains how to declare and evaluate these rules.
+Requiring a string does not by itself exclude an empty string. A constraint supplies that additional rule. The [reference model](/specification/reference-model#properties-and-constraints) describes the available rule languages.
 
 ### Connections
 
@@ -57,7 +55,19 @@ For example, a project can require each `Witness` to belong to exactly one `Lett
 
 Checks involving connection counts or key uniqueness need the complete graph being validated. An isolated record or a new link alone does not provide that context.
 
-Core reports findings with diagnostic codes, severities, and paths to the affected data. See [Validate Models and Data](https://ramen-suite.github.io/ramen-core/guides/rmf/validation.html) and [Read Diagnostics](https://ramen-suite.github.io/ramen-core/guides/rmf/diagnostics.html) for the APIs and handling of results.
+## Read the results
+
+Core reports each finding as a diagnostic:
+
+| Field      | Meaning                                                                   |
+| ---------- | ------------------------------------------------------------------------- |
+| `severity` | `error`, `warn`, or `info`. Only errors make validation fail.             |
+| `code`     | A stable identifier such as `INSTANCE_CARDINALITY_INVALID`.               |
+| `message`  | A readable explanation.                                                   |
+| `path`     | The location in the checked document, such as `/nodes/0/properties/date`. |
+| `ref`      | The ID of the model element or record the finding concerns.               |
+
+Tools can use the code to react to a finding and the path to highlight the affected record. The [worked example](/specification/example#what-validation-reports) shows typical findings.
 
 ## Understand versions
 
@@ -72,5 +82,3 @@ Three version numbers describe different parts of the system.
 These versions are independent. When exchanging a document, check its schema URL and model imports as well as the Core version used by your application.
 
 Earlier schemas and reference models remain available at their versioned URLs. See [earlier versions](/specification/json-schemas#earlier-versions) for archived downloads.
-
-The [Core JSON Schemas guide](https://ramen-suite.github.io/ramen-core/guides/schemas.html) provides the format and package conventions.
