@@ -4,18 +4,18 @@ Documentation website for **RAMEN** — the _Reusable Abstraction Model for Edit
 
 ## Overview
 
-RAMEN is a reusable conceptual model for structuring heterogeneous data in digital scholarly editions. It organises sources, annotations, entities, collections, and their relationships within a shared model. This structure supports tools for modelling, capturing, connecting, and publishing editorial data.
+RAMEN is a reusable conceptual model for structuring heterogeneous data in scholarly projects, such as digital editions. It organises sources, annotations, entities, collections, and their relationships within a shared model. This structure supports tools for modelling, capturing, connecting, and publishing editorial data.
 
-**RAMEN Schema** documents the conceptual model and publishes the machine-readable specifications supplied by [RAMEN Core](https://github.com/RAMEN-Suite/ramen-core). It is intended for researchers, editors, developers, and Digital Humanities projects that work with structured editorial data.
+**RAMEN Schema** documents the conceptual model and publishes the machine-readable specifications supplied by [RAMEN Core](https://github.com/RAMEN-Suite/ramen-core). It is intended for researchers, developers, and Digital Humanities projects that work with structured editorial data.
 
 The site is built with [Docusaurus](https://docusaurus.io/).
 
 ## Features
 
 - Conceptual documentation for RAMEN
-- Shared terminology for RAMEN-based project models
-- Markdown/MDX-based documentation content
-- Docusaurus-powered static website
+- Specification of the reference model, JSON schemas, and validation
+- Step-by-step guides for the RAMEN tools, starting with Nori
+- Archive of the published schemas and reference models
 
 ## Citation
 
@@ -24,27 +24,6 @@ Please cite RAMEN as follows:
 > Enns, Sebastian, and Andreas Kuczera. _RAMEN: Reusable Abstraction Model for Editorial Needs_. RAMEN Schema. https://ramen-schema.org/ (accessed YYYY-MM-DD).
 
 Machine-readable citation metadata is available in [`CITATION.cff`](./CITATION.cff). See the website's [Citation](https://ramen-schema.org/citation) page for BibTeX.
-
-## Configuration
-
-The main configuration files are:
-
-```text
-docusaurus.config.ts   # Main Docusaurus configuration
-sidebars.ts            # Documentation sidebar configuration
-```
-
-Static assets such as logos and images are stored in:
-
-```text
-static/
-```
-
-Documentation content is written in Markdown or MDX inside:
-
-```text
-docs/
-```
 
 ## Development
 
@@ -100,7 +79,25 @@ The generated static site is written to:
 build/
 ```
 
+## Writing documentation
+
+Pages live in `docs/`. Use `.mdx` for pages that import components and `.md` for plain Markdown. Concept and specification pages use `Figure` for diagrams; tool guides use `Screenshot` for screenshots.
+
+```mdx
+import Screenshot, { Marker } from "@site/src/components/Screenshot";
+
+<Screenshot src="/images/tools/nori/nori-workspace.jpg" alt="…" width={600} markers={[{ x: 18, y: 4 }]} />
+
+<Marker n={1}>Toolbar</Marker> opens the main actions.
+```
+
+`width` limits the displayed width in CSS pixels. `markers` places numbered markers at positions given in percent of the image width and height; `<Marker n={…} />` refers to them in text, and `<Marker n={…}>Label</Marker>` keeps a marker and its label together in tables. Describe the markers in the `alt` text as well.
+
 Concept and specification diagrams are editable SVGs in `static/images/concepts/` and `static/images/specification/`. Keep their round nodes, base-type colours, soft arrow paths, outer frames, and subtle worn texture consistent. Place relationship labels clear of arrow paths and node borders. Presentation changes must preserve project type names, refinement relationships, annotation `type` values, and property nesting. Keep annotation types distinct from selector types. Content is green, collections violet, annotations ochre, and entities red. Background areas mark the modelling perspective: content is green, context violet, and knowledge pink. Annotations can appear in any of these areas; show only the areas relevant to the example.
+
+Tool screenshots are stored in `static/images/tools/<tool>/`. Capture them at 1440 × 900 CSS pixels with a device scale factor of 2, in the light theme and English interface, then save them as JPEG with at most 1920 pixels width and quality 82, for example with `sips -s format jpeg -s formatOptions 82 -Z 1920`.
+
+Write "project" rather than "edition", so the documentation does not suggest that RAMEN serves digital editions only.
 
 ## Publishing specifications
 

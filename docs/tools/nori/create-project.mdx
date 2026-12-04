@@ -6,8 +6,6 @@ slug: /tools/nori/create-project
 
 import Screenshot, { Marker } from '@site/src/components/Screenshot';
 
-export const workspaceMarkers = [{ x: 17.97, y: 4 }, { x: 50, y: 36.7 }, { x: 1.72, y: 10.75 }, { x: 1.72, y: 55.42 }, { x: 78.96, y: 10.75 }, { x: 78.96, y: 76.08 }];
-
 # Create a project
 
 A Nori project holds one project model. In this chapter you create an empty project for the Brons correspondence and get to know the workspace.
@@ -48,7 +46,14 @@ Tick **Start with a correspondence example** in a second project if you want to 
 <Screenshot
   src="/images/tools/nori/nori-workspace.jpg"
   alt="The empty Nori workspace, with numbered markers: 1 the toolbar at the top, 2 the empty graph in the centre with buttons for Collection, Entity, Content, and Annotation, 3 Refinements and 4 Base nodes on the left, 5 Details and 6 Model levels on the right."
-  markers={workspaceMarkers}
+  markers={[
+    { x: 17.97, y: 4 },
+    { x: 50, y: 36.7 },
+    { x: 1.72, y: 10.75 },
+    { x: 1.72, y: 55.42 },
+    { x: 78.96, y: 10.75 },
+    { x: 78.96, y: 76.08 },
+  ]}
 />
 
 | Area                                | What it does                                                                                    |

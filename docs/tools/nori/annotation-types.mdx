@@ -6,8 +6,6 @@ slug: /tools/nori/annotation-types
 
 import Screenshot from '@site/src/components/Screenshot';
 
-export const annotationMarkers = [{ x: 69.42, y: 3.97 }, { x: 51.16, y: 9.26 }, { x: 69, y: 16.53 }, { x: 93.6, y: 58.47 }, { x: 93.6, y: 70.44 }];
-
 # Define annotation types
 
 Annotation types decide what can be marked: a person mentioned in a text, a paragraph, or the sending of a letter. Each annotation type has its own properties and rules for what it annotates and what it refers to. The specification calls this definition an [annotation shape](/specification/reference-model#annotation-shapes-and-selectors). In this chapter you create `person` yourself and take `place`, `paragraph`, and `sent` from Nori's vocabulary.
@@ -17,7 +15,13 @@ Annotation types decide what can be marked: a person mentioned in a text, a para
 <Screenshot
   src="/images/tools/nori/nori-annotation-type.jpg"
   alt="The Annotations tab of the Annotation node. The type person annotates exactly one Text and references exactly one Person. Numbered markers 1 to 5 show the tab, the plus next to the project name, the Annotation type field, and the plus buttons for Annotates and References."
-  markers={annotationMarkers}
+  markers={[
+    { x: 69.42, y: 3.97 },
+    { x: 51.16, y: 9.26 },
+    { x: 69, y: 16.53 },
+    { x: 93.6, y: 58.47 },
+    { x: 93.6, y: 70.44 },
+  ]}
 />
 
 The numbers in the screenshot match the steps.

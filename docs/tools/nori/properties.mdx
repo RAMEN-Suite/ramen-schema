@@ -6,8 +6,6 @@ slug: /tools/nori/properties
 
 import Screenshot, { Marker } from '@site/src/components/Screenshot';
 
-export const editorMarkers = [{ x: 8.47, y: 5.29 }, { x: 60.33, y: 3.97 }, { x: 46.69, y: 12.1 }, { x: 50.62, y: 28.31 }, { x: 69.83, y: 42.79 }, { x: 48.55, y: 88.69 }];
-
 # Add properties and rules
 
 Properties describe what each record holds. In this chapter you give `Letter` a date and a summary, decide which values are acceptable, and use suggestions for `Text`.
@@ -19,7 +17,14 @@ Select `Letter` in the graph and choose **Edit node** in **Details**.
 <Screenshot
   src="/images/tools/nori/nori-node-editor.jpg"
   alt="The node editor for Letter, with numbered markers: 1 the type Letter, which refines Collection, above its place in the graph; 2 the tabs Properties and Relationships; 3 Inherited properties uuid and label; 4 the section From Brons Correspondence with date and summary; 5 the empty row New property; 6 Property suggestions."
-  markers={editorMarkers}
+  markers={[
+    { x: 8.47, y: 5.29 },
+    { x: 60.33, y: 3.97 },
+    { x: 46.69, y: 12.1 },
+    { x: 50.62, y: 28.31 },
+    { x: 69.83, y: 42.79 },
+    { x: 48.55, y: 88.69 },
+  ]}
 />
 
 | Part                                        | What it does                                                                           |

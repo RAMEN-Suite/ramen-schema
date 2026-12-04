@@ -6,8 +6,6 @@ slug: /tools/nori/check-and-export
 
 import Screenshot, { Marker } from '@site/src/components/Screenshot';
 
-export const issueMarkers = [{ x: 22.93, y: 46.1 }, { x: 59.3, y: 34.79 }, { x: 61.57, y: 49.34 }, { x: 59.9, y: 61.31 }];
-
 # Check and export the model
 
 Before others record data with your model, check it and export it.
@@ -29,7 +27,12 @@ Nori prevents most mistakes while you edit, so issues usually come from imported
 <Screenshot
   src="/images/tools/nori/nori-validation-issues.jpg"
   alt="Model validation found two issues: Duplicate property name and Invalid value rule. The details of the second explain that a value rule cannot be checked, that it occurs in Shelfmark, and how to fix it. Numbered markers: 1 the selected issue, 2 What is wrong, 3 Where does it occur, 4 How can I fix it."
-  markers={issueMarkers}
+  markers={[
+    { x: 22.93, y: 46.1 },
+    { x: 59.3, y: 34.79 },
+    { x: 61.57, y: 49.34 },
+    { x: 59.9, y: 61.31 },
+  ]}
 />
 
 Select an issue <Marker n={1} /> to see **What is wrong?** <Marker n={2} />, **Where does it occur?** <Marker n={3} />, and **How can I fix it?** <Marker n={4} />. Select the element under **Where does it occur?** to jump to it, fix it, and run the check again until the model is valid.
