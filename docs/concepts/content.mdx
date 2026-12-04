@@ -84,14 +84,14 @@ RAMEN takes these selectors from the W3C Web Annotation Data Model. Core only ch
 
 ## Typing Content Annotations
 
-An annotation's `type` describes the kind of editorial annotation. A project can use a name such as TEI's `persName` for a name occurrence. This remains an `Annotation` node; it does not require a separate node type for each kind of annotation.
+An annotation's `type` describes the kind of editorial annotation. A project can use a name such as `person` for the occurrence of a personal name. This remains an `Annotation` node; it does not require a separate node type for each kind of annotation.
 
 <Figure
   id="fig:typed-annotation"
   number="4"
   src="/images/concepts/example-typed-annotation.svg"
-  alt="The shared Annotation node has type persName. Its nested selector has type TextPositionSelector and selects Gaius at positions 0 to 5."
-  caption="persName is the annotation type; TextPositionSelector is the selector type. They serve different purposes."
+  alt="The shared Annotation node has type person. Its nested selector has type TextPositionSelector and selects Gaius at positions 0 to 5."
+  caption="person is the annotation type; TextPositionSelector is the selector type. They serve different purposes."
   width={700}
 />
 
@@ -99,13 +99,13 @@ In the current Core format, the annotation's `type` selects a project-declared *
 
 ## Linking Content Annotations
 
-An annotation can also refer to another editorial object. For example, a `persName` annotation marks the name in “Gaius has …” and uses `REFERS_TO` to identify the person, `Gaius van B.`. A project can require that reference through the annotation shape.
+An annotation can also refer to another editorial object. For example, a `person` annotation marks the name in “Gaius has …” and uses `REFERS_TO` to identify the person, `Gaius van B.`. A project can require that reference through the annotation shape.
 
 <Figure
   id="fig:refers-entity"
   number="5"
   src="/images/concepts/example-content-refers-entity.svg"
-  alt="A persName annotation selects Gaius in Gaius has … and REFERS_TO a Person entity labelled Gaius van B."
+  alt="A person annotation selects Gaius in Gaius has … and REFERS_TO a Person entity labelled Gaius van B."
   caption="The text contains the written name; the annotation marks its occurrence; the entity represents the person."
   width={700}
 />
@@ -128,7 +128,7 @@ The following approaches are modelling options. Projects choose what to keep in 
 
 ### Using TEI/XML and RAMEN
 
-A project can reference an existing TEI/XML document and keep its encoding. Alternatively, it can extract text and map selected markup to annotations. The following example maps an `rs` element with `type="person"` and a `ref="#hevelius"` reference to an annotation of type `person` and a person entity. This preserves the type from the TEI example; it is a different project choice from `persName` above. The fragment reference points to a person entry with `xml:id="hevelius"` elsewhere in the TEI document; that entry is not shown here.
+A project can reference an existing TEI/XML document and keep its encoding. Alternatively, it can extract text and map selected markup to annotations. The following example maps an `rs` element with `type="person"` and a `ref="#hevelius"` reference to an annotation of type `person` and a person entity. The TEI value `person` becomes the annotation type used in the examples above. The fragment reference points to a person entry with `xml:id="hevelius"` elsewhere in the TEI document; that entry is not shown here.
 
 <Figure
   id="fig:tei-convert"

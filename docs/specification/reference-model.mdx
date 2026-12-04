@@ -50,7 +50,7 @@ All four base types can have annotations through `HAS_ANNOTATION`. An annotation
 
 A project can also use a base type directly. It can keep `Annotation` and declare an **annotation shape** for each kind of annotation it records. A shape defines additional properties and the relationships available to that kind of annotation.
 
-For example, a project can declare a `persName` shape for name occurrences in a text and require each annotation of that shape to refer to one `Person`. See [content annotation examples](/concepts/content).
+For example, a project can declare a `person` shape for name occurrences in a text and require each annotation of that shape to refer to one `Person`. See [content annotation examples](/concepts/content).
 
 ## Properties and constraints
 
@@ -93,7 +93,7 @@ Tools can register further rule languages with RAMEN Core. Data stored with such
 
 An **annotation shape** defines the additional properties and permitted connections for one kind of annotation. In recorded data, an annotation's `type` property selects its shape, while its `typeId` names its node type, such as the shared `Annotation` type.
 
-A shape lists every relationship its annotations may use, each with a direction and bounds. A `persName` shape, for example, can require one incoming `HAS_ANNOTATION` from a text and one outgoing `REFERS_TO` to a person. Relationships the shape does not list are not allowed for that kind of annotation, and shape bounds cannot widen the bounds of the relationship itself. The [worked example](/specification/example#the-annotation-shape) shows a complete shape.
+A shape lists every relationship its annotations may use, each with a direction and bounds. A `person` shape, for example, can require one incoming `HAS_ANNOTATION` from a text and one outgoing `REFERS_TO` to a person. Relationships the shape does not list are not allowed for that kind of annotation, and shape bounds cannot widen the bounds of the relationship itself. The [worked example](/specification/example#the-annotation-shape) shows a complete shape.
 
 A **selector** identifies a part of the annotated object, such as a passage in a text or a region in an image. RAMEN uses the selector pattern from the W3C Web Annotation Data Model. A `TextPositionSelector` with `start: 0` and `end: 5` selects “Gaius” at the start of “Gaius wrote.” The start is included and the end is excluded.
 
@@ -101,7 +101,7 @@ A **selector** identifies a part of the annotated object, such as a passage in a
   id="fig:annotation-reference"
   number="1"
   src="/images/specification/annotation-reference.svg"
-  alt="Text contains Gaius wrote, with Gaius selected. HAS_ANNOTATION connects the text to a persName annotation with a TextPositionSelector from 0 to 5. REFERS_TO connects the annotation to the Person Gaius van B."
+  alt="Text contains Gaius wrote, with Gaius selected. HAS_ANNOTATION connects the text to a person annotation with a TextPositionSelector from 0 to 5. REFERS_TO connects the annotation to the Person Gaius van B."
   caption="The selector locates the name in the text; the reference identifies the person."
   width={700}
   minWidth={600}

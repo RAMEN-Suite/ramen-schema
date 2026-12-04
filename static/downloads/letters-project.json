@@ -181,9 +181,9 @@
   "ext": {},
   "annotations": [
     {
-      "id": "persname-annotation-shape",
+      "id": "person-annotation-shape",
       "annotationId": "lW611f30a2ky4276g3l8N:m2Xv8qL0sP6tN1yK7rB3",
-      "type": "persName",
+      "type": "person",
       "description": "A personal name in a text.",
       "properties": [],
       "relations": [

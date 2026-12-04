@@ -20,7 +20,7 @@ This page follows one small project from model to validated data. A corresponden
   id="fig:model-and-data"
   number="1"
   src="/images/specification/model-and-data.svg"
-  alt="The project model declares Letter, Text and Person and uses Annotation with a persName shape. Text is PART_OF exactly one Letter, Text HAS_ANNOTATION Annotation, and each persName annotation REFERS_TO exactly one Person. Below, four records point to these types through typeId and use the same relationships."
+  alt="The project model declares Letter, Text and Person and uses Annotation with the annotation type person. Text is PART_OF exactly one Letter, Text HAS_ANNOTATION Annotation, and each annotation of type person REFERS_TO exactly one Person. Below, four records point to these types through typeId and use the same relationships."
   caption="The project model declares what may exist; the recorded data contains what does exist. Each record names its type through typeId."
   width={800}
   minWidth={600}
@@ -107,13 +107,13 @@ The other two relationships allow texts to have annotations and annotations to r
 
 ### The annotation shape
 
-The `persName` shape describes annotations whose `type` is `persName`. A shape lists **every** relationship such an annotation may use, with the number allowed:
+The `person` shape describes annotations whose `type` is `person`. A shape lists **every** relationship such an annotation may use, with the number allowed:
 
-<CodeBlock language="json" title="persName shape">
+<CodeBlock language="json" title="person shape">
   {json(project.annotations[0])}
 </CodeBlock>
 
-A `persName` annotation must be attached to exactly one text (`incoming`) and refer to exactly one person (`outgoing`). A relationship that the shape does not list is not allowed for this kind of annotation, even if the model permits it for `Annotation` in general. A shape can also declare `properties`, such as a comment text.
+A `person` annotation must be attached to exactly one text (`incoming`) and refer to exactly one person (`outgoing`). A relationship that the shape does not list is not allowed for this kind of annotation, even if the model permits it for `Annotation` in general. A shape can also declare `properties`, such as a comment text.
 
 ## The recorded data
 
@@ -125,7 +125,7 @@ Recorded data is a separate JSON document with two lists: `nodes` and `relations
 
 - A node's `id` identifies the record in this graph. `typeId` names its modelled type; the annotation uses the qualified ID of the RAMEN `Annotation` type because the project uses it directly.
 - `properties` holds the values. The letter needs a `label` because `Collection` requires one; the `uuid` is required on every record.
-- The annotation's `type` selects the `persName` shape. Its `selector` marks positions `0` to `5`, the word “Gaius” in “Gaius wrote.”.
+- The annotation's `type` selects the `person` shape. Its `selector` marks positions `0` to `5`, the word “Gaius” in “Gaius wrote.”.
 - A relation's `typeId` names the declared relationship; `fromId` and `toId` name the connected records.
 
 ## What validation reports
@@ -135,9 +135,9 @@ Validation reports problems as diagnostics. Each diagnostic has a `severity`, a 
 | Change to the data              | Code                                             | Message                                                                         |
 | ------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------- |
 | Remove the `PART_OF` relation   | `INSTANCE_CARDINALITY_INVALID`                   | Feature 'PART_OF' on record 'text-gaius-1898-01' has 0 value(s), expected 1..1. |
-| Remove the `REFERS_TO` relation | `RAMEN_INSTANCE_ANNOTATION_RELATION_CARDINALITY` | Annotation 'persName' requires 1..1 matching relation(s), found 0.              |
+| Remove the `REFERS_TO` relation | `RAMEN_INSTANCE_ANNOTATION_RELATION_CARDINALITY` | Annotation 'person' requires 1..1 matching relation(s), found 0.                |
 | Write the date as `19.12.1898`  | `CONSTRAINT_FORMAT_MISMATCH`                     | Value must be an RFC 3339 full-date.                                            |
 
-The first error comes from the relationship bounds, the second from the annotation shape, and the third from the `Date` data type. If the `persName` shape did not list the incoming `HAS_ANNOTATION` relationship, the attached annotation would be rejected with `RAMEN_INSTANCE_ANNOTATION_RELATION_NOT_ALLOWED`.
+The first error comes from the relationship bounds, the second from the annotation shape, and the third from the `Date` data type. If the `person` shape did not list the incoming `HAS_ANNOTATION` relationship, the attached annotation would be rejected with `RAMEN_INSTANCE_ANNOTATION_RELATION_NOT_ALLOWED`.
 
 See [Validation](/specification/validation) for all checks and the [reference model](/specification/reference-model) for the shared types this example builds on.

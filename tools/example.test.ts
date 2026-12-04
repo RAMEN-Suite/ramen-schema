@@ -49,7 +49,7 @@ test('the worked example reports the documented diagnostics', async (): Promise<
   const without = (id: string): InstanceGraph => ({ ...graph, relations: graph.relations.filter((r) => r.id !== id) });
 
   assert.deepEqual(codes(model.validateInstances(without('text-in-letter-0001'))), ['INSTANCE_CARDINALITY_INVALID']);
-  assert.deepEqual(codes(model.validateInstances(without('persname-refers-0001'))), [
+  assert.deepEqual(codes(model.validateInstances(without('annotation-refers-01'))), [
     'RAMEN_INSTANCE_ANNOTATION_RELATION_CARDINALITY',
   ]);
 

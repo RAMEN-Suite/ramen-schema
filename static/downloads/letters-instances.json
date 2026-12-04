@@ -18,11 +18,11 @@
       }
     },
     {
-      "id": "persname-gaius-0001",
+      "id": "annotation-gaius-001",
       "typeId": "lW611f30a2ky4276g3l8N:m2Xv8qL0sP6tN1yK7rB3",
       "properties": {
         "uuid": "0f9c2a4e-5b1d-4c3a-9e7f-2d8b6a1c4e03",
-        "type": "persName",
+        "type": "person",
         "selector": {
           "type": "TextPositionSelector",
           "start": 0,
@@ -50,12 +50,12 @@
       "id": "text-annotated-0001",
       "typeId": "text-has-annotation",
       "fromId": "text-gaius-1898-01",
-      "toId": "persname-gaius-0001"
+      "toId": "annotation-gaius-001"
     },
     {
-      "id": "persname-refers-0001",
+      "id": "annotation-refers-01",
       "typeId": "annotation-refers-to-person",
-      "fromId": "persname-gaius-0001",
+      "fromId": "annotation-gaius-001",
       "toId": "person-gaius-van-b"
     }
   ]
