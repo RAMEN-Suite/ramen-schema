@@ -64,18 +64,24 @@ A **project model** defines the types of objects a project records. A correspond
 
 A project can add properties and validation rules, such as requiring a letter title. It also defines which types can be connected and how many connections are allowed. For example, each witness can be required to belong to exactly one letter.
 
-Projects can use the shared `Annotation` type directly. **Annotation shapes** define the rules for each kind of annotation. A name annotation might require a link to one `Person`; a commentary might require a comment text.
+Projects can use the shared `Annotation` type directly and tell kinds of annotation apart by their `type`, such as a name or a comment. Each kind can have its own rules, for example that a name annotation refers to one `Person`. [Capturing Content](/concepts/content#typing-content-annotations) introduces these rules.
 
-The model defines the rules; **recorded data** contains the individual letters, transcriptions, annotations, and people. The [specification](/specification) provides the exact definitions, file formats, and validation rules.
+:::note[Three meanings of “type”]
+
+The word _type_ appears in three roles. A **node type** such as `Letter` or `Person` says what kind of record something is. An annotation's **`type` property**, such as `persName` or `comment`, says what kind of annotation it is. A selector's **`type`**, such as `TextPositionSelector`, says how a passage or region is located. The guides name the role whenever it matters.
+
+:::
+
+The model defines the rules; **recorded data** contains the individual letters, transcriptions, annotations, and people. The [specification](/specification) provides the exact definitions, file formats, and validation rules; its [worked example](/specification/example) shows a complete small model with data.
 
 ## Working with Existing Standards
 
-Projects can retain established formats such as [TEI](https://tei-c.org/) for text encoding or reference images made available through [IIIF](https://iiif.io/). RAMEN describes how this content is organised, annotated, and connected to other objects in the edition. The [content examples](/concepts/content#using-teixml-and-ramen) show one way to map TEI-encoded names to annotations and entities.
+Projects can retain established formats such as TEI for text encoding or reference images made available through IIIF. RAMEN describes how this content is organised, annotated, and connected to other objects in the edition. The [content examples](/concepts/content#using-teixml-and-ramen) show one way to map TEI-encoded names to annotations and entities.
 
 A paragraph or table can remain encoded within a document. A separate node is useful when the project needs to link to it or describe, validate, or publish it as an object in its own right.
 
 ## Working with RAMEN
 
-Use [Nori](/tools/nori) to define a project model visually. For implementation guides and APIs, see the [RAMEN Core documentation](https://ramen-suite.github.io/ramen-core/).
+Use [Nori](/tools/nori) to define a project model visually. The [specification](/specification) describes the files that tools exchange and how RAMEN Core validates them.
 
 [Why RAMEN?](/concepts/why-ramen) explains the modelling decisions; [Related Standards](/concepts/related-standards) describes the connections to existing approaches.

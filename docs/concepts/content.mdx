@@ -30,7 +30,7 @@ Projects can refine `Content` into types such as `Text` or `Image`. They define 
 | `Text`       | `text`           | The transcription as plain text. |
 | `Image`      | `url`            | A link to an image.              |
 
-:::note[Tool requirements]
+:::note[For tool developers]
 
 Agree on these properties with the tools that will capture and display the content. A tool needs to know which property contains the text or image reference.
 
@@ -55,9 +55,9 @@ A `TextPositionSelector` identifies a text range by its `start` and `end` positi
   width={700}
 />
 
-:::note[Text positions across tools]
+:::note[For tool developers: counting positions]
 
-The [W3C text-position convention](https://www.w3.org/TR/annotation-model/#text-position-selector) counts Unicode codepoints, not UTF-16 code units or displayed graphemes. It uses extracted text with markup removed and character entities resolved; selections should respect grapheme boundaries.
+The W3C Web Annotation Data Model counts text positions in Unicode codepoints, not UTF-16 code units or displayed graphemes. It uses extracted text with markup removed and character entities resolved; selections should respect grapheme boundaries.
 
 For exchange, tools also need to agree on the exact text, Unicode normalisation, and treatment of whitespace and line endings. Core stores the selector but does not enforce these conventions or normalise the content. The ASCII examples here give the same offsets under these different counting methods.
 
@@ -78,13 +78,13 @@ An image annotation can identify a region with a `FragmentSelector`. The value `
   width={700}
 />
 
-For this fragment syntax, W3C recommends `conformsTo: "http://www.w3.org/TR/media-frags/"` in the selector object. It identifies the [Media Fragments specification](https://www.w3.org/TR/annotation-model/#fragment-selector). Core preserves this field but does not require or interpret it. The illustration includes this syntax identifier.
+For this fragment syntax, W3C recommends `conformsTo: "http://www.w3.org/TR/media-frags/"` in the selector object; the illustration includes it. This value identifies the Media Fragments syntax. Core preserves the field but does not require or interpret it.
 
-RAMEN follows the selector idea from the [W3C Web Annotation Data Model](https://www.w3.org/TR/annotation-model/#selectors). The tool interprets and checks the selector details, including whether a selection fits the content. See the [Core selector guide](https://ramen-suite.github.io/ramen-core/guides/ramen/selectors.html) for the stored format and validation limits.
+RAMEN takes these selectors from the W3C Web Annotation Data Model. Core only checks that a selector declares a `type`. The tool interprets the remaining fields and checks whether a selection fits the content; see [Annotation shapes and selectors](/specification/reference-model#annotation-shapes-and-selectors).
 
 ## Typing Content Annotations
 
-An annotation's `type` describes the kind of editorial annotation. A project can use a name such as TEI's [`persName`](https://tei-c.org/release/doc/tei-p5-doc/en/html/ref-persName.html) for a name occurrence. This remains an `Annotation` node; it does not require a separate node type for each kind of annotation.
+An annotation's `type` describes the kind of editorial annotation. A project can use a name such as TEI's `persName` for a name occurrence. This remains an `Annotation` node; it does not require a separate node type for each kind of annotation.
 
 <Figure
   id="fig:typed-annotation"
@@ -116,7 +116,7 @@ See the [reference model](/specification/reference-model#annotation-shapes-and-s
 
 ## Editing Annotated Content
 
-Changing a transcription can move or remove the passage an annotation selects. For example, inserting text before “Gaius” makes the old `0–5` selector point somewhere else. The [W3C model](https://www.w3.org/TR/annotation-model/#text-position-selector) also identifies this limitation of position selectors.
+Changing a transcription can move or remove the passage an annotation selects. For example, inserting text before “Gaius” makes the old `0–5` selector point somewhere else. The W3C model names this limitation of position selectors as well.
 
 Tools need to retain the text revision used by each annotation. They can keep immutable content records or use a separate revision store. When text is edited in place, selectors need to be recalculated and checked; ambiguous matches need editorial review. A project can record the selected quote and its context to help locate a passage again.
 
@@ -128,7 +128,7 @@ The following approaches are modelling options. Projects choose what to keep in 
 
 ### Using TEI/XML and RAMEN
 
-A project can reference an existing [TEI/XML](https://www.tei-c.org/) document and keep its encoding. Alternatively, it can extract text and map selected markup to annotations. The following example maps an `rs` element with `type="person"` and a `ref="#hevelius"` reference to an annotation of type `person` and a person entity. This preserves the type from the TEI example; it is a different project choice from `persName` above. The fragment reference points to a person entry with `xml:id="hevelius"` elsewhere in the TEI document; that entry is not shown here.
+A project can reference an existing TEI/XML document and keep its encoding. Alternatively, it can extract text and map selected markup to annotations. The following example maps an `rs` element with `type="person"` and a `ref="#hevelius"` reference to an annotation of type `person` and a person entity. This preserves the type from the TEI example; it is a different project choice from `persName` above. The fragment reference points to a person entry with `xml:id="hevelius"` elsewhere in the TEI document; that entry is not shown here.
 
 <Figure
   id="fig:tei-convert"

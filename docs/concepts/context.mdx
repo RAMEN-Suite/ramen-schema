@@ -31,11 +31,7 @@ Collections can also have annotations. A project might attach commentary to a le
 
 :::note[Ordering]
 
-`PART_OF` records membership, not sequence. A project can attach an ordering annotation to a collection, refer to its members, and store their IDs in a declared `sequence` property, for example `["witness-record-a1", "witness-record-b1"]`. Alternatively, one annotation per member can refer to that member and store a declared numeric `position`, such as `1` or `2`. The order then belongs to that collection; the same object can have a different position elsewhere.
-
-Tools must interpret these values and check membership, duplicate positions, and missing entries as required by the project. RAMEN assigns no built-in ordering meaning to `sequence`, `position`, or a property called `sort`.
-
-A tool can instead maintain a `NEXT` chain internally. `NEXT` is not a RAMEN reference-model relationship. Such tool-specific links stay outside the instance graph passed to Core, and the tool checks the chain for cycles, branches, or missing members. For exchange as RAMEN data, use a declared ordering annotation.
+`PART_OF` records membership, not sequence. A project that needs an order, such as the witnesses of a letter or the sections of a reading path, records it in an annotation on the collection. The order then belongs to that collection; the same object can have a different position elsewhere. The [reference model](/specification/reference-model#ordering-members) describes the options.
 
 :::
 

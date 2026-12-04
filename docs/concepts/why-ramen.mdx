@@ -42,8 +42,8 @@ RAMEN specifies models and exchange formats. Storage, interfaces, and editorial 
 
 ## AI-Assisted Editing
 
-AI-generated transcriptions, name annotations, or identifications need to fit the project's data model. Validation can check their structure. It does not establish whether a reading or identification is correct.
+AI tools can suggest transcriptions, name annotations, or identifications. In RAMEN, such suggestions are stored like any other record and must fit the project model. Validation checks that fit; it does not establish whether a reading or identification is correct.
 
-Stored as annotations, suggestions can receive editorial comments or reviews. Projects can declare [provenance properties](/concepts/related-standards#provenance) so that each suggestion records the software that created it and when. Confidence values remain a project choice.
+Because a suggestion is an annotation, editors can review, comment on, or reject it while the original suggestion stays visible. Projects can declare [provenance properties](/concepts/related-standards#provenance) to record which software created a suggestion and when. Whether to store confidence values is a project choice.
 
-Tools must also check that a suggested passage matches the source and compute its selector against the correct [content revision](/concepts/content#editing-annotated-content). Applications can then retrieve and cite connected passages. Whether those passages support an answer still requires review.
+A suggested passage must also match the text it points to. Tools compute its position against the exact version of the text, as described in [Editing Annotated Content](/concepts/content#editing-annotated-content). Applications can then retrieve and cite the connected passages, but whether they support an answer still requires review.
