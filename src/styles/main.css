@@ -543,6 +543,14 @@ body {
   font-weight: 650;
 }
 
+/* Screenshots in tutorials */
+.markdown p > img {
+  display: block;
+  margin: 1.5rem auto;
+  border: 1px solid var(--ramen-border-muted);
+  border-radius: var(--ramen-radius-md);
+}
+
 code {
   border: 1px solid var(--ramen-border-muted);
 }
