@@ -1,0 +1,62 @@
+{
+  "nodes": [
+    {
+      "id": "letter-gaius-1898",
+      "typeId": "letter-collection-type",
+      "properties": {
+        "uuid": "0f9c2a4e-5b1d-4c3a-9e7f-2d8b6a1c4e01",
+        "label": "Letter from Gaius, 19 December 1898",
+        "date": "1898-12-19"
+      }
+    },
+    {
+      "id": "text-gaius-1898-01",
+      "typeId": "text-content-type",
+      "properties": {
+        "uuid": "0f9c2a4e-5b1d-4c3a-9e7f-2d8b6a1c4e02",
+        "text": "Gaius wrote."
+      }
+    },
+    {
+      "id": "persname-gaius-0001",
+      "typeId": "lW611f30a2ky4276g3l8N:m2Xv8qL0sP6tN1yK7rB3",
+      "properties": {
+        "uuid": "0f9c2a4e-5b1d-4c3a-9e7f-2d8b6a1c4e03",
+        "type": "persName",
+        "selector": {
+          "type": "TextPositionSelector",
+          "start": 0,
+          "end": 5
+        }
+      }
+    },
+    {
+      "id": "person-gaius-van-b",
+      "typeId": "person-entity-type",
+      "properties": {
+        "uuid": "0f9c2a4e-5b1d-4c3a-9e7f-2d8b6a1c4e04",
+        "label": "Gaius van B."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "text-in-letter-0001",
+      "typeId": "text-part-of-letter",
+      "fromId": "text-gaius-1898-01",
+      "toId": "letter-gaius-1898"
+    },
+    {
+      "id": "text-annotated-0001",
+      "typeId": "text-has-annotation",
+      "fromId": "text-gaius-1898-01",
+      "toId": "persname-gaius-0001"
+    },
+    {
+      "id": "persname-refers-0001",
+      "typeId": "annotation-refers-to-person",
+      "fromId": "persname-gaius-0001",
+      "toId": "person-gaius-van-b"
+    }
+  ]
+}

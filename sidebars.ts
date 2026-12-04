@@ -22,6 +22,7 @@ const sidebars: SidebarsConfig = {
         'specification/reference-model',
         'specification/json-schemas',
         'specification/validation',
+        'specification/example',
       ],
     },
     {

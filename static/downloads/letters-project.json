@@ -1,0 +1,213 @@
+{
+  "$schema": "https://ramen-schema.org/ramen/1.0.0/project.schema.json",
+  "$id": "urn:rmf:model:letters-project-model",
+  "id": "letters-project-model",
+  "version": "1.0.0",
+  "kind": "Model",
+  "name": "Letters",
+  "description": "A small correspondence edition.",
+  "imports": [
+    {
+      "modelUri": "https://ramen-schema.org/ramen/1.0.0/model.json",
+      "modelId": "lW611f30a2ky4276g3l8N",
+      "version": "1.0.0",
+      "name": "RAMEN"
+    }
+  ],
+  "classifiers": [
+    {
+      "kind": "Node",
+      "id": "letter-collection-type",
+      "name": "Letter",
+      "description": "A letter.",
+      "superTypes": [
+        "lW611f30a2ky4276g3l8N:aP3xK8nV1qR6tY2uZ9wB"
+      ],
+      "attributes": [
+        {
+          "id": "letter-date-property",
+          "name": "date",
+          "description": "The date the letter was written.",
+          "typeId": "lW611f30a2ky4276g3l8N:WdlVlvh7jqs6DEUC",
+          "bounds": {
+            "lowerBound": 0,
+            "upperBound": 1
+          },
+          "isKey": false,
+          "isReadOnly": false,
+          "isUnique": true,
+          "isOrdered": true,
+          "constraints": [],
+          "ext": {}
+        }
+      ],
+      "constraints": [],
+      "ext": {}
+    },
+    {
+      "kind": "Node",
+      "id": "text-content-type",
+      "name": "Text",
+      "description": "A transcription.",
+      "superTypes": [
+        "lW611f30a2ky4276g3l8N:Z4kq1M8sV0bN2xR7pT6u"
+      ],
+      "attributes": [
+        {
+          "id": "text-text-property",
+          "name": "text",
+          "description": "The transcribed text.",
+          "typeId": "String",
+          "bounds": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "isKey": false,
+          "isReadOnly": false,
+          "isUnique": true,
+          "isOrdered": true,
+          "constraints": [],
+          "ext": {}
+        }
+      ],
+      "constraints": [],
+      "ext": {}
+    },
+    {
+      "kind": "Node",
+      "id": "person-entity-type",
+      "name": "Person",
+      "description": "A historical person.",
+      "superTypes": [
+        "lW611f30a2ky4276g3l8N:n7Vb2Qx0Lm9P3sT6yK1h"
+      ],
+      "attributes": [],
+      "constraints": [],
+      "ext": {}
+    }
+  ],
+  "relations": [
+    {
+      "kind": "Relation",
+      "id": "text-part-of-letter",
+      "superTypes": [
+        "lW611f30a2ky4276g3l8N:K0mT3aL7vQ9pX4sN1cDz"
+      ],
+      "name": "PART_OF",
+      "from": {
+        "id": "text-part-of-letter-from",
+        "nodeId": "text-content-type",
+        "bounds": {
+          "lowerBound": 0,
+          "upperBound": -1
+        },
+        "constraints": [],
+        "ext": {}
+      },
+      "to": {
+        "id": "text-part-of-letter-to",
+        "nodeId": "letter-collection-type",
+        "bounds": {
+          "lowerBound": 1,
+          "upperBound": 1
+        },
+        "constraints": [],
+        "ext": {}
+      },
+      "constraints": [],
+      "ext": {}
+    },
+    {
+      "kind": "Relation",
+      "id": "text-has-annotation",
+      "superTypes": [
+        "lW611f30a2ky4276g3l8N:pX4sN1cDzK0mT3aL7vQ9"
+      ],
+      "name": "HAS_ANNOTATION",
+      "from": {
+        "id": "text-has-annotation-from",
+        "nodeId": "text-content-type",
+        "bounds": {
+          "lowerBound": 0,
+          "upperBound": -1
+        },
+        "constraints": [],
+        "ext": {}
+      },
+      "to": {
+        "id": "text-has-annotation-to",
+        "nodeId": "lW611f30a2ky4276g3l8N:m2Xv8qL0sP6tN1yK7rB3",
+        "bounds": {
+          "lowerBound": 0,
+          "upperBound": -1
+        },
+        "constraints": [],
+        "ext": {}
+      },
+      "constraints": [],
+      "ext": {}
+    },
+    {
+      "kind": "Relation",
+      "id": "annotation-refers-to-person",
+      "superTypes": [
+        "lW611f30a2ky4276g3l8N:mR0sT6yK1nB3xV7pQ2xL9"
+      ],
+      "name": "REFERS_TO",
+      "from": {
+        "id": "annotation-refers-to-person-from",
+        "nodeId": "lW611f30a2ky4276g3l8N:m2Xv8qL0sP6tN1yK7rB3",
+        "bounds": {
+          "lowerBound": 0,
+          "upperBound": -1
+        },
+        "constraints": [],
+        "ext": {}
+      },
+      "to": {
+        "id": "annotation-refers-to-person-to",
+        "nodeId": "person-entity-type",
+        "bounds": {
+          "lowerBound": 0,
+          "upperBound": -1
+        },
+        "constraints": [],
+        "ext": {}
+      },
+      "constraints": [],
+      "ext": {}
+    }
+  ],
+  "ext": {},
+  "annotations": [
+    {
+      "id": "persname-annotation-shape",
+      "annotationId": "lW611f30a2ky4276g3l8N:m2Xv8qL0sP6tN1yK7rB3",
+      "type": "persName",
+      "description": "A personal name in a text.",
+      "properties": [],
+      "relations": [
+        {
+          "relationIds": [
+            "text-has-annotation"
+          ],
+          "direction": "incoming",
+          "bounds": {
+            "lowerBound": 1,
+            "upperBound": 1
+          }
+        },
+        {
+          "relationIds": [
+            "annotation-refers-to-person"
+          ],
+          "direction": "outgoing",
+          "bounds": {
+            "lowerBound": 1,
+            "upperBound": 1
+          }
+        }
+      ]
+    }
+  ]
+}

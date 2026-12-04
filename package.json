@@ -18,7 +18,7 @@
     "build": "docusaurus build",
     "serve": "docusaurus serve",
     "typecheck": "tsc && tsc --project tools/tsconfig.json",
-    "test": "node --test tools/export-specifications.test.ts",
+    "test": "node --test tools/*.test.ts",
     "format": "prettier --check docs src tools docusaurus.config.ts sidebars.ts tsconfig.json package.json README.md .github/workflows",
     "format:fix": "prettier --write docs src tools docusaurus.config.ts sidebars.ts tsconfig.json package.json README.md .github/workflows",
     "deploy:pages": "npm run build",

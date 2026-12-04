@@ -1,0 +1,143 @@
+---
+title: Worked example
+description: A complete small RAMEN project model, its recorded data, and the validation results.
+---
+
+import CodeBlock from '@theme/CodeBlock';
+import Figure from '@site/src/components/Figure';
+import project from '@site/static/downloads/letters-project.json';
+import instances from '@site/static/downloads/letters-instances.json';
+import reference from '@site/specifications/files/ramen/1.0.0/model.json';
+
+export const json = (value) => JSON.stringify(value, null, 2);
+export const named = (items, name) => items.find((item) => item.name === name);
+
+# Worked example
+
+This page follows one small project from model to validated data. A correspondence edition records letters, their transcriptions, and the people named in them. It needs three project types, three relationships, and one kind of annotation.
+
+<Figure
+  id="fig:model-and-data"
+  number="1"
+  src="/images/specification/model-and-data.svg"
+  alt="The project model declares Letter, Text and Person and uses Annotation with a persName shape. Text is PART_OF exactly one Letter, Text HAS_ANNOTATION Annotation, and each persName annotation REFERS_TO exactly one Person. Below, four records point to these types through typeId and use the same relationships."
+  caption="The project model declares what may exist; the recorded data contains what does exist. Each record names its type through typeId."
+  width={800}
+  minWidth={600}
+/>
+
+Both files are available for download: the <a href="/downloads/letters-project.json">project model</a> and the <a href="/downloads/letters-instances.json">recorded data</a>. They validate without errors.
+
+## The project model
+
+A project model is one JSON document. It names the model, imports the RAMEN reference model, and declares the project's own types and relationships.
+
+<CodeBlock language="json" title="Header and import">
+  {json({
+    $schema: project.$schema,
+    $id: project.$id,
+    id: project.id,
+    version: project.version,
+    kind: project.kind,
+    name: project.name,
+    imports: project.imports,
+  })}
+</CodeBlock>
+
+`$schema` selects the [project schema](/specification/json-schemas). `id` identifies the model; every element inside it has its own `id` as well. These IDs need at least 16 characters from `A–Z`, `a–z`, `0–9`, `-`, and `_`. Tools usually generate them; this example uses readable IDs.
+
+### Referring to RAMEN types
+
+A project refers to an element of an imported model with a **qualified ID**: the model ID, a colon, and the element ID. The RAMEN reference model `{reference.id}` provides these base types:
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Base type</th>
+      <th scope="col">Qualified ID</th>
+    </tr>
+  </thead>
+  <tbody>
+    {['Collection', 'Content', 'Annotation', 'Entity', 'Date', 'DateTime', 'URI'].map((name) => (
+      <tr key={name}>
+        <td>
+          <code>{name}</code>
+        </td>
+        <td>
+          <code>{`${reference.id}:${named(reference.classifiers, name).id}`}</code>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+### Node types
+
+`Letter` refines `Collection`: its `superTypes` entry points to the RAMEN collection type. It inherits `uuid` and `label` and adds an optional `date`. The `date` property uses RAMEN's `Date` data type, so its values must be calendar dates such as `1898-12-19`.
+
+<CodeBlock language="json" title="Letter">
+  {json(named(project.classifiers, 'Letter'))}
+</CodeBlock>
+
+`bounds` gives the number of values: `0` to `1` makes `date` optional and single-valued. The flags describe further rules:
+
+| Flag         | Meaning when `true`                                                                                                    |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `isKey`      | The value identifies the record. It must be present once and unique among the records of the type and its refinements. |
+| `isReadOnly` | Tools may set the value when creating a record but should not change it later.                                         |
+| `isUnique`   | A property with several values must not repeat a value within one record.                                              |
+| `isOrdered`  | For a property with several values, their order carries meaning.                                                       |
+
+`Text` refines `Content` and requires one `text` value. `Person` refines `Entity` and adds nothing; it inherits `uuid` and `label`. The project uses `Annotation` directly and does not declare a type for it.
+
+### Relationships
+
+Each relationship refines one of the RAMEN relationships and names a source type (`from`) and a target type (`to`). This one allows a text to be `PART_OF` a letter:
+
+<CodeBlock language="json" title="Text PART_OF Letter">
+  {json(named(project.relations, 'PART_OF'))}
+</CodeBlock>
+
+Each end carries its own bounds. Read them as “how many at this end for one record at the other end”:
+
+- `to.bounds` is `1..1`: one text belongs to exactly one letter.
+- `from.bounds` is `0..*`: one letter can have any number of texts. An upper bound of `-1` means no maximum.
+
+The other two relationships allow texts to have annotations and annotations to refer to persons. Both keep the default bounds `0..*`.
+
+### The annotation shape
+
+The `persName` shape describes annotations whose `type` is `persName`. A shape lists **every** relationship such an annotation may use, with the number allowed:
+
+<CodeBlock language="json" title="persName shape">
+  {json(project.annotations[0])}
+</CodeBlock>
+
+A `persName` annotation must be attached to exactly one text (`incoming`) and refer to exactly one person (`outgoing`). A relationship that the shape does not list is not allowed for this kind of annotation, even if the model permits it for `Annotation` in general. A shape can also declare `properties`, such as a comment text.
+
+## The recorded data
+
+Recorded data is a separate JSON document with two lists: `nodes` and `relations`. It follows the [instance schema](/specification/json-schemas#choose-a-schema).
+
+<CodeBlock language="json" title="letters-instances.json">
+  {json(instances)}
+</CodeBlock>
+
+- A node's `id` identifies the record in this graph. `typeId` names its modelled type; the annotation uses the qualified ID of the RAMEN `Annotation` type because the project uses it directly.
+- `properties` holds the values. The letter needs a `label` because `Collection` requires one; the `uuid` is required on every record.
+- The annotation's `type` selects the `persName` shape. Its `selector` marks positions `0` to `5`, the word “Gaius” in “Gaius wrote.”.
+- A relation's `typeId` names the declared relationship; `fromId` and `toId` name the connected records.
+
+## What validation reports
+
+Validation reports problems as diagnostics. Each diagnostic has a `severity`, a stable `code`, a `message`, and a `path` or `ref` pointing to the affected data. These changes to the example produce one error each:
+
+| Change to the data              | Code                                             | Message                                                                         |
+| ------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------- |
+| Remove the `PART_OF` relation   | `INSTANCE_CARDINALITY_INVALID`                   | Feature 'PART_OF' on record 'text-gaius-1898-01' has 0 value(s), expected 1..1. |
+| Remove the `REFERS_TO` relation | `RAMEN_INSTANCE_ANNOTATION_RELATION_CARDINALITY` | Annotation 'persName' requires 1..1 matching relation(s), found 0.              |
+| Write the date as `19.12.1898`  | `CONSTRAINT_FORMAT_MISMATCH`                     | Value must be an RFC 3339 full-date.                                            |
+
+The first error comes from the relationship bounds, the second from the annotation shape, and the third from the `Date` data type. If the `persName` shape did not list the incoming `HAS_ANNOTATION` relationship, the attached annotation would be rejected with `RAMEN_INSTANCE_ANNOTATION_RELATION_NOT_ALLOWED`.
+
+See [Validation](/specification/validation) for all checks and the [reference model](/specification/reference-model) for the shared types this example builds on.

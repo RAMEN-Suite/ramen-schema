@@ -31,7 +31,7 @@ An **exchange file** includes the project model and the models it builds on, als
 
 ### Models and recorded data
 
-A project model defines types such as `Person` and the properties they may have. Recorded data contains individual people and their property values. Use the instance graph schema for those recorded nodes and relationships.
+A project model defines types such as `Person` and the properties they may have. Recorded data contains individual people and their property values. Use the instance graph schema for those recorded nodes and relationships. The [worked example](/specification/example) shows both documents side by side.
 
 ## Download schemas
 
@@ -101,4 +101,4 @@ Within a model, `id` identifies a model element. References use these IDs to con
 
 Recorded data has its own node and relationship IDs. A recorded node's `typeId` points to its modelled type. A recorded relationship's `fromId` and `toId` point to the recorded nodes it connects. Properties such as RAMEN's `uuid` are carried in the node's `properties` object.
 
-The schemas linked above define the exact fields and accepted ID syntax. For a complete project built through the API, see the [Core correspondence example](https://ramen-suite.github.io/ramen-core/guides/examples/correspondence-edition.html).
+IDs have at least 16 characters and use only `A–Z`, `a–z`, `0–9`, `-`, and `_`. The schemas linked above define the exact fields. The [worked example](/specification/example) shows a complete model and its data.
