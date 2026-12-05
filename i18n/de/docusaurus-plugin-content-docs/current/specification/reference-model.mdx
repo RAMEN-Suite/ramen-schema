@@ -56,16 +56,21 @@ Ein Projekt kann etwa eine Form `person` für Namensvorkommen in einem Text dekl
 
 Eigenschaften beschreiben einzelne Objekte. Eine Eigenschaftsdefinition nennt Namen, Datentyp und die erlaubte Anzahl von Werten. Ein Projekt kann `Letter` zum Beispiel einen verpflichtenden `title` vom Typ `String` geben.
 
-| Definition | Bedeutung                                                                                                                                                |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Datentyp   | Die Art des Werts, etwa `String`, `Boolean`, `Integer`, `Float` oder `Object`.                                                                           |
-| Bounds     | Die minimale und maximale Anzahl von Werten oder Verbindungen.                                                                                           |
-| Key        | Ein verpflichtender Einzelwert, der einen Datensatz innerhalb des deklarierenden Typs und seiner Verfeinerungen im geprüften Graphen eindeutig bestimmt. |
-| Constraint | Eine zusätzliche Regel, etwa ein Muster oder ein Datumsformat.                                                                                           |
+| Definition         | Feld          | Bedeutung                                                                                                                                                |
+| ------------------ | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Datentyp           | `typeId`      | Die Art des Werts, etwa `String`, `Boolean`, `Integer`, `Float` oder `Object`.                                                                           |
+| Bounds             | `bounds`      | Die minimale und maximale Anzahl von Werten oder Verbindungen.                                                                                           |
+| Key                | `isKey`       | Ein verpflichtender Einzelwert, der einen Datensatz innerhalb des deklarierenden Typs und seiner Verfeinerungen im geprüften Graphen eindeutig bestimmt. |
+| Eindeutige Werte   | `isUnique`    | Die Werte einer mehrwertigen Eigenschaft dürfen sich innerhalb eines Datensatzes nicht wiederholen. Standard: `true`.                                    |
+| Geordnete Werte    | `isOrdered`   | Die Reihenfolge mehrerer Werte trägt Bedeutung. Die Validierung prüft keine Reihenfolge. Standard: `true`.                                               |
+| Von Tools vergeben | `isReadOnly`  | Tools erzeugen oder berechnen den Wert; Personen geben ihn nicht ein. Standard: `false`.                                                                 |
+| Constraint         | `constraints` | Eine zusätzliche Regel, etwa ein Muster oder ein Datumsformat.                                                                                           |
 
 Das Referenzmodell liefert außerdem textbasierte Datentypen mit vordefinierten Constraints: `UUID`, `Date` für Kalenderdaten wie `1898-12-19`, `DateTime` für Datum und Uhrzeit mit Zeitzone, `URI` für absolute URIs und `Email`. Projekte können diese Typen verwenden, ohne sie neu zu deklarieren, oder [eigene](#project-data-types) deklarieren.
 
 Bounds werden als `lowerBound` und `upperBound` geschrieben. Ein verpflichtender Einzelwert nutzt `1` und `1`, ein optionaler Einzelwert `0` und `1`. Eine obere Grenze von `-1` setzt kein Maximum; die untere Grenze gilt weiterhin.
+
+`isReadOnly` legt fest, wer einen Wert liefert, nicht wie er geprüft wird. Ein Beispiel ist `uuid` in RAMEN: Ein Tool erzeugt den Wert, wenn es einen Datensatz anlegt. Ein Tool kann einen Wert auch berechnen, etwa einen Erstellungs- oder Änderungszeitpunkt. Wie ein Wert berechnet wird, hält das Modell nicht fest. Die Validierung prüft solche Werte wie alle anderen; ein Tool, das Datensätze anlegt, muss die verpflichtenden daher liefern können.
 
 Constraints schränken die Werte ein, die eine Eigenschaft akzeptiert. Ein Projekt kann etwa einen nicht leeren Titel verlangen, eine Kennung, die einem Muster entspricht, oder einen Wert zwischen `0` und `1`. Jede Constraint nennt eine Regelsprache (`language`) und einen Ausdruck (`expression`):
 

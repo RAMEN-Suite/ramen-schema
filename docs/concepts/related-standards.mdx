@@ -43,6 +43,8 @@ For annotations, projects can use these lifecycle terms from the W3C Web Annotat
 
 `URI` and `DateTime` are supplied by the RAMEN reference model. A creator value identifies the agent by an absolute URI. For W3C exchange, timestamps must use UTC ending in `Z`; RAMEN's `DateTime` also accepts other timezone offsets.
 
+Tools usually set these values themselves. Mark such properties with [`isReadOnly`](/specification/reference-model#properties-and-constraints) so that data-entry tools display them without offering them for editing.
+
 Declare shared properties on a refinement of the relevant base type. For example, `EditorialAnnotation` can provide provenance properties for annotations, and `Transcription` for transcribed content. Properties needed only by particular annotation kinds can be declared in their shapes. Optional bounds allow records without provenance, including older imports.
 
 Tools can set provenance values when creating or changing records and should preserve existing attribution on import. This requires explicit tool support.

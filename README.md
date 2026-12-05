@@ -99,8 +99,6 @@ Tool screenshots are stored in `static/images/tools/<tool>/`. Capture them at 14
 
 German translations live in `i18n/de/`: pages in `docusaurus-plugin-content-docs/current/` with the same paths as in `docs/`, and interface strings in the JSON files next to them. Pages without a translation fall back to English. Give translated headings the English anchor as an explicit ID, written `## Überschrift \{#english-heading}` (the escaped form is needed because `future.v4` turns off the MDX 1 shortcut), so links with anchors work in both languages. German screenshots use the German Nori interface and are stored in `static/images/tools/<tool>/de/` with the same file names. After adding navbar, footer, or sidebar labels, run `npx docusaurus write-translations --locale de` and translate the new entries. The development server serves one language at a time: run `npm run start:de` to preview the German site, or `npm run build` and `npm run serve` to see both.
 
-Write "project" rather than "edition", so the documentation does not suggest that RAMEN serves digital editions only.
-
 ## Publishing specifications
 
 Local dependency installation automatically synchronises the schemas and reference model from the locked `@ramen-suite/core` package into `specifications/`. The archive keeps the latest synced content at each canonical URL. New version URLs are added without removing older versions. Replacing content under an existing URL requires an explicit `npm run schemas:sync -- --replace`; a normal install or sync never overwrites existing snapshots. Schemas are copied byte for byte, and the reference model is serialised from Core's exported object. SHA-256 checksums verify the checked-in snapshots, not a permanent content freeze.

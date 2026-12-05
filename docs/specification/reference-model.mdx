@@ -56,16 +56,21 @@ For example, a project can declare a `person` shape for name occurrences in a te
 
 Properties describe individual objects. A property definition specifies its name, data type, and permitted number of values. For example, a project can give `Letter` a required `title` of type `String`.
 
-| Definition | Meaning                                                                                                                          |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Data type  | The kind of value, such as `String`, `Boolean`, `Integer`, `Float`, or `Object`.                                                 |
-| Bounds     | The minimum and maximum number of values or connections.                                                                         |
-| Key        | A required, single value that uniquely identifies a record within the declaring type and its refinements in the validated graph. |
-| Constraint | An additional rule, such as a pattern or a date format.                                                                          |
+| Definition        | Field         | Meaning                                                                                                                          |
+| ----------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Data type         | `typeId`      | The kind of value, such as `String`, `Boolean`, `Integer`, `Float`, or `Object`.                                                 |
+| Bounds            | `bounds`      | The minimum and maximum number of values or connections.                                                                         |
+| Key               | `isKey`       | A required, single value that uniquely identifies a record within the declaring type and its refinements in the validated graph. |
+| Unique values     | `isUnique`    | The values of a multi-valued property must not repeat within one record. Default: `true`.                                        |
+| Ordered values    | `isOrdered`   | The order of several values carries meaning. Validation does not check an order. Default: `true`.                                |
+| Assigned by tools | `isReadOnly`  | Tools generate or compute the value; people do not enter it. Default: `false`.                                                   |
+| Constraint        | `constraints` | An additional rule, such as a pattern or a date format.                                                                          |
 
 The reference model also provides string-based data types with predefined constraints: `UUID`, `Date` for calendar dates such as `1898-12-19`, `DateTime` for dates and times with a timezone, `URI` for absolute URIs, and `Email`. Projects can use these types without declaring them again, or declare [their own](#project-data-types).
 
 Bounds are written as `lowerBound` and `upperBound`. A required single value uses `1` and `1`; an optional single value uses `0` and `1`. An upper bound of `-1` sets no maximum; the lower bound still applies.
+
+`isReadOnly` states who supplies a value, not how it is checked. RAMEN's `uuid` is an example: a tool generates it when it creates a record. A tool can also compute a value, such as a creation or modification time. The model does not record how a value is computed. Validation checks these values like any other, so a tool that creates records must be able to supply the required ones.
 
 Constraints restrict the values a property accepts. For example, a project can require a non-empty title, an identifier matching a pattern, or a score between `0` and `1`. Each constraint names a rule `language` and an `expression`:
 

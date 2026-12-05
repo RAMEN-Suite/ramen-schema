@@ -84,7 +84,7 @@ Ein Projekt verweist auf ein Element eines importierten Modells über eine **qua
 | Flag         | Bedeutung bei `true`                                                                                                                             |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `isKey`      | Der Wert kennzeichnet den Datensatz. Er muss genau einmal vorhanden und unter den Datensätzen des Typs und seiner Verfeinerungen eindeutig sein. |
-| `isReadOnly` | Tools dürfen den Wert beim Anlegen eines Datensatzes setzen, sollten ihn später aber nicht ändern.                                               |
+| `isReadOnly` | Tools vergeben den Wert, etwa indem sie ihn erzeugen oder berechnen; Personen geben ihn nicht ein.                                               |
 | `isUnique`   | Eine Eigenschaft mit mehreren Werten darf innerhalb eines Datensatzes keinen Wert wiederholen.                                                   |
 | `isOrdered`  | Bei einer Eigenschaft mit mehreren Werten trägt deren Reihenfolge Bedeutung.                                                                     |
 

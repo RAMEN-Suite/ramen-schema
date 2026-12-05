@@ -72,7 +72,8 @@ const config: Config = {
       },
       {
         name: 'keywords',
-        content: 'RAMEN, digital scholarly editions, editorial data, annotations, project models, validation',
+        content:
+          'RAMEN, digital scholarship, digital scholarly editions, editorial data, annotations, project models, validation',
       },
     ],
 

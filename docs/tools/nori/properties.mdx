@@ -58,14 +58,14 @@ Each property row has these controls, from left to right:
 
 <Screenshot
   src="/images/tools/nori/nori-property-settings.jpg"
-  alt="Settings for date. Under General, Require a value is switched on, Read-only values is off, and Use as ID is unavailable because uuid is already the ID. The description explains the date."
+  alt="Settings for date. Under General, Require a value is switched on, Assigned automatically is off, and Use as ID is unavailable because uuid is already the ID. The description explains the date."
   width={600}
 />
 
 Select the sliders icon in the `date` row.
 
 - **Require a value** makes the property mandatory. Switch it on: every letter needs a date. Required properties show a red asterisk. In the model file, this sets the property's lower [bound](/specification/reference-model#properties-and-constraints) to `1`.
-- **Read-only values** tells editing tools that a value cannot change once set.
+- **Assigned automatically** marks a value that tools generate or compute, such as `uuid` or a creation time. People recording data see the value but cannot edit it.
 - **Use as ID** marks the property that identifies a record. The specification calls it a [key](/specification/reference-model#properties-and-constraints). RAMEN's `uuid` already does this, so the switch is unavailable.
 - **Description** explains the property to the people who record data. Write one for every property whose meaning is not obvious.
 

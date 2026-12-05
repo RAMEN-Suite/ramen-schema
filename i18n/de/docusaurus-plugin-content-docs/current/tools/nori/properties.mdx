@@ -58,14 +58,14 @@ Jede Eigenschaftszeile hat von links nach rechts diese Bedienelemente:
 
 <Screenshot
   src="/images/tools/nori/de/nori-property-settings.jpg"
-  alt="Einstellungen für date. Unter Allgemein ist Wert erforderlich eingeschaltet, Werte schreibschützen ist aus, und Als Kennung verwenden ist nicht verfügbar, weil uuid bereits die Kennung ist. Die Beschreibung erklärt das Datum."
+  alt="Einstellungen für date. Unter Allgemein ist Wert erforderlich eingeschaltet, Automatisch vergeben ist aus, und Als Kennung verwenden ist nicht verfügbar, weil uuid bereits die Kennung ist. Die Beschreibung erklärt das Datum."
   width={600}
 />
 
 Wähle das Regler-Symbol in der Zeile `date`.
 
 - **Wert erforderlich** macht die Eigenschaft verpflichtend. Schalte es ein: Jeder Brief braucht ein Datum. Pflichteigenschaften zeigen ein rotes Sternchen. In der Modelldatei setzt das die untere [Grenze (bound)](/specification/reference-model#properties-and-constraints) der Eigenschaft auf `1`.
-- **Werte schreibschützen** teilt Erfassungstools mit, dass sich ein Wert nach dem Setzen nicht mehr ändern darf.
+- **Automatisch vergeben** markiert einen Wert, den Tools erzeugen oder berechnen, etwa `uuid` oder einen Erstellungszeitpunkt. Personen, die Daten erfassen, sehen den Wert, können ihn aber nicht bearbeiten.
 - **Als Kennung verwenden** markiert die Eigenschaft, die einen Datensatz identifiziert. Die Spezifikation nennt sie [Key](/specification/reference-model#properties-and-constraints). Bei RAMEN übernimmt das bereits `uuid`, deshalb ist der Schalter nicht verfügbar.
 - **Beschreibung** erklärt die Eigenschaft den Personen, die Daten erfassen. Schreib eine für jede Eigenschaft, deren Bedeutung nicht offensichtlich ist.
 

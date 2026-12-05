@@ -43,6 +43,8 @@ Für Annotationen können Projekte diese Lebenszyklus-Begriffe aus dem W3C Web A
 
 `URI` und `DateTime` liefert das Referenzmodell von RAMEN. Ein Wert für `creator` bezeichnet den Akteur über eine absolute URI. Für den Austausch nach W3C müssen Zeitstempel UTC verwenden und auf `Z` enden; `DateTime` in RAMEN akzeptiert auch andere Zeitzonenversätze.
 
+Tools setzen diese Werte meist selbst. Kennzeichne solche Eigenschaften mit [`isReadOnly`](/specification/reference-model#properties-and-constraints), damit Erfassungstools sie anzeigen, aber nicht zur Bearbeitung anbieten.
+
 Deklariere gemeinsame Eigenschaften an einer Verfeinerung des jeweiligen Basistyps. `EditorialAnnotation` kann zum Beispiel Provenienz-Eigenschaften für Annotationen bereitstellen und `Transcription` für transkribierte Inhalte. Eigenschaften, die nur bestimmte Arten von Annotationen brauchen, lassen sich in deren Formen deklarieren. Optionale Grenzen erlauben Datensätze ohne Provenienz, etwa aus älteren Importen.
 
 Tools können Provenienzwerte setzen, wenn sie Datensätze anlegen oder ändern, und sollten bestehende Zuschreibungen beim Import erhalten. Das setzt ausdrückliche Unterstützung im Tool voraus.

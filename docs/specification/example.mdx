@@ -84,7 +84,7 @@ A project refers to an element of an imported model with a **qualified ID**: the
 | Flag         | Meaning when `true`                                                                                                    |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------- |
 | `isKey`      | The value identifies the record. It must be present once and unique among the records of the type and its refinements. |
-| `isReadOnly` | Tools may set the value when creating a record but should not change it later.                                         |
+| `isReadOnly` | Tools assign the value, for example by generating or computing it; people do not enter it.                             |
 | `isUnique`   | A property with several values must not repeat a value within one record.                                              |
 | `isOrdered`  | For a property with several values, their order carries meaning.                                                       |
 
