@@ -1,17 +1,17 @@
 {
   "name": "ramen-schema",
   "version": "0.0.0",
+  "private": true,
   "license": "Apache-2.0",
   "author": {
     "name": "Sebastian Enns",
     "email": "mail@sebenns.com",
     "url": "https://www.sebenns.com"
   },
-  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
-    "schemas:sync": "node tools/export-specifications.ts --sync",
-    "schemas:export": "node tools/export-specifications.ts",
-    "postinstall": "node tools/export-specifications.ts --install",
     "prestart": "npm run schemas:export",
     "start": "docusaurus start",
     "prestart:de": "npm run schemas:export",
@@ -19,31 +19,33 @@
     "prebuild": "npm run schemas:export",
     "build": "docusaurus build",
     "serve": "docusaurus serve",
+    "schemas:export": "node tools/export-specifications.ts",
+    "schemas:sync": "node tools/export-specifications.ts --sync",
     "typecheck": "tsc && tsc --project tools/tsconfig.json",
     "test": "node --test tools/*.test.ts",
     "format": "prettier --check docs i18n src tools docusaurus.config.ts sidebars.ts tsconfig.json package.json README.md .github/workflows",
     "format:fix": "prettier --write docs i18n src tools docusaurus.config.ts sidebars.ts tsconfig.json package.json README.md .github/workflows",
-    "deploy:pages": "npm run build",
+    "postinstall": "node tools/export-specifications.ts --install",
     "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",
     "@docusaurus/faster": "^3.10.2",
     "@docusaurus/preset-classic": "^3.10.2",
-    "@mdx-js/react": "^3.0.0",
-    "prism-react-renderer": "^2.3.0",
+    "@mdx-js/react": "^3.1.1",
+    "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@docusaurus/module-type-aliases": "^3.10.2",
     "@docusaurus/tsconfig": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
     "@ramen-suite/core": "0.3.0",
     "@types/node": "26.6.11",
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.3",
     "prettier": "^3.10.1",
     "typescript": "~6.0.2"
   },
@@ -58,8 +60,5 @@
       "last 3 firefox version",
       "last 5 safari version"
     ]
-  },
-  "engines": {
-    "node": ">=22.18.0"
   }
 }
