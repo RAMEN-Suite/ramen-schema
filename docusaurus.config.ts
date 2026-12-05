@@ -37,7 +37,12 @@ const config: Config = {
 
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    // Pages without a German translation fall back to English.
+    locales: ['en', 'de'],
+    localeConfigs: {
+      en: { label: 'English', htmlLang: 'en' },
+      de: { label: 'Deutsch', htmlLang: 'de' },
+    },
   },
 
   presets: [
@@ -108,6 +113,10 @@ const config: Config = {
           to: '/publications',
           position: 'right',
           label: 'Publications',
+        },
+        {
+          type: 'localeDropdown',
+          position: 'right',
         },
         {
           href: 'https://www.npmjs.com/package/@ramen-suite/core',

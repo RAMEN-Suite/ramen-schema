@@ -97,6 +97,8 @@ Concept and specification diagrams are editable SVGs in `static/images/concepts/
 
 Tool screenshots are stored in `static/images/tools/<tool>/`. Capture them at 1440 × 900 CSS pixels with a device scale factor of 2, in the light theme and English interface, then save them as JPEG with at most 1920 pixels width and quality 82, for example with `sips -s format jpeg -s formatOptions 82 -Z 1920`.
 
+German translations live in `i18n/de/`: pages in `docusaurus-plugin-content-docs/current/` with the same paths as in `docs/`, and interface strings in the JSON files next to them. Pages without a translation fall back to English. Give translated headings the English anchor as an explicit ID, written `## Überschrift \{#english-heading}` (the escaped form is needed because `future.v4` turns off the MDX 1 shortcut), so links with anchors work in both languages. German screenshots use the German Nori interface and are stored in `static/images/tools/<tool>/de/` with the same file names. After adding navbar, footer, or sidebar labels, run `npx docusaurus write-translations --locale de` and translate the new entries. The development server serves one language at a time: run `npm run start:de` to preview the German site, or `npm run build` and `npm run serve` to see both.
+
 Write "project" rather than "edition", so the documentation does not suggest that RAMEN serves digital editions only.
 
 ## Publishing specifications

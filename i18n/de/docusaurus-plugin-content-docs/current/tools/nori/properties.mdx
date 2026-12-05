@@ -1,0 +1,115 @@
+---
+title: Eigenschaften und Regeln
+description: Einem Knotentyp Eigenschaften geben, Datentypen wählen und Validierungsregeln festlegen.
+slug: /tools/nori/properties
+---
+
+import Screenshot, { Marker } from '@site/src/components/Screenshot';
+
+# Eigenschaften und Regeln
+
+Eigenschaften beschreiben, was ein Datensatz enthält. In diesem Kapitel gibst du `Letter` ein Datum und eine Zusammenfassung, legst fest, welche Werte gültig sind, und nutzt Vorschläge für `Text`.
+
+## Den Knoteneditor öffnen \{#open-the-node-editor}
+
+Wähle `Letter` im Graphen aus und dann **Knoten bearbeiten** unter **Details**.
+
+<Screenshot
+  src="/images/tools/nori/de/nori-node-editor.jpg"
+  alt="Der Knoteneditor für Letter mit nummerierten Markierungen: 1 der Typ Letter, der Collection verfeinert, über seiner Stelle im Graphen; 2 die Tabs Eigenschaften und Beziehungen; 3 Geerbte Eigenschaften uuid und label; 4 der Abschnitt Aus Korrespondenz Brons mit date und summary; 5 die leere Zeile Neue Eigenschaft; 6 Vorschläge."
+  markers={[
+    { x: 8.47, y: 5.29 },
+    { x: 61.6, y: 3.97 },
+    { x: 48, y: 12.1 },
+    { x: 49.9, y: 28.31 },
+    { x: 69.83, y: 42.79 },
+    { x: 44.4, y: 88.69 },
+  ]}
+/>
+
+| Teil                                         | Funktion                                                                                             |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| <Marker n={1}>Typ</Marker>                   | Name des Typs und der Typ, den er verfeinert, über seinen Nachbarn im Graphen                        |
+| <Marker n={2}>Tabs</Marker>                  | Wechsel zwischen **Eigenschaften** und **Beziehungen**; `Annotation` hat zusätzlich **Annotationen** |
+| <Marker n={3}>Geerbte Eigenschaften</Marker> | Eigenschaften aus RAMEN und tieferen Ebenen; sie lassen sich hier nicht ändern                       |
+| <Marker n={4}>Dein Projekt</Marker>          | Die Eigenschaften, die du hinzufügst, in einem Abschnitt mit dem Namen deines Projekts               |
+| <Marker n={5}>Neue Eigenschaft</Marker>      | Die Zeile, in der du die nächste Eigenschaft hinzufügst                                              |
+| <Marker n={6}>Vorschläge</Marker>            | Häufige Ergänzungen, die zum Basistyp passen                                                         |
+
+## Eigenschaften hinzufügen \{#add-properties}
+
+1. Tippe in der Zeile **Neue Eigenschaft…** <Marker n={5} /> `date`.
+2. Tippe im Datentyp-Feld daneben `Date` und drücke <kbd>Enter</kbd>. Nori legt die Eigenschaft an.
+3. Tippe `summary` in die neue leere Zeile und drücke <kbd>Enter</kbd>. Ohne Auswahl ist der Datentyp `String`.
+
+`Date` akzeptiert Kalenderdaten wie `1898-12-19`. Weitere mitgelieferte Typen sind unter anderem `DateTime`, `URI`, `Email`, `Integer`, `Float` und `Boolean`. Gib `Person` auf dieselbe Weise `gnd` als `URI` und `birthDate` als `Date`.
+
+Jede Eigenschaftszeile hat von links nach rechts diese Bedienelemente:
+
+| Element                 | Damit kannst du                                                           |
+| ----------------------- | ------------------------------------------------------------------------- |
+| Griff (⋮⋮)              | die Eigenschaft an eine andere Position ziehen                            |
+| Buch-Symbol             | die Datentypen öffnen, siehe [Datentypen anlegen](/tools/nori/data-types) |
+| Ebenen-Symbol           | mehrere Werte erlauben, etwa mehrere Daten für einen Brief                |
+| Regler-Symbol           | die Einstellungen und Validierungsregeln der Eigenschaft öffnen           |
+| Kopieren und Papierkorb | die Eigenschaft duplizieren oder entfernen                                |
+
+## Eine Eigenschaft verpflichtend machen \{#make-a-property-required}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-property-settings.jpg"
+  alt="Einstellungen für date. Unter Allgemein ist Wert erforderlich eingeschaltet, Werte schreibschützen ist aus, und Als Kennung verwenden ist nicht verfügbar, weil uuid bereits die Kennung ist. Die Beschreibung erklärt das Datum."
+  width={600}
+/>
+
+Wähle das Regler-Symbol in der Zeile `date`.
+
+- **Wert erforderlich** macht die Eigenschaft verpflichtend. Schalte es ein: Jeder Brief braucht ein Datum. Pflichteigenschaften zeigen ein rotes Sternchen. In der Modelldatei setzt das die untere [Grenze (bound)](/specification/reference-model#properties-and-constraints) der Eigenschaft auf `1`.
+- **Werte schreibschützen** teilt Erfassungstools mit, dass sich ein Wert nach dem Setzen nicht mehr ändern darf.
+- **Als Kennung verwenden** markiert die Eigenschaft, die einen Datensatz identifiziert. Die Spezifikation nennt sie [Key](/specification/reference-model#properties-and-constraints). Bei RAMEN übernimmt das bereits `uuid`, deshalb ist der Schalter nicht verfügbar.
+- **Beschreibung** erklärt die Eigenschaft den Personen, die Daten erfassen. Schreib eine für jede Eigenschaft, deren Bedeutung nicht offensichtlich ist.
+
+Wenn **Mehrere Werte erlauben** an ist, regelt ein dritter Tab, **Listeneinstellungen**, die Anzahl der Werte, ob ihre Reihenfolge erhalten bleibt und ob sich ein Wert wiederholen darf.
+
+## Werte einschränken \{#restrict-values}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-property-rules.jpg"
+  alt="Der Tab Validierungsregeln für summary. Maximale Textlänge ist 500; minimale Länge, Textmuster und erlaubte Werte sind leer."
+  width={600}
+/>
+
+Öffne die Einstellungen von `summary`, wechsle zu **Validierungsregeln** und setze **Maximale Textlänge** auf `500`. Welche Regeln verfügbar sind, hängt vom Datentyp ab:
+
+| Regel                        | Gilt für        | Beispiel                               |
+| ---------------------------- | --------------- | -------------------------------------- |
+| Minimale und maximale Länge  | Text            | höchstens 500 Zeichen                  |
+| Textmuster                   | Text            | `^BR-[0-9]{4}$` akzeptiert `BR-0042`   |
+| Minimaler und maximaler Wert | Zahlen          | eine Seitenzahl ab 1                   |
+| Erlaubte Werte               | Text und Zahlen | ein Wert pro Zeile, etwa `de` und `en` |
+
+Die Modelldatei speichert diese Regeln als [Constraints](/specification/reference-model#properties-and-constraints). Ein Muster ist ein regulärer Ausdruck. Beginne es mit `^` und beende es mit `$`, damit es den ganzen Wert prüft.
+
+:::tip
+
+Wenn mehrere Eigenschaften dieselbe Regel brauchen, lege sie einmal als [Datentyp](/tools/nori/data-types) an, statt sie bei jeder Eigenschaft zu wiederholen.
+
+:::
+
+## Vorschläge nutzen \{#use-property-suggestions}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-property-suggestions.jpg"
+  alt="Die Leiste Vorschläge mit Provenienz hinzufügen, Text hinzufügen und Bild hinzufügen."
+/>
+
+Unter dem Editor bietet **Vorschläge** <Marker n={6} /> häufige Ergänzungen, die zum Basistyp passen. Öffne `Text` und wähle **Text hinzufügen**: Nori ergänzt eine Eigenschaft `text` für die Transkription. Füge eine Eigenschaft `language` von Hand hinzu. Andere Vorschläge ergänzen Provenienz (wer einen Datensatz wann angelegt hat), eine Bild-URL, eine Sprache oder einen Medientyp. Warum Provenienz wichtig ist, erklärt [Provenienz](/concepts/related-standards#provenance).
+
+<Screenshot
+  src="/images/tools/nori/de/nori-letter-properties.jpg"
+  alt="Der Knoteneditor für Letter nach dem nächsten Kapitel: date (Date, Pflicht), summary (String), shelfmark (Shelfmark) und kind (LetterKind)."
+/>
+
+Das [Referenzmodell](/specification/reference-model#properties-and-constraints) beschreibt die Regeln, die RAMEN unterstützt.
+
+Weiter: [Datentypen anlegen](/tools/nori/data-types).

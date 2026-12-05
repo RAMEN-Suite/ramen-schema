@@ -1,0 +1,72 @@
+---
+title: Arbeit wiederverwenden und schneller arbeiten
+description: Annotationstypen zwischen Projekten übertragen, Vorhandenes duplizieren und Tastenkürzel nutzen.
+slug: /tools/nori/advanced/reuse
+---
+
+import Screenshot from '@site/src/components/Screenshot';
+
+# Arbeit wiederverwenden und schneller arbeiten
+
+Die meisten Projekte haben mehr gemeinsam, als sie trennt. Dieses Kapitel zeigt, wie du Arbeit von einem Projekt ins nächste mitnimmst und dich mit der Tastatur durch Nori bewegst.
+
+## Annotationstypen übertragen \{#transfer-annotation-types}
+
+Annotationstypen brauchen oft die meiste Zeit. Du kannst sie ohne den Rest des Modells zwischen Projekten übertragen.
+
+**Exportieren**
+
+1. Öffne den Knoten `Annotation` im Knoteneditor und wechsle zu **Annotationen**.
+2. Wähle das Menü (⋮) neben deinem Projektnamen und dann **Annotationen exportieren**.
+3. Wähle die Annotationstypen aus, die du exportieren möchtest, und speichere die Datei.
+
+Die Datei enthält Namen, Beschreibungen und Eigenschaften, einschließlich der eigenen Datentypen, die diese Eigenschaften brauchen. Regeln für Beziehungen enthält sie nicht, weil das Zielprojekt andere Knotentypen haben kann.
+
+**Importieren**
+
+1. Wähle im anderen Projekt im selben Menü **Annotationen importieren**.
+2. Lege die Datei ab oder wähle sie aus und bestimme die Annotationstypen, die du importieren möchtest.
+3. Lege für jeden importierten Typ **Annotiert** und **Verweist** fest, wie in [Annotationstypen festlegen](/tools/nori/annotation-types).
+
+Ein importierter Typ ersetzt einen vorhandenen Typ mit demselben Namen. Gibt es bereits einen gleichnamigen Datentyp mit anderer Definition, bricht Nori ab und bittet dich, zuerst einen von beiden umzubenennen.
+
+## Duplizieren statt neu anfangen \{#duplicate-instead-of-starting-over}
+
+| Um … zu kopieren     | nutze                                                                      |
+| -------------------- | -------------------------------------------------------------------------- |
+| einen Knotentyp      | **Knoten duplizieren** daneben unter **Verfeinerungen**                    |
+| eine Eigenschaft     | das Kopieren-Symbol in ihrer Zeile                                         |
+| einen Annotationstyp | das Kopieren-Symbol daneben in der Liste der Annotationen                  |
+| ein ganzes Projekt   | **Duplizieren** unter **Projekt öffnen**, etwa vor einer größeren Änderung |
+
+Kopien bekommen einen freien Namen wie `PersonCopy`; benenne sie gleich um.
+
+## Sich in einem großen Modell bewegen \{#navigate-a-large-model}
+
+- **Knoten suchen…** unten in **Verfeinerungen** und **Basisknoten** filtert die Listen.
+- Im Knoteneditor öffnet **Zu Knoten springen…** einen anderen Typ, ohne zum Graphen zurückzukehren. Die Pfeile neben geerbten Eigenschaften führen zu dem Typ, der sie festlegt.
+- Der kleine Graph im Knoteneditor zeigt nur die Nachbarn des aktuellen Typs. **Gesamter Graph** (<kbd>G</kbd>) zeigt alles.
+- Schließe Bereiche, die du nicht brauchst: <kbd>R</kbd> schaltet **Verfeinerungen** um, <kbd>B</kbd> **Basisknoten**, <kbd>M</kbd> **Modellebenen** und <kbd>I</kbd> **Details**.
+
+## Tastenkürzel nutzen und ändern \{#use-and-change-shortcuts}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-shortcuts.jpg"
+  alt="Der Tab Tastenkürzel in den Einstellungen, gruppiert in Ansichten, Graph & Beziehungen, Projekt und Navigation. Beispiele: Beziehung ziehen L, Ansicht einpassen F, Modellprüfung Umschalt V, Modell exportieren Umschalt Cmd E."
+  width={600}
+/>
+
+**Einstellungen** (<kbd>,</kbd>) → **Tastenkürzel** listet alle Tastenkürzel. Wähle ein Feld und drücke die neue Tastenkombination, um eines zu ändern; Nori warnt, wenn die Kombination schon belegt ist. **Standardkürzel wiederherstellen** macht deine Änderungen rückgängig.
+
+| Aufgabe                        | Standard                          |
+| ------------------------------ | --------------------------------- |
+| Auswählen                      | <kbd>V</kbd>                      |
+| Beziehung ziehen               | <kbd>L</kbd>                      |
+| Knoten & Beziehungen entfernen | <kbd>E</kbd>                      |
+| Ansicht einpassen              | <kbd>F</kbd>                      |
+| Layout zurücksetzen            | <kbd>⇧ R</kbd>                    |
+| Modellprüfung                  | <kbd>⇧ V</kbd>                    |
+| Modell exportieren             | <kbd>⇧ ⌘ E</kbd>                  |
+| Rückgängig / Wiederholen       | <kbd>⌘ Z</kbd> / <kbd>⇧ ⌘ Z</kbd> |
+
+Im Graphen wechselt <kbd>Tab</kbd> zwischen Knoten und <kbd>Enter</kbd> wählt einen aus, auch beim Ziehen von Beziehungen. <kbd>+</kbd>, <kbd>-</kbd> und <kbd>0</kbd> zoomen und passen die Ansicht ein. In einer Eigenschaftsliste verschieben <kbd>Alt</kbd> und die Pfeiltasten die ausgewählte Eigenschaft; mit zusätzlich <kbd>⇧</kbd> springt sie an den Anfang oder das Ende.

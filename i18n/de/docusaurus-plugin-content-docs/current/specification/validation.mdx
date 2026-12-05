@@ -1,0 +1,84 @@
+---
+title: Validierung
+description: Dokumentstruktur, Regeln des Projektmodells und erfasste RAMEN-Daten prüfen.
+---
+
+import Figure from '@site/src/components/Figure';
+
+# Validierung
+
+Die Validierung prüft Dokumentstruktur, Modelldefinitionen und erfasste Daten. RAMEN Core stellt diese Prüfungen bereit. Besteht die Prüfung, folgen die Daten den deklarierten Regeln; ob sie wissenschaftlich zutreffen, muss weiterhin editorisch geprüft werden.
+
+## Die Dokumentstruktur prüfen \{#check-the-document-structure}
+
+JSON Schema prüft Pflichtfelder, Werttypen und andere strukturelle Bedingungen. Beginne mit dem [Schema für dein Dokument](/specification/json-schemas).
+
+Ein Schema kann zum Beispiel verlangen, dass ein Feld einen Text enthält. Um eine erfasste Beziehung zu prüfen, braucht es außerdem das Projektmodell, das ihre erlaubten Quell- und Zieltypen festlegt.
+
+## Das Projektmodell prüfen \{#check-the-project-model}
+
+RAMEN Core löst Verweise zwischen Modellelementen auf und prüft die Deklarationen des Modells. Dazu gehören importierte Modelle, geerbte Definitionen, Einschränkungen von Beziehungen, Annotationsformen, Namen und Kennungen. Namen von Knoten- und Datentypen müssen zum Beispiel 1–40 Zeichen haben und dürfen nicht mit anderen Namen im Projekt kollidieren.
+
+Ein RAMEN-Projekt muss das Referenzmodell von RAMEN importieren, direkt oder über ein anderes Modell. Die Modelle, von denen es abhängt, müssen für diese Prüfungen verfügbar sein.
+
+## Erfasste Daten prüfen \{#check-recorded-data}
+
+RAMEN Core prüft erfasste Knoten und Beziehungen gegen ein gültiges Projektmodell. Dazu gehören Pflichteigenschaften, Datentypen, Keys, Constraints, erlaubte Beziehungen, Kardinalitäten und Annotationsformen.
+
+### Eigenschaftswerte \{#property-values}
+
+Verschiedene Regeln beantworten verschiedene Fragen:
+
+| Regel       | Beispiel für eine Projektanforderung                                                   | Was gegen die Regel verstößt                            |
+| ----------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Pflichtwert | Ein `Letter` muss genau einen `title` haben.                                           | Der Titel fehlt.                                        |
+| Datentyp    | Ein `score` muss ein `Float` sein.                                                     | Der Wert ist der Text `"high"`.                         |
+| Constraint  | Ein Titel muss mindestens ein Zeichen enthalten.                                       | Der Wert ist der leere Text `""`.                       |
+| Constraint  | Ein Wert muss zwischen `0` und `1` liegen.                                             | Der Wert ist `1.5`.                                     |
+| Key         | Eine `uuid` muss in ihrem deklarierenden Typ und seinen Verfeinerungen eindeutig sein. | Zwei Datensätze in diesem Bereich nutzen dieselbe UUID. |
+
+Einen Text zu verlangen schließt einen leeren Text noch nicht aus. Diese zusätzliche Regel liefert eine Constraint. Die verfügbaren Regelsprachen beschreibt das [Referenzmodell](/specification/reference-model#properties-and-constraints).
+
+### Verbindungen \{#connections}
+
+Ein Projekt kann zum Beispiel verlangen, dass jeder `Witness` zu genau einem `Letter` gehört. Die Abbildung vergleicht eine erlaubte Verbindung mit zwei Verbindungen, die gegen diese Regel verstoßen. Auch eine Abschrift ohne Brief würde die Prüfung nicht bestehen; dieser Fall ist nicht abgebildet.
+
+<Figure
+  id="fig:cardinality-validation"
+  number="1"
+  src="/images/specification/cardinality-validation.svg"
+  alt="Das Projekt verlangt, dass jeder Witness Teil genau eines Letter ist. Eine Abschrift, die mit einem Brief verbunden ist, erfüllt die Regel. Eine Abschrift, die mit zwei Briefen verbunden ist, verstößt dagegen."
+  caption="Dieselbe Projektregel, angewendet auf zwei Beispiele erfasster Daten."
+  width={700}
+  minWidth={600}
+/>
+
+Prüfungen von Verbindungszahlen oder der Eindeutigkeit von Keys brauchen den vollständigen geprüften Graphen. Ein einzelner Datensatz oder eine neue Verbindung allein liefert diesen Kontext nicht.
+
+## Ergebnisse lesen \{#read-the-results}
+
+Core meldet jeden Befund als Diagnose:
+
+| Feld       | Bedeutung                                                             |
+| ---------- | --------------------------------------------------------------------- |
+| `severity` | `error`, `warn` oder `info`. Nur Fehler lassen die Prüfung scheitern. |
+| `code`     | Eine stabile Kennung wie `INSTANCE_CARDINALITY_INVALID`.              |
+| `message`  | Eine lesbare Erklärung.                                               |
+| `path`     | Die Stelle im geprüften Dokument, etwa `/nodes/0/properties/date`.    |
+| `ref`      | Die ID des Modellelements oder Datensatzes, den der Befund betrifft.  |
+
+Tools können über den Code auf einen Befund reagieren und über den Pfad den betroffenen Datensatz hervorheben. Das [ausgearbeitete Beispiel](/specification/example#what-validation-reports) zeigt typische Befunde.
+
+## Versionen verstehen \{#understand-versions}
+
+Drei Versionsnummern beschreiben verschiedene Teile des Systems.
+
+| Version                           | Was sie bezeichnet                                       |
+| --------------------------------- | -------------------------------------------------------- |
+| Version des Core-Pakets           | Das installierte Release von `@ramen-suite/core`.        |
+| Version des Dokumentformats       | Das Format, das die `$schema`-URL eines Dokuments wählt. |
+| Version des RAMEN-Referenzmodells | Das gemeinsame Modell, auf dem ein Projekt aufbaut.      |
+
+Diese Versionen sind unabhängig voneinander. Prüfe beim Austausch eines Dokuments seine Schema-URL und Modellimporte ebenso wie die Core-Version deiner Anwendung.
+
+Frühere Schemas und Referenzmodelle bleiben unter ihren versionierten URLs verfügbar. Archivierte Downloads findest du unter [Frühere Versionen](/specification/json-schemas#earlier-versions).

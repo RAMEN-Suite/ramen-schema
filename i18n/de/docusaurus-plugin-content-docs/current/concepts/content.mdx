@@ -1,0 +1,159 @@
+---
+title: Inhalte erfassen
+description: Wie RAMEN Quellenmaterial speichert oder referenziert und mit Annotationen verbindet.
+slug: /concepts/content
+---
+
+import Figure from '@site/src/components/Figure';
+
+# Inhalte erfassen
+
+Ein `Content`-Knoten speichert Material wie eine Transkription, ein Bild oder ein kodiertes Dokument oder verweist darauf. Sammlungen ordnen dieses Material; Annotationen ergänzen Struktur, Deutung oder Kommentar.
+
+Eine Transkription kann zum Beispiel über `PART_OF` zu einer Abschrift gehören. Eine über `HAS_ANNOTATION` angehängte Annotation kann einen Namen markieren oder eine Textstelle kommentieren.
+
+<Figure
+  id="fig:content"
+  number="1"
+  src="/images/concepts/part-content.svg"
+  alt="Content ist PART_OF einer Collection und HAS_ANNOTATION eine Annotation."
+  caption="Inhalte sind mit ihrem editorischen Kontext und ihren Annotationen verbunden."
+  width={700}
+/>
+
+## Eigenschaften für Inhalte wählen \{#choosing-content-properties}
+
+Projekte können `Content` zu Typen wie `Text` oder `Image` verfeinern. Sie legen die Eigenschaften fest, die das Material speichern oder darauf verweisen. Diese Namen und Eigenschaften wählt das Projekt; RAMEN schreibt sie nicht vor.
+
+| Beispieltyp | Beispieleigenschaft | Was sie enthält                    |
+| ----------- | ------------------- | ---------------------------------- |
+| `Text`      | `text`              | Die Transkription als reiner Text. |
+| `Image`     | `url`               | Einen Link auf ein Bild.           |
+
+:::note[Für Tool-Entwickler:innen]
+
+Stimmt diese Eigenschaften mit den Tools ab, die die Inhalte erfassen und anzeigen. Ein Tool muss wissen, welche Eigenschaft den Text oder den Bildverweis enthält.
+
+:::
+
+## Texte und Bilder annotieren \{#annotating-text-and-images}
+
+`HAS_ANNOTATION` hängt eine Annotation an ein Objekt. Ein optionaler **Selektor** bestimmt die Textstelle oder den Bereich, den sie beschreibt. Ohne Selektor beschreibt die Annotation das ganze Objekt.
+
+Die Text- und Bildbeispiele zeigen zunächst, **wo** eine Annotation gilt. Ihre Eigenschaftsauszüge lassen Kennungen und den eigenen `type` der Annotation weg. Vollständige Datensätze brauchen trotzdem einen vom Projekt deklarierten Annotationstyp. Der `type` eines Selektors gibt an, wie eine Textstelle oder ein Bereich gefunden wird; er klassifiziert nicht die Annotation.
+
+### Reinen Text erfassen \{#capturing-plain-text}
+
+Ein `TextPositionSelector` bestimmt einen Textbereich über seine Positionen `start` und `end`. Gezählt wird ab null; die Endposition ist ausgeschlossen. In „plain text“ wählen die Positionen `0` bis `5` das Wort „plain“.
+
+<Figure
+  id="fig:capturing-text"
+  number="2"
+  src="/images/concepts/example-capturing-text.svg"
+  alt="Text enthält plain text. Eine Annotation wählt mit einem TextPositionSelector mit start 0 und end 5 das Wort plain. Der Annotationstyp ist in diesem Auszug weggelassen."
+  caption="Ein Selektor findet die annotierte Textstelle im Text."
+  width={700}
+/>
+
+:::note[Für Tool-Entwickler:innen: Positionen zählen]
+
+Das W3C Web Annotation Data Model zählt Textpositionen in Unicode-Codepoints, nicht in UTF-16-Code-Units oder angezeigten Graphemen. Es arbeitet mit extrahiertem Text ohne Markup und mit aufgelösten Zeichenentitäten; Auswahlen sollten Graphemgrenzen respektieren.
+
+Für den Austausch müssen Tools sich außerdem auf den genauen Text, die Unicode-Normalisierung und den Umgang mit Leerraum und Zeilenenden einigen. Core speichert den Selektor, setzt diese Konventionen aber nicht durch und normalisiert die Inhalte nicht. Die ASCII-Beispiele hier ergeben bei allen diesen Zählweisen dieselben Positionen.
+
+:::
+
+Mehrere Annotationen können dieselben oder überlappende Textstellen beschreiben. Absätze, Zitate, Korrekturen und unterschiedliche Deutungen können sich so auf denselben Text beziehen.
+
+### Bilder erfassen \{#capturing-images}
+
+Eine Bildannotation kann einen Bereich mit einem `FragmentSelector` bestimmen. Der Wert `xywh=50,40,120,90` beschreibt ein Rechteck: `x` und `y` geben seine linke obere Ecke an, `w` und `h` seine Breite und Höhe, jeweils in Pixeln.
+
+<Figure
+  id="fig:capturing-image"
+  number="3"
+  src="/images/concepts/example-capturing-image.svg"
+  alt="Ein Image hat eine Annotation, deren Selektor einen FragmentSelector mit dem Wert xywh=50,40,120,90 verwendet. Das Rechteck beginnt bei 50,40 und ist 120 Pixel breit und 90 Pixel hoch."
+  caption="Ein Fragment-Selektor beschreibt einen rechteckigen Bildbereich."
+  width={700}
+/>
+
+Für diese Fragment-Syntax empfiehlt das W3C `conformsTo: "http://www.w3.org/TR/media-frags/"` im Selektorobjekt; die Abbildung enthält es. Der Wert kennzeichnet die Media-Fragments-Syntax. Core bewahrt das Feld, verlangt oder interpretiert es aber nicht.
+
+RAMEN übernimmt diese Selektoren aus dem W3C Web Annotation Data Model. Core prüft nur, dass ein Selektor einen `type` angibt. Die übrigen Felder interpretiert das Tool, und es prüft, ob eine Auswahl zum Inhalt passt; siehe [Annotationsformen und Selektoren](/specification/reference-model#annotation-shapes-and-selectors).
+
+## Inhaltsannotationen typisieren \{#typing-content-annotations}
+
+Der `type` einer Annotation beschreibt die Art der editorischen Annotation. Ein Projekt kann etwa `person` für das Vorkommen eines Personennamens verwenden. Das bleibt ein `Annotation`-Knoten; es braucht keinen eigenen Knotentyp für jede Art von Annotation.
+
+<Figure
+  id="fig:typed-annotation"
+  number="4"
+  src="/images/concepts/example-typed-annotation.svg"
+  alt="Der gemeinsame Annotation-Knoten hat den Typ person. Sein eingebetteter Selektor hat den Typ TextPositionSelector und wählt Gaius an den Positionen 0 bis 5."
+  caption="person ist der Annotationstyp, TextPositionSelector der Selektortyp. Sie erfüllen unterschiedliche Zwecke."
+  width={700}
+/>
+
+Im aktuellen Core-Format wählt der `type` der Annotation eine vom Projekt deklarierte **Annotationsform**. Die Form legt zusätzliche Eigenschaften und erlaubte Verbindungen für diese Art von Annotation fest. Sie ist vom modellierten Typ des Knotens und vom Typ des Selektors getrennt.
+
+## Inhaltsannotationen verknüpfen \{#linking-content-annotations}
+
+Eine Annotation kann auch auf ein anderes editorisches Objekt verweisen. Eine `person`-Annotation markiert zum Beispiel den Namen in „Gaius has …“ und bestimmt über `REFERS_TO` die Person `Gaius van B.`. Ein Projekt kann diesen Verweis über die Annotationsform verlangen.
+
+<Figure
+  id="fig:refers-entity"
+  number="5"
+  src="/images/concepts/example-content-refers-entity.svg"
+  alt="Eine person-Annotation wählt Gaius in Gaius has … und verweist per REFERS_TO auf eine Person-Entität mit dem Label Gaius van B."
+  caption="Der Text enthält den geschriebenen Namen; die Annotation markiert sein Vorkommen; die Entität steht für die Person."
+  width={700}
+/>
+
+Dieselbe `Person` lässt sich mit Erwähnungen in anderen Texten verknüpfen. Das Projekt kann den gemeinsamen Knotentyp `Annotation` außerdem für Kommentare oder andere Formen mit anderen Regeln nutzen. Ihn zu einem eigenen Knotentyp zu verfeinern ist optional.
+
+Formen und Selektoren beschreibt das [Referenzmodell](/specification/reference-model#annotation-shapes-and-selectors), Aussagen über Entitäten [Wissen modellieren](/concepts/knowledge).
+
+## Annotierte Inhalte bearbeiten \{#editing-annotated-content}
+
+Wird eine Transkription geändert, kann sich die Textstelle verschieben oder verschwinden, die eine Annotation auswählt. Wird etwa vor „Gaius“ Text eingefügt, zeigt der alte Selektor `0–5` auf eine andere Stelle. Auch das W3C-Modell nennt diese Grenze von Positionsselektoren.
+
+Tools müssen die Textfassung aufbewahren, auf die sich jede Annotation bezieht. Sie können unveränderliche Inhaltsdatensätze führen oder einen eigenen Versionsspeicher nutzen. Wird Text direkt bearbeitet, müssen Selektoren neu berechnet und geprüft werden; mehrdeutige Treffer brauchen eine editorische Prüfung. Ein Projekt kann das gewählte Zitat und seinen Kontext festhalten, damit sich eine Textstelle wiederfinden lässt.
+
+Das Referenzmodell von RAMEN und Core bieten weder einen Versionsspeicher für Daten noch eine automatische Migration von Selektoren. Ein gültiges Selektorobjekt allein belegt nicht, dass es noch auf die gemeinte Textstelle zeigt.
+
+## Bestehende Inhalte wiederverwenden \{#reusing-existing-content}
+
+Die folgenden Ansätze sind Modellierungsoptionen. Projekte entscheiden, was sie in einem bestehenden Format behalten und was sie als eigene RAMEN-Objekte darstellen.
+
+### TEI/XML und RAMEN nutzen \{#using-teixml-and-ramen}
+
+Ein Projekt kann auf ein bestehendes TEI/XML-Dokument verweisen und dessen Kodierung behalten. Es kann aber auch Text extrahieren und ausgewähltes Markup auf Annotationen abbilden. Das folgende Beispiel bildet ein `rs`-Element mit `type="person"` und dem Verweis `ref="#hevelius"` auf eine Annotation vom Typ `person` und eine Personenentität ab. Der TEI-Wert `person` wird zu dem Annotationstyp aus den Beispielen oben. Der Fragmentverweis zeigt auf einen Personeneintrag mit `xml:id="hevelius"` an anderer Stelle im TEI-Dokument; dieser Eintrag ist hier nicht abgebildet.
+
+<Figure
+  id="fig:tei-convert"
+  number="6"
+  src="/images/concepts/example-tei-content.svg"
+  alt="Die TEI-Eingabe verwendet rs mit type person und ref #hevelius. Daraus werden reiner Text, eine Annotation vom Typ person, die die Positionen 9 bis 17 wählt, und eine Person mit dem Label Hevelius."
+  caption="Eine mögliche Abbildung von TEI/XML auf RAMEN. Die Selektorpositionen beziehen sich auf den extrahierten Text."
+  width={700}
+  minWidth={600}
+/>
+
+Text und Annotation getrennt zu halten folgt dem allgemeinen Prinzip des Standoff-Markups ([vgl. Palladino et al. 2020](https://ceur-ws.org/Vol-3110/paper8.pdf)). Elementnamen oder Attributwerte aus TEI können ein Vokabular für Annotationen liefern; Formen und Abbildungsregeln legt trotzdem jedes Projekt selbst fest. Das Beispiel zeigt ausgewähltes Markup, keine vollständige TEI-Konvertierung.
+
+### Text als Graph mit ATAG \{#graph-serialised-text-with-atag}
+
+Manche Projekte müssen einzelne Zeichen oder Tokens ansprechen. _Applied Text as Graph_ (ATAG) stellt sie als verkettete Knoten dar ([vgl. Kuczera 2025](https://doi.org/10.4000/14vyl)).
+
+<Figure
+  id="fig:atag"
+  number="7"
+  src="/images/concepts/example-atag.svg"
+  alt="Ein Text-Inhaltsknoten führt zur ATAG-Zeichenkette t, e, x, t. Eine Annotation zeigt über STANDOFF_START und STANDOFF_END auf das erste und das letzte Zeichen."
+  caption="Eine ATAG-Zeichenkette, verbunden mit Inhalt und Annotation in RAMEN."
+  width={700}
+  minWidth={600}
+/>
+
+Der `Content`-Knoten von RAMEN gibt Zugriff auf den Text. ATAG beschreibt seine innere Struktur. In diesem Muster verwaltet das Tool die Zeichenknoten und die Verbindungen `STANDOFF_START` und `STANDOFF_END`; sie gehören nicht zum Instanzgraphen, der an RAMEN Core übergeben wird. Core prüft die RAMEN-Objekte und ihre deklarierten Beziehungen; die ATAG-Kette und ihre Anker prüft das Tool getrennt.

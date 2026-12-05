@@ -1,0 +1,49 @@
+---
+title: Warum RAMEN?
+description: Warum wissenschaftliche Projekte ein gemeinsames Modell brauchen und wie RAMEN projektspezifische Entscheidungen unterstützt.
+slug: /concepts/why-ramen
+---
+
+import Figure from '@site/src/components/Figure';
+
+# Warum RAMEN?
+
+Wissenschaftliche Projekte, etwa digitale Editionen, arbeiten mit unterschiedlichen Quellen und Forschungsfragen. Ihre Datenmodelle müssen diese Unterschiede abbilden. Hängen Tools aber vom Modell eines einzelnen Projekts ab, erfordert ihre Wiederverwendung in einem anderen Projekt oft erhebliche Änderungen.
+
+RAMEN bietet ein gemeinsames Referenzmodell, das Projekte für ihr Material verfeinern. Es unterscheidet Inhalte, Sammlungen, Annotationen und Entitäten. Innerhalb dieser Struktur legen Projekte ihre eigenen Typen, Eigenschaften und erlaubten Verbindungen fest.
+
+## Tools über Projekte hinweg wiederverwenden \{#reusing-tools-across-projects}
+
+Ein Brief und ein Regest ordnen unterschiedliches Material, lassen sich aber beide als Sammlungen modellieren. Tools können diese gemeinsame Grundlage nutzen und aus dem Projektmodell lesen, welche Typen und Verbindungen es erlaubt.
+
+<Figure
+  id="fig:shared-core"
+  number="1"
+  src="/images/concepts/shared-core.svg"
+  alt="Letter in einem Korrespondenzmodell, Regest in einem Regestenmodell und GamePath in einem Modell für Losbücher verfeinern jeweils Collection. Gezeigt ist nur dieser Teil der Projektmodelle."
+  caption="Verschiedene Projekttypen verfeinern denselben Basistyp. Collection steht hier als Beispiel für den gemeinsamen Kern."
+  width={700}
+  minWidth={600}
+/>
+
+Das schafft eine Grundlage für Wiederverwendung; es macht aber nicht von selbst jedes Tool mit jedem Projekt kompatibel. Ein Annotationseditor muss weiterhin wissen, welche Eigenschaft den Text enthält und welche Selektoren er unterstützt. Siehe [Projektspezifische Verfeinerung](/concepts#project-specific-refinement).
+
+## Aussagen als Annotationen festhalten \{#recording-statements-as-annotations}
+
+Eine Identifizierung kann von einer Quelle abhängen, unsicher bleiben oder umstritten sein. RAMEN stellt solche Aussagen als Annotationsknoten dar. Projekte können ihnen Eigenschaften für Belege oder Sicherheit geben, und Forschende können weitere Annotationen daran anhängen. Ein Kommentar kann eine Identifizierung so infrage stellen, ohne die ursprüngliche Aussage zu verlieren.
+
+Annotationen bleiben getrennt von den Inhalten, die sie beschreiben. Mehrere Annotationen können sich auf dieselben oder überlappende Textstellen beziehen. So können Forschende unterschiedliche Deutungen festhalten, ohne den Quellentext zu ändern. Siehe [Wissen modellieren](/concepts/knowledge#commenting-on-statements).
+
+## Reichweite \{#scope}
+
+RAMEN beschreibt, wie editorische Objekte zusammenhängen. Was ihre Typen bedeuten, legen Projekte selbst fest, und sie können sie auf bestehende Vokabulare oder Ontologien beziehen. Sie können außerdem TEI-Dokumente beibehalten oder über IIIF auf Bilder verweisen. Die Seite [Verwandte Standards](/concepts/related-standards) erklärt diese Bezüge.
+
+RAMEN spezifiziert Modelle und Austauschformate. Speicherung, Oberflächen und editorische Arbeitsabläufe sind Sache der Tools; [RAMEN Core](/specification/validation) prüft gegen das deklarierte Modell.
+
+## KI-gestütztes Edieren \{#ai-assisted-editing}
+
+KI-Tools können Transkriptionen, Namensannotationen oder Identifizierungen vorschlagen. In RAMEN werden solche Vorschläge wie jeder andere Datensatz gespeichert und müssen zum Projektmodell passen. Die Prüfung stellt diese Passung fest; ob eine Lesung oder Identifizierung stimmt, entscheidet sie nicht.
+
+Weil ein Vorschlag eine Annotation ist, können Forschende ihn prüfen, kommentieren oder verwerfen, während der ursprüngliche Vorschlag sichtbar bleibt. Projekte können [Provenienz-Eigenschaften](/concepts/related-standards#provenance) deklarieren, um festzuhalten, welche Software einen Vorschlag wann erzeugt hat. Ob Konfidenzwerte gespeichert werden, entscheidet das Projekt.
+
+Eine vorgeschlagene Textstelle muss auch zu dem Text passen, auf den sie zeigt. Tools berechnen ihre Position gegen die genaue Fassung des Textes, wie unter [Annotierte Inhalte bearbeiten](/concepts/content#editing-annotated-content) beschrieben. Anwendungen können die verbundenen Textstellen dann abrufen und zitieren; ob sie eine Antwort tatsächlich stützen, muss trotzdem jemand prüfen.

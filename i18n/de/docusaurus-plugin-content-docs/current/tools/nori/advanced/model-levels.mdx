@@ -1,0 +1,55 @@
+---
+title: Auf einem gemeinsamen Modell aufbauen
+description: Mit Modellebenen ein Modell zwischen Projekten teilen und für eines davon verfeinern.
+slug: /tools/nori/advanced/model-levels
+---
+
+import Screenshot from '@site/src/components/Screenshot';
+
+# Auf einem gemeinsamen Modell aufbauen
+
+Eine Modellebene enthält die Festlegungen eines Modells. RAMEN ist Ebene `0`, dein Projekt Ebene `1`. Eine neue Ebene baut auf allen Ebenen darunter auf: Sie kann deren Typen verfeinern und eigene hinzufügen, aber sie nicht ändern.
+
+Ebenen lohnen sich, wenn mehrere Projekte einen gemeinsamen Kern haben. Eine Forschungsgruppe kann etwa ein Korrespondenzmodell auf Ebene `1` pflegen, und jedes Projekt ergänzt auf Ebene `2`, was nur es selbst braucht. Änderungen an der gemeinsamen Ebene erreichen dann alle Projekte, und die Daten bleiben vergleichbar. Die Regeln beschreibt [Modellebenen](/specification/reference-model#model-levels).
+
+## Eine Ebene anlegen \{#create-a-level}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-create-level.jpg"
+  alt="Der Dialog Ebene anlegen. Die neue Ebene Familienbriefe Brons baut auf Korrespondenz Brons auf und hat eine Beschreibung, die Modellversion 1.0.0 und die Modell-URI https://example.org/models/brons-family."
+  width={440}
+/>
+
+1. Wähle unter **Modellebenen** die Aktion **Ebene anlegen**.
+2. Gib einen **Ebenennamen** ein, etwa `Familienbriefe Brons`, und eine Beschreibung.
+3. Behalte die **Modellversion** `1.0.0` bei oder gib eine eigene Versionsnummer ein.
+4. Gib eine **Modell-URI** ein: eine stabile Kennung für das Modell, etwa eine URL, die dein Projekt verwaltet. Andere Modelle verweisen darauf, wenn sie auf deinem aufbauen.
+5. Wähle **Ebene anlegen**. Die neue Ebene wird zur aktuellen.
+
+Über das Stift-Symbol neben einer Ebene änderst du diese Angaben später. Wähle eine Ebene in der Liste aus, um an ihr zu arbeiten.
+
+## Typen einer tieferen Ebene verfeinern \{#refine-types-from-a-lower-level}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-model-levels.jpg"
+  alt="Ebene 2, Familienbriefe Brons, ist aktuell. FamilyLetter verfeinert Letter. Die Details zeigen seine Eigenschaften gruppiert nach RAMEN (uuid, label) und Korrespondenz Brons (date, summary, shelfmark, kind)."
+/>
+
+Auf der neuen Ebene gruppiert **Verfeinerungen** deine Typen nach den Typen der Ebenen darunter, und **Basisknoten** listet diese Typen mit einem Verfeinern-Symbol.
+
+1. Wähle unter **Basisknoten** das Verfeinern-Symbol neben `Letter`.
+2. Nenne den neuen Typ `FamilyLetter`.
+
+**Details** zeigt, woher jede geerbte Eigenschaft stammt: `uuid` und `label` aus RAMEN, `date` bis `kind` aus der Korrespondenzebene. Ergänze Eigenschaften, Beziehungen und Annotationstypen, die nur Familienbriefe brauchen, etwa ein `familyRole` an einem neuen Annotationstyp.
+
+## Ebenen getrennt halten \{#keep-levels-apart}
+
+- Bearbeite gemeinsame Typen auf ihrer eigenen Ebene. Wähle diese Ebene zuerst unter **Modellebenen** aus.
+- Wenn du eine Ebene entfernst, werden auch die Ebenen entfernt, die auf ihr aufbauen. Nori listet sie auf, bevor etwas entfernt wird.
+- Der Export enthält immer alle Ebenen, auf denen die aktuelle aufbaut, sodass ein anderes Tool das vollständige Modell erhält.
+
+:::tip
+
+Um ein Projekt auf einem vorhandenen gemeinsamen Modell zu beginnen, importiere dessen exportierte Datei mit **Modell importieren** und lege darauf eine neue Ebene an. Deine eigenen Ergänzungen bleiben so vom gemeinsamen Teil getrennt.
+
+:::

@@ -1,0 +1,50 @@
+{
+  "link.title.Model": {
+    "message": "Modell",
+    "description": "The title of the footer links column with title=Model in the footer"
+  },
+  "link.title.RAMEN Suite": {
+    "message": "RAMEN Suite",
+    "description": "The title of the footer links column with title=RAMEN Suite in the footer"
+  },
+  "link.title.Cite & Connect": {
+    "message": "Zitieren & Vernetzen",
+    "description": "The title of the footer links column with title=Cite & Connect in the footer"
+  },
+  "link.item.label.RAMEN concepts": {
+    "message": "RAMEN-Konzepte",
+    "description": "The label of footer link with label=RAMEN concepts linking to /concepts"
+  },
+  "link.item.label.Model specification": {
+    "message": "Modellspezifikation",
+    "description": "The label of footer link with label=Model specification linking to /specification"
+  },
+  "link.item.label.RAMEN Core on npm": {
+    "message": "RAMEN Core auf npm",
+    "description": "The label of footer link with label=RAMEN Core on npm linking to https://www.npmjs.com/package/@ramen-suite/core"
+  },
+  "link.item.label.Model with Nori": {
+    "message": "Modellieren mit Nori",
+    "description": "The label of footer link with label=Model with Nori linking to /tools/nori"
+  },
+  "link.item.label.Annotate with Miso": {
+    "message": "Annotieren mit Miso",
+    "description": "The label of footer link with label=Annotate with Miso linking to /tools/miso"
+  },
+  "link.item.label.Publish with Shoyu": {
+    "message": "Veröffentlichen mit Shoyu",
+    "description": "The label of footer link with label=Publish with Shoyu linking to /tools/shoyu"
+  },
+  "link.item.label.How to cite RAMEN": {
+    "message": "RAMEN zitieren",
+    "description": "The label of footer link with label=How to cite RAMEN linking to /citation"
+  },
+  "link.item.label.RAMEN Suite on GitHub": {
+    "message": "RAMEN Suite auf GitHub",
+    "description": "The label of footer link with label=RAMEN Suite on GitHub linking to https://github.com/RAMEN-Suite"
+  },
+  "copyright": {
+    "message": "© 2026 RAMEN Schema",
+    "description": "The footer copyright"
+  }
+}

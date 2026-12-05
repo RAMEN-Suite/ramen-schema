@@ -1,0 +1,143 @@
+---
+title: Ausgearbeitetes Beispiel
+description: Ein vollständiges kleines RAMEN-Projektmodell, seine erfassten Daten und die Prüfergebnisse.
+---
+
+import CodeBlock from '@theme/CodeBlock';
+import Figure from '@site/src/components/Figure';
+import project from '@site/static/downloads/letters-project.json';
+import instances from '@site/static/downloads/letters-instances.json';
+import reference from '@site/specifications/files/ramen/1.0.0/model.json';
+
+export const json = (value) => JSON.stringify(value, null, 2);
+export const named = (items, name) => items.find((item) => item.name === name);
+
+# Ausgearbeitetes Beispiel
+
+Diese Seite begleitet ein kleines Projekt vom Modell bis zu geprüften Daten. Das Projekt sammelt Briefe, ihre Transkriptionen und die darin genannten Personen. Es braucht drei Projekttypen, drei Beziehungen und eine Art von Annotation.
+
+<Figure
+  id="fig:model-and-data"
+  number="1"
+  src="/images/specification/model-and-data.svg"
+  alt="Das Projektmodell deklariert Letter, Text und Person und verwendet Annotation mit dem Annotationstyp person. Text ist PART_OF genau eines Letter, Text HAS_ANNOTATION Annotation, und jede Annotation vom Typ person verweist per REFERS_TO auf genau eine Person. Darunter zeigen vier Datensätze über typeId auf diese Typen und nutzen dieselben Beziehungen."
+  caption="Das Projektmodell legt fest, was es geben darf; die erfassten Daten enthalten, was es gibt. Jeder Datensatz nennt seinen Typ über typeId."
+  width={800}
+  minWidth={600}
+/>
+
+Beide Dateien stehen zum Download bereit: das <a href="/downloads/letters-project.json">Projektmodell</a> und die <a href="/downloads/letters-instances.json">erfassten Daten</a>. Sie bestehen die Prüfung ohne Fehler.
+
+## Das Projektmodell \{#the-project-model}
+
+Ein Projektmodell ist ein JSON-Dokument. Es benennt das Modell, importiert das RAMEN-Referenzmodell und deklariert die eigenen Typen und Beziehungen des Projekts.
+
+<CodeBlock language="json" title="Kopf und Import">
+  {json({
+    $schema: project.$schema,
+    $id: project.$id,
+    id: project.id,
+    version: project.version,
+    kind: project.kind,
+    name: project.name,
+    imports: project.imports,
+  })}
+</CodeBlock>
+
+`$schema` wählt das [Projektschema](/specification/json-schemas). `id` kennzeichnet das Modell; auch jedes Element darin hat eine eigene `id`. Diese IDs brauchen mindestens 16 Zeichen aus `A–Z`, `a–z`, `0–9`, `-` und `_`. Meist erzeugen Tools sie; dieses Beispiel verwendet lesbare IDs.
+
+### Auf RAMEN-Typen verweisen \{#referring-to-ramen-types}
+
+Ein Projekt verweist auf ein Element eines importierten Modells über eine **qualifizierte ID**: die Modell-ID, einen Doppelpunkt und die Element-ID. Das RAMEN-Referenzmodell `{reference.id}` stellt diese Basistypen bereit:
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Basistyp</th>
+      <th scope="col">Qualifizierte ID</th>
+    </tr>
+  </thead>
+  <tbody>
+    {['Collection', 'Content', 'Annotation', 'Entity', 'Date', 'DateTime', 'URI'].map((name) => (
+      <tr key={name}>
+        <td>
+          <code>{name}</code>
+        </td>
+        <td>
+          <code>{`${reference.id}:${named(reference.classifiers, name).id}`}</code>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+### Knotentypen \{#node-types}
+
+`Letter` verfeinert `Collection`: Sein Eintrag in `superTypes` zeigt auf den Sammlungstyp von RAMEN. Er erbt `uuid` und `label` und ergänzt ein optionales `date`. Die Eigenschaft `date` nutzt den Datentyp `Date` von RAMEN; ihre Werte müssen also Kalenderdaten wie `1898-12-19` sein.
+
+<CodeBlock language="json" title="Letter">
+  {json(named(project.classifiers, 'Letter'))}
+</CodeBlock>
+
+`bounds` gibt die Anzahl der Werte an: `0` bis `1` macht `date` optional und einwertig. Die Flags beschreiben weitere Regeln:
+
+| Flag         | Bedeutung bei `true`                                                                                                                             |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `isKey`      | Der Wert kennzeichnet den Datensatz. Er muss genau einmal vorhanden und unter den Datensätzen des Typs und seiner Verfeinerungen eindeutig sein. |
+| `isReadOnly` | Tools dürfen den Wert beim Anlegen eines Datensatzes setzen, sollten ihn später aber nicht ändern.                                               |
+| `isUnique`   | Eine Eigenschaft mit mehreren Werten darf innerhalb eines Datensatzes keinen Wert wiederholen.                                                   |
+| `isOrdered`  | Bei einer Eigenschaft mit mehreren Werten trägt deren Reihenfolge Bedeutung.                                                                     |
+
+`Text` verfeinert `Content` und verlangt genau einen Wert `text`. `Person` verfeinert `Entity` und ergänzt nichts; es erbt `uuid` und `label`. Das Projekt verwendet `Annotation` direkt und deklariert dafür keinen eigenen Typ.
+
+### Beziehungen \{#relationships}
+
+Jede Beziehung verfeinert eine der Beziehungen von RAMEN und nennt einen Quelltyp (`from`) und einen Zieltyp (`to`). Diese hier erlaubt, dass ein Text `PART_OF` eines Briefs ist:
+
+<CodeBlock language="json" title="Text PART_OF Letter">
+  {json(named(project.relations, 'PART_OF'))}
+</CodeBlock>
+
+Jedes Ende hat eigene Bounds. Lies sie als „wie viele an diesem Ende für einen Datensatz am anderen Ende“:
+
+- `to.bounds` ist `1..1`: Ein Text gehört zu genau einem Brief.
+- `from.bounds` ist `0..*`: Ein Brief kann beliebig viele Texte haben. Eine obere Grenze von `-1` bedeutet kein Maximum.
+
+Die beiden anderen Beziehungen erlauben, dass Texte Annotationen haben und Annotationen auf Personen verweisen. Beide behalten die Standardgrenzen `0..*`.
+
+### Die Annotationsform \{#the-annotation-shape}
+
+Die Form `person` beschreibt Annotationen, deren `type` `person` ist. Eine Form zählt **jede** Beziehung auf, die eine solche Annotation nutzen darf, mit der erlaubten Anzahl:
+
+<CodeBlock language="json" title="Form person">
+  {json(project.annotations[0])}
+</CodeBlock>
+
+Eine `person`-Annotation muss an genau einem Text hängen (`incoming`) und auf genau eine Person verweisen (`outgoing`). Eine Beziehung, die die Form nicht nennt, ist für diese Art von Annotation nicht erlaubt, auch wenn das Modell sie für `Annotation` allgemein zulässt. Eine Form kann außerdem `properties` deklarieren, etwa einen Kommentartext.
+
+## Die erfassten Daten \{#the-recorded-data}
+
+Erfasste Daten sind ein eigenes JSON-Dokument mit zwei Listen: `nodes` und `relations`. Es folgt dem [Instanzschema](/specification/json-schemas#choose-a-schema).
+
+<CodeBlock language="json" title="letters-instances.json">
+  {json(instances)}
+</CodeBlock>
+
+- Die `id` eines Knotens kennzeichnet den Datensatz in diesem Graphen. `typeId` nennt seinen modellierten Typ; die Annotation verwendet die qualifizierte ID des RAMEN-Typs `Annotation`, weil das Projekt ihn direkt nutzt.
+- `properties` enthält die Werte. Der Brief braucht ein `label`, weil `Collection` eines verlangt; die `uuid` ist für jeden Datensatz Pflicht.
+- Der `type` der Annotation wählt die Form `person`. Ihr `selector` markiert die Positionen `0` bis `5`, das Wort „Gaius“ in „Gaius wrote.“.
+- Die `typeId` einer Beziehung nennt die deklarierte Beziehung; `fromId` und `toId` nennen die verbundenen Datensätze.
+
+## Was die Prüfung meldet \{#what-validation-reports}
+
+Die Prüfung meldet Probleme als Diagnosen. Jede Diagnose hat eine `severity`, einen stabilen `code`, eine `message` und einen `path` oder `ref`, der auf die betroffenen Daten zeigt. Diese Änderungen am Beispiel erzeugen jeweils einen Fehler:
+
+| Änderung an den Daten                | Code                                             | Meldung                                                                         |
+| ------------------------------------ | ------------------------------------------------ | ------------------------------------------------------------------------------- |
+| Die Beziehung `PART_OF` entfernen    | `INSTANCE_CARDINALITY_INVALID`                   | Feature 'PART_OF' on record 'text-gaius-1898-01' has 0 value(s), expected 1..1. |
+| Die Beziehung `REFERS_TO` entfernen  | `RAMEN_INSTANCE_ANNOTATION_RELATION_CARDINALITY` | Annotation 'person' requires 1..1 matching relation(s), found 0.                |
+| Das Datum als `19.12.1898` schreiben | `CONSTRAINT_FORMAT_MISMATCH`                     | Value must be an RFC 3339 full-date.                                            |
+
+Der erste Fehler kommt aus den Bounds der Beziehung, der zweite aus der Annotationsform, der dritte aus dem Datentyp `Date`. Würde die Form `person` die eingehende Beziehung `HAS_ANNOTATION` nicht nennen, würde die angehängte Annotation mit `RAMEN_INSTANCE_ANNOTATION_RELATION_NOT_ALLOWED` abgelehnt.
+
+Alle Prüfungen beschreibt die [Validierung](/specification/validation), die gemeinsamen Typen, auf denen dieses Beispiel aufbaut, das [Referenzmodell](/specification/reference-model). Die Meldungen von Core sind auf Englisch.

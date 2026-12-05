@@ -1,0 +1,26 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.ramenSidebar.category.Concepts": {
+    "message": "Konzepte",
+    "description": "The label for category 'Concepts' in sidebar 'ramenSidebar'"
+  },
+  "sidebar.ramenSidebar.category.Specification": {
+    "message": "Spezifikation",
+    "description": "The label for category 'Specification' in sidebar 'ramenSidebar'"
+  },
+  "sidebar.toolsSidebar.category.Nori – Project Modelling": {
+    "message": "Nori – Projektmodellierung",
+    "description": "The label for category 'Nori – Project Modelling' in sidebar 'toolsSidebar'"
+  },
+  "sidebar.toolsSidebar.category.Advanced": {
+    "message": "Fortgeschritten",
+    "description": "The label for category 'Advanced' in sidebar 'toolsSidebar'"
+  },
+  "sidebar.toolsSidebar.doc.Overview": {
+    "message": "Überblick",
+    "description": "The label for the doc item 'Overview' in sidebar 'toolsSidebar', linking to the doc tools/index"
+  }
+}

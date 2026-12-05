@@ -1,0 +1,67 @@
+---
+title: Modell prüfen und exportieren
+description: Ein Nori-Modell prüfen, gemeldete Probleme beheben und es für andere Tools exportieren.
+slug: /tools/nori/check-and-export
+---
+
+import Screenshot, { Marker } from '@site/src/components/Screenshot';
+
+# Modell prüfen und exportieren
+
+Bevor andere mit deinem Modell Daten erfassen, prüfe und exportiere es.
+
+## Das Modell prüfen \{#validate-the-model}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-validation.jpg"
+  alt="Der Dialog Modellprüfung meldet, dass das Modell gültig ist."
+  width={432}
+/>
+
+Wähle das Schild-Symbol in der Werkzeugleiste (<kbd>⇧ V</kbd>). Die **Modellprüfung** bestätigt entweder, dass das Modell gültig ist, oder listet die Probleme, die du beheben musst. Der Knoteneditor hat denselben Knopf für den Knoten, den du gerade bearbeitest.
+
+Nori verhindert die meisten Fehler schon beim Bearbeiten. Probleme stammen deshalb meist aus importierten Dateien: einem Modell aus einem anderen Projekt, einer älteren Version oder einer Datei, die von Hand oder [mit KI-Unterstützung](/tools/nori/advanced/ai-assistance) geschrieben wurde.
+
+## Gemeldete Probleme beheben \{#fix-reported-issues}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-validation-issues.jpg"
+  alt="Die Modellprüfung hat zwei Probleme gefunden: Eigenschaftsname doppelt und Ungültige Wertregel. Die Details zum zweiten erklären, dass eine Wertregel nicht prüfbar ist, dass sie in Shelfmark auftritt und wie sie sich beheben lässt. Nummerierte Markierungen: 1 das ausgewählte Problem, 2 Was ist falsch?, 3 Wo tritt es auf?, 4 Wie lässt es sich beheben?"
+  markers={[
+    { x: 22.93, y: 46.1 },
+    { x: 58.2, y: 34.79 },
+    { x: 58.8, y: 49.34 },
+    { x: 62.6, y: 61.31 },
+  ]}
+/>
+
+Wähle ein Problem <Marker n={1} /> aus, um **Was ist falsch?** <Marker n={2} />, **Wo tritt es auf?** <Marker n={3} /> und **Wie lässt es sich beheben?** <Marker n={4} /> zu sehen. Wähle das Element unter **Wo tritt es auf?**, um dorthin zu springen, behebe das Problem und prüfe erneut, bis das Modell gültig ist.
+
+Die Modellprüfung prüft das Modell selbst. Erfasste Daten werden später gegen dieses Modell geprüft, wie unter [Validierung](/specification/validation) beschrieben.
+
+## Das Modell exportieren \{#export-the-model}
+
+| Aktion in der Werkzeugleiste | Ergebnis                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| **Modell exportieren**       | Speichert das Modell als RAMEN-Datei für andere Tools (<kbd>⇧ ⌘ E</kbd>) |
+| **Als Bild exportieren**     | Speichert den Graphen als SVG (<kbd>⇧ S</kbd>) oder PNG (<kbd>⇧ P</kbd>) |
+
+Die RAMEN-Datei enthält dein Modell zusammen mit dem RAMEN-Referenzmodell, auf dem es aufbaut, sodass andere Tools sie für sich allein laden können. Sie folgt dem [RAMEN-Dateischema](/specification/json-schemas). Der Export dient außerdem als Sicherung des Projekts, das in deinem Browser liegt.
+
+## Das Aussehen des Graphen ändern \{#change-the-look-of-the-graph}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-node-colours.jpg"
+  alt="Der Dialog Knotenfarben anpassen mit je einer Farbe für Collection, Entity, Content und Annotation und den Schaltflächen Palette mischen und Farben zurücksetzen."
+  width={400}
+/>
+
+**Knotenfarben** (<kbd>C</kbd>) legt eine Farbe pro Basistyp fest; deine Verfeinerungen übernehmen sie. Die Farben gelten im Graphen und in exportierten Bildern, etwa für eine Projektbeschreibung.
+
+## Teilen und weiterarbeiten \{#share-and-continue}
+
+- Andere laden eine exportierte Datei mit **Modell importieren** auf der Startseite. Nori legt daraus ein neues Projekt an.
+- **Projekt öffnen** auf der Startseite listet alle Projekte in diesem Browser. Du kannst sie durchsuchen, ein Projekt **duplizieren**, um größere Änderungen auszuprobieren, oder eines **entfernen**, das du nicht mehr brauchst.
+- Wähle den Projektnamen in der Werkzeugleiste (<kbd>P</kbd>), um das Projekt umzubenennen oder seine Beschreibung zu ändern.
+
+Damit hast du ein vollständiges Projektmodell gebaut. Die fortgeschrittenen Kapitel zeigen, wie du [auf einem gemeinsamen Modell aufbaust](/tools/nori/advanced/model-levels), [Arbeit wiederverwendest](/tools/nori/advanced/reuse) und [mit einem KI-Assistenten arbeitest](/tools/nori/advanced/ai-assistance).

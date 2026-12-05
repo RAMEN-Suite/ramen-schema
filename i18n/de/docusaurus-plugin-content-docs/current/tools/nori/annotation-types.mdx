@@ -1,0 +1,77 @@
+---
+title: Annotationstypen festlegen
+description: Festlegen, welche Arten von Annotationen angelegt werden können und welche Verbindungen jede Art braucht.
+slug: /tools/nori/annotation-types
+---
+
+import Screenshot from '@site/src/components/Screenshot';
+
+# Annotationstypen festlegen
+
+Annotationstypen bestimmen, was markiert werden kann: eine in einem Text erwähnte Person, ein Absatz oder der Versand eines Briefs. Jeder Annotationstyp hat eigene Eigenschaften und Regeln dafür, was er annotiert und worauf er verweist. Die Spezifikation nennt diese Definition [annotation shape](/specification/reference-model#annotation-shapes-and-selectors). In diesem Kapitel legst du `person` selbst an und übernimmst `place`, `paragraph` und `sent` aus dem Vokabular von Nori.
+
+## Einen Annotationstyp anlegen \{#create-an-annotation-type}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-annotation-type.jpg"
+  alt="Der Tab Annotationen des Knotens Annotation. Der Typ person annotiert genau einen Text und verweist auf genau eine Person. Nummerierte Markierungen 1 bis 5 zeigen den Tab, das Plus neben dem Projektnamen, das Feld Annotationstyp und die Plus-Schaltflächen bei Annotiert und Verweist."
+  markers={[
+    { x: 69.42, y: 3.97 },
+    { x: 51.16, y: 9.26 },
+    { x: 69, y: 16.53 },
+    { x: 93.6, y: 58.47 },
+    { x: 93.6, y: 70.44 },
+  ]}
+/>
+
+Die Nummern im Screenshot entsprechen den Schritten.
+
+1. Öffne `Annotation` im Knoteneditor und wechsle zu **Annotationen**.
+2. Wähle **`+`** neben deinem Projektnamen.
+3. Gib `person` als **Annotationstyp** und `Erwähnung einer Person im Text.` als Beschreibung ein.
+4. Wähle neben **Annotiert** das **`+`** und dann `Text`. Eine `person`-Annotation markiert eine Textstelle.
+5. Wähle neben **Verweist** das **`+`** und dann `Person`.
+
+Der Annotationstyp ist der Wert, der im `type` jeder Annotation gespeichert wird. Verwende deshalb kurze Namen in lowerCamelCase. Er muss an diesem Knoten eindeutig sein, auch gegenüber Annotationstypen, die von anderen Ebenen geerbt werden.
+
+## Festlegen, wie viele Ziele erlaubt sind \{#set-how-many-targets-are-allowed}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-annotation-count.jpg"
+  alt="Das Anzahl-Menü des Verweises auf Person mit Beliebig viele, Optional, Pflicht und Mindestens einer."
+/>
+
+**Annotiert** beginnt mit genau einem Ziel, **Verweist** mit beliebig vielen. Wähle die Anzahl neben `Person` und dann **Pflicht**: Eine `person`-Annotation ohne Person oder mit zwei Personen besteht die Prüfung jetzt nicht mehr.
+
+Die wählbaren Ziele stammen aus den Beziehungen, die du in [Kapitel 5](/tools/nori/relationships) gezogen hast. Fehlt ein Ziel, ziehe zuerst die Beziehung. Über das Stift-Symbol einer Regel fügst du weitere Ziele hinzu: Eine Regel mit `Person` und `Place` akzeptiert beides.
+
+## Typen aus dem Vokabular übernehmen \{#take-types-from-the-vocabulary}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-annotation-vocabulary.jpg"
+  alt="Der Dialog Annotationsvokabular mit der Kategorie Korrespondenz und den Typen letterOpening, letterClosing, salutation, signature, dateline, postscript und address."
+/>
+
+Das **Annotationsvokabular** unter dem Editor sammelt gängige Annotationstypen in acht Kategorien, vom Textaufbau über Texteingriffe bis zu Namen und Entitäten. Jeder Typ bringt eine Beschreibung und, wo sinnvoll, Eigenschaften mit.
+
+1. Öffne **Namen & Entitäten** und wähle **`+`** neben `place`.
+2. Öffne **Korrespondenz** und füge `sent` hinzu.
+3. Öffne **Textaufbau** und füge `paragraph` hinzu.
+4. Schließe den Dialog. Die neuen Typen erscheinen in der Liste.
+
+Typen aus dem Vokabular halten ihre Quelle und passende Begriffe aus anderen Standards fest, etwa TEIs `placeName` für `place`. Regeln brauchen sie trotzdem: Gib `place` die Regeln **Annotiert** `Text` und **Verweist** `Place` (**Pflicht**) und `paragraph` die Regel **Annotiert** `Text`.
+
+## Einem Annotationstyp Eigenschaften geben \{#add-properties-to-an-annotation-type}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-annotation-sent.jpg"
+  alt="Der Annotationstyp sent mit den Eigenschaften date, notBefore und notAfter vom Typ Date, der genau einen Letter annotiert."
+/>
+
+`sent` bringt die Eigenschaften `date`, `notBefore` und `notAfter` mit, damit du ein genaues oder ein ungefähres Versanddatum erfassen kannst. Gib ihm die Regeln **Annotiert** `Letter` und **Verweist** `Person`: Eine `sent`-Annotation sagt, wer einen Brief wann verschickt hat.
+
+Eigenschaften von Annotationen funktionieren wie Eigenschaften von Knoten, einschließlich Einstellungen und Validierungsregeln. Eine Eigenschaft, die alle Annotationstypen teilen, etwa `certainty`, kannst du stattdessen einmal am Knoten `Annotation` unter **Eigenschaften** festlegen.
+
+Die Idee erklärt [Inhaltsannotationen typisieren](/concepts/content#typing-content-annotations), die entstehende Datei zeigt das [ausgearbeitete Beispiel](/specification/example#the-annotation-shape).
+
+Weiter: [Modell prüfen und exportieren](/tools/nori/check-and-export).

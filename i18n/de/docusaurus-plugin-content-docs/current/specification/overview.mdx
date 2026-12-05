@@ -1,0 +1,31 @@
+---
+title: Spezifikation
+sidebar_label: Überblick
+description: Das RAMEN-Referenzmodell verstehen, ein JSON-Schema wählen und Daten prüfen.
+slug: /specification
+---
+
+# Spezifikation
+
+Die Spezifikation legt die gemeinsamen Typen von RAMEN fest, ihre Beziehungen und die Dateiformate, in denen Modelle und Daten ausgetauscht werden. Ein Projektmodell baut auf diesen Definitionen auf und legt eigene Typen, Eigenschaften und Prüfregeln fest.
+
+## Finden, was du brauchst \{#find-what-you-need}
+
+| Thema                                              | Was du dort findest                                                                    |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [Referenzmodell](/specification/reference-model)   | Basistypen, geerbte Eigenschaften, Beziehungen und projektspezifische Verfeinerungen.  |
+| [JSON-Schemas](/specification/json-schemas)        | Hilfe bei der Wahl eines Schemas, Downloads und Dateiformate.                          |
+| [Validierung](/specification/validation)           | Prüfungen für Dokumentstruktur, Eigenschaftswerte und erlaubte Verbindungen.           |
+| [Ausgearbeitetes Beispiel](/specification/example) | Ein vollständiges kleines Projektmodell, seine erfassten Daten und die Prüfergebnisse. |
+
+Eine Einführung mit Abbildungen bietet [Was ist RAMEN?](/concepts). Die Dateien in der Praxis zeigt das [ausgearbeitete Beispiel](/specification/example). Ein Modell visuell anlegen kannst du mit [Nori](/tools/nori).
+
+## RAMEN Core verwenden \{#using-ramen-core}
+
+Das npm-Paket [`@ramen-suite/core`](https://www.npmjs.com/package/@ramen-suite/core) implementiert das Referenzmodell und das RAMEN Model Format (RMF). Es enthält die hier veröffentlichten Schemas und Schnittstellen, um Modelle anzulegen, auszutauschen und zu prüfen.
+
+```sh
+npm install @ramen-suite/core
+```
+
+Die [Guides zu RAMEN Core](https://ramen-suite.github.io/ramen-core/) erklären, wie du diese Schnittstellen in deiner Anwendung nutzt (Englisch).

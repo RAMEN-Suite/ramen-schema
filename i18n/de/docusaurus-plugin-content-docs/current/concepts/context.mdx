@@ -1,0 +1,91 @@
+---
+title: Kontextuelle Strukturen
+description: Wie Sammlungen Quellen und andere Teile eines Projekts in RAMEN ordnen.
+slug: /concepts/context
+---
+
+import Figure from '@site/src/components/Figure';
+
+# Kontextuelle Strukturen
+
+Eine Transkription lässt sich als Text einer bestimmten Abschrift eines Briefs lesen, als Teil einer Korrespondenz oder innerhalb eines größeren Korpus. RAMEN beschreibt diese Kontexte und ihr Zusammenspiel mit **Sammlungen**.
+
+Ein `Content`-Knoten speichert das Material oder verweist darauf. Eine `Collection` fasst Inhalte oder andere Sammlungen zusammen. Derselbe Inhalt kann zu mehr als einer Sammlung gehören.
+
+<Figure
+  id="fig:context"
+  number="1"
+  src="/images/concepts/part-context.svg"
+  alt="Content ist PART_OF einer Collection, die PART_OF einer weiteren Collection ist."
+  caption="Lies PART_OF vom kleineren Teil hin zu der Sammlung, zu der er gehört."
+  width={700}
+/>
+
+## Sammlungen und Zugehörigkeit \{#collections-and-membership}
+
+Ein Projekt kann `Collection` zu Typen wie `Letter`, `Witness` oder `Corpus` verfeinern. Ein Witness ist eine überlieferte Abschrift eines Textes. In einem Korrespondenzprojekt kann ein Brief mehrere Abschriften zusammenführen, jede mit eigener Transkription und eigenen Bildern.
+
+`PART_OF` hält die Zugehörigkeit fest. Das Projektmodell legt fest, welche Typen verbunden werden dürfen und wie viele Verbindungen erlaubt sind. So kann es etwa verlangen, dass jede Abschrift genau einem Brief angehört.
+
+Auch Sammlungen können Annotationen haben. Ein Projekt kann einen Brief kommentieren oder annotieren, wie ein Korpus zusammengestellt wurde. Andere Annotationen können über `REFERS_TO` auf eine Sammlung verweisen.
+
+:::note[Reihenfolge]
+
+`PART_OF` hält Zugehörigkeit fest, keine Abfolge. Braucht ein Projekt eine Reihenfolge, etwa für die Abschriften eines Briefs oder die Abschnitte eines Lesepfads, hält es sie in einer Annotation an der Sammlung fest. Die Reihenfolge gehört dann zu dieser Sammlung; dasselbe Objekt kann anderswo eine andere Position haben. Das [Referenzmodell](/specification/reference-model#ordering-members) beschreibt die Möglichkeiten.
+
+:::
+
+## Beispiele \{#examples}
+
+Diese Beispiele zeigen mögliche Projektmodelle. Sie beschreiben **Typen und erlaubte Beziehungen**, keine einzelnen Datensätze. Projekte wählen ihre Strukturen passend zu ihrem Material und ihren Forschungsfragen.
+
+### Korrespondenz \{#correspondence}
+
+Ein Korrespondenzmodell kann `Text`, `Witness`, `Letter` und `Corpus` über `PART_OF` verbinden. Die Transkription gehört zu einer Abschrift, die Abschrift zu einem Brief, der Brief zu einem Korpus.
+
+Ein Korpus kann auch zu einem anderen gehören. Ein Projekt könnte so die Korrespondenz zwischen zwei Personen innerhalb seines größeren Briefkorpus bündeln.
+
+<Figure
+  id="fig:correspondence"
+  number="2"
+  src="/images/concepts/example-correspondence.svg"
+  alt="Text ist Teil eines Witness, der Witness ist Teil eines Letter, und der Letter ist Teil eines Corpus. Eine Schleife erlaubt, dass ein Corpus Teil eines anderen ist."
+  caption="Ein Korrespondenzmodell. Die Schleife an Corpus erlaubt verschachtelte Korpora; sie bedeutet nicht, dass ein erfasster Korpus sich selbst enthält."
+  width={700}
+/>
+
+### Regesten \{#regesta}
+
+Ein Regest fasst ein Dokument zusammen. In diesem Beispiel bündelt der Projekttyp `Regest` jeden Eintrag, mit eigenen Inhalten für Titel, Zusammenfassung, Kommentar und Überlieferung. Der Eintrag kann zu einem Band gehören, der wiederum zu einer größeren Reihe oder Abteilung gehört.
+
+So kann das Projekt diese Texte getrennt bearbeiten und sie trotzdem als einen Eintrag zusammenhalten.
+
+<Figure
+  id="fig:regesta"
+  number="3"
+  src="/images/concepts/example-regesta.svg"
+  alt="Die Inhalte Title, Summary, Commentary und ArchivalHistory gehören zu einer Regest-Sammlung. Regest gehört zu Volume, Volume gehört zu Department."
+  caption="Getrennte Texte bilden ein Regest, das zu einer größeren editorischen Struktur gehört. Alle Pfeile stehen für PART_OF."
+  width={700}
+  minWidth={600}
+/>
+
+### Losbücher \{#books-of-fortune}
+
+Losbücher führen ihre Leserschaft durch Fragen, Auswahlmöglichkeiten und mögliche Antworten statt durch eine feste Abfolge von Seiten ([vgl. Cugliana et al. 2024](https://doi.org/10.17175/2024_005)).
+
+Ein Projekt kann Abschnitte nach Abschrift und Fassung ordnen und sie zugleich zu möglichen Lesepfaden zusammenfassen. In diesem Beispiel benennt `Concept` die übergeordnete Werkstruktur, und `GamePath` bündelt die Abschnitte eines Lesepfads. Beide sind projektspezifische Sammlungstypen.
+
+Das Beispiel fasst Abschnitte zu einem Lesepfad zusammen, ohne den Pfad einer Fassung oder einem Konzept zuzuordnen. Braucht ein Projekt diese Einschränkung, kann es zusätzlich eine Beziehung `GamePath PART_OF Version` oder `GamePath PART_OF Concept` deklarieren. Die Wahl hängt davon ab, ob Pfade innerhalb einer Fassung bleiben oder Fassungen überspannen.
+
+<Figure
+  id="fig:sortes"
+  number="4"
+  src="/images/concepts/example-sortes.svg"
+  alt="Text gehört zu Section. Section gehört sowohl zu Witness als auch zu GamePath. Witness gehört zu Version, Version gehört zu Concept."
+  caption="Ein Abschnitt gehört zu einer Abschrift und zu einem Lesepfad. Alle Pfeile stehen für PART_OF."
+  width={700}
+  minWidth={600}
+/>
+
+Das [Referenzmodell](/specification/reference-model#restricting-relationships) beschreibt Anzahlgrenzen für Beziehungen; mit [Nori](/tools/nori) legst du ein Projektmodell visuell an.

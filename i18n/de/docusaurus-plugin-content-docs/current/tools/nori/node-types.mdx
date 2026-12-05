@@ -1,0 +1,63 @@
+---
+title: Knotentypen anlegen
+description: Die Basistypen von RAMEN zu Projekttypen wie Letter, Text, Person und Place verfeinern.
+slug: /tools/nori/node-types
+---
+
+import Screenshot from '@site/src/components/Screenshot';
+
+# Knotentypen anlegen
+
+Jeder Projekttyp verfeinert einen der vier Basistypen von RAMEN:
+
+| Basistyp     | Wofür                                                   | In diesem Guide   |
+| ------------ | ------------------------------------------------------- | ----------------- |
+| `Collection` | Dinge, die andere zusammenfassen, etwa ein Brief        | `Letter`          |
+| `Content`    | Text oder Bilder, die annotiert werden können           | `Text`            |
+| `Entity`     | Personen, Orte und andere Dinge, auf die verwiesen wird | `Person`, `Place` |
+| `Annotation` | Aussagen über Inhalte, Sammlungen oder Entitäten        | `Annotation`      |
+
+Tools erkennen `Letter` als Collection und können damit arbeiten, ohne dein Projekt zu kennen. Die Idee dahinter erklärt [Projektspezifische Verfeinerung](/concepts#project-specific-refinement).
+
+Die Typnamen in diesem Guide sind englisch, wie in den meisten Modellen: Sie landen in den Daten und in der Software, die damit arbeitet. Beschreibungen und Anzeigenamen kannst du auf Deutsch schreiben.
+
+## Einen Basistyp verfeinern \{#refine-a-base-type}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-refine-node.jpg"
+  alt="Der Bereich Verfeinerungen. Unter Collection wird ein neuer Eintrag Letter benannt."
+  width={300}
+/>
+
+1. Wähle im Bereich **Verfeinerungen** das **`+`** neben **Collection**.
+2. Tippe `Letter` und drücke <kbd>Enter</kbd>.
+
+Typnamen beginnen mit einem Buchstaben und enthalten bis zu 40 Buchstaben, Ziffern oder Unterstriche. Verwende Namen im Singular in UpperCamelCase, etwa `Letter` oder `FamilyLetter`.
+
+## Die anderen Typen anlegen \{#add-the-other-types}
+
+Wiederhole die Schritte für die übrigen Typen:
+
+1. **`+`** neben **Content** → `Text`, die Transkription eines Briefs.
+2. **`+`** neben **Entity** → `Person`.
+3. **`+`** neben **Entity** → `Place`.
+4. **`+`** neben **Annotation** → `Annotation`. An diesem Knoten legst du in [Kapitel 6](/tools/nori/annotation-types) deine Annotationstypen an.
+
+<Screenshot
+  src="/images/tools/nori/de/nori-node-types.jpg"
+  alt="Der Graph zeigt Letter, Text, Person, Place und Annotation, jeweils mit dem Basistyp, den sie verfeinern. Der Bereich Verfeinerungen listet sie unter ihren Basistypen."
+/>
+
+Wähle einen Kasten aus, um seine Eigenschaften unter **Details** zu sehen. Jeder Typ erbt `uuid` und `label` von RAMEN, also hat jeder Brief und jede Person, die du später erfasst, beides.
+
+## Umbenennen, duplizieren und entfernen \{#rename-duplicate-and-remove}
+
+| Um…                                | tust du Folgendes                                                                                             |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| einen Typ umzubenennen             | doppelklicke ihn im Graphen oder unter **Verfeinerungen** und tippe den neuen Namen                           |
+| einen Typ zu kopieren              | wähle **Knoten duplizieren** daneben; die Kopie behält alle Eigenschaften                                     |
+| einen eigenen Typ zu verfeinern    | wähle das Verfeinern-Symbol daneben unter **Basisknoten**, etwa um aus `Letter` den Typ `Postcard` abzuleiten |
+| einen Typ zu entfernen             | wähle den Papierkorb; Nori listet die Beziehungen und Verfeinerungen, die mit entfernt werden                 |
+| eine Änderung rückgängig zu machen | drücke <kbd>⌘ Z</kbd> (<kbd>Strg Z</kbd> unter Windows und Linux) oder nutze die Pfeile in der Werkzeugleiste |
+
+Weiter: [Eigenschaften und Regeln](/tools/nori/properties).

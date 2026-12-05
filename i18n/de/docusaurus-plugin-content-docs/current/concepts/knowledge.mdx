@@ -1,0 +1,76 @@
+---
+title: Wissen modellieren
+description: Wie Entitäten und Annotationen in RAMEN Personen, Orte und editorische Aussagen festhalten.
+slug: /concepts/knowledge
+---
+
+import Figure from '@site/src/components/Figure';
+
+# Wissen modellieren
+
+Ein Projekt kann die Personen, Orte, Werke und Ereignisse beschreiben, die mit seinen Quellen verbunden sind. RAMEN stellt sie als **Entitäten** dar. Annotationen halten Aussagen über sie fest und verbinden sie mit Inhalten, Sammlungen oder anderen Entitäten.
+
+Eine Namensannotation kann zum Beispiel eine Textstelle mit einer Person verbinden. Eine weitere Annotation kann eine familiäre Beziehung zwischen zwei Personen festhalten, mit einer Quelle oder einem Hinweis auf Unsicherheit.
+
+<Figure
+  id="fig:knowledge"
+  number="1"
+  src="/images/concepts/part-knowledge.svg"
+  alt="Collection, Content, Entity und Annotation können Annotationen haben. Annotationen können auf Sammlungen, Inhalte und Entitäten verweisen."
+  caption="Annotationen verbinden editorische Objekte und können selbst Annotationen erhalten."
+  width={700}
+  minWidth={600}
+/>
+
+## Entitäten und ihre Eigenschaften \{#entities-and-their-properties}
+
+Ein Projekt kann `Entity` zu Typen wie `Person`, `Place`, `Work` oder `Event` verfeinern. Jede erfasste Entität hat ein `label` und eine `uuid`, die sie von RAMEN erbt. Das Projekt kann Eigenschaften wie Daten, Beschreibungen oder externe Kennungen ergänzen.
+
+Eine Person kann mit vielen Vorkommen eines Namens verknüpft sein. Der geschriebene Name bleibt im Quellentext; die Entität steht für die Person, die das Projekt identifiziert hat. Siehe das [Beispiel zu Inhaltsannotationen](/concepts/content#linking-content-annotations).
+
+## Aussagen und Verweise \{#statements-and-references}
+
+`HAS_ANNOTATION` hängt eine Aussage an das Objekt, das sie beschreibt. `REFERS_TO` verbindet die Annotation mit dem Objekt, auf das sie sich bezieht. Dieser Verweis kann auf eine Entität, einen Inhalt oder eine Sammlung zeigen.
+
+Für eine Beziehung zwischen Personen kann ein Projekt `Annotation` zu `Kinship` verfeinern und eine Form `spouseOf` deklarieren. Die Annotation hängt an der einen Person und verweist auf die andere.
+
+<Figure
+  id="fig:knowledge-entity-connection"
+  number="2"
+  src="/images/concepts/example-entity-refers-entity.svg"
+  alt="Die Person Antje Brons HAS_ANNOTATION eine Kinship-Annotation vom Typ spouseOf, die per REFERS_TO auf die Person Ysaak Brons verweist."
+  caption="Eine Beziehung zwischen zwei Personen wird als Annotation festgehalten. Kinship verfeinert Annotation; spouseOf wählt ihre Form."
+  width={700}
+/>
+
+Die Aussage kann Eigenschaften wie eine Quelle, ein Datum oder einen Grad an Sicherheit tragen, wenn das Projekt sie definiert. `Annotation` zu verfeinern ist optional: Ein Projekt kann die Form `spouseOf` auch am gemeinsamen Typ deklarieren.
+
+### Symmetrische Beziehungen \{#symmetric-relationships}
+
+Der Graph hält eine Ausgangsperson und eine referenzierte Person fest, auch wenn die gemeinte Beziehung, etwa `spouseOf`, symmetrisch ist. Diese Bedeutung müssen Projekt und Tools festlegen. Um die Ehepartner einer Person zu finden, muss ein Tool sowohl die Annotationen an dieser Person berücksichtigen als auch die, die auf sie verweisen. Core legt keine umgekehrte Aussage automatisch an.
+
+### Aussagen kommentieren \{#commenting-on-statements}
+
+Annotationen können über `HAS_ANNOTATION` selbst Annotationen haben. Ein Projekt kann so eine Identifizierung kommentieren, Belege anführen oder eine abweichende Deutung festhalten und die frühere Aussage dabei behalten.
+
+In diesem Beispiel deklariert ein Projekt eine Form `comment` mit einer Eigenschaft `text`. Ein Kommentar fragt, welche Quelle die Aussage `spouseOf` stützt. Er hängt an der Aussage selbst, sodass die ursprüngliche Behauptung und die Frage getrennt bleiben.
+
+<Figure
+  id="fig:comment-on-statement"
+  number="3"
+  src="/images/concepts/example-comment-on-statement.svg"
+  alt="Antje Brons hat eine Kinship-Annotation vom Typ spouseOf, die auf Ysaak Brons verweist. Diese Kinship-Annotation hat eine weitere Annotation vom Typ comment, die fragt, welche Quelle die Aussage stützt."
+  caption="Ein projektdefinierter Kommentar annotiert die Verwandtschaftsaussage über HAS_ANNOTATION."
+  width={700}
+  minWidth={600}
+/>
+
+Das Referenzmodell erlaubt Annotationen als Ziel von `HAS_ANNOTATION`; `REFERS_TO` zielt auf Inhalte, Sammlungen und Entitäten. Die verfügbaren Verbindungen nennt das [Referenzmodell](/specification/reference-model#relationships).
+
+## Normdaten anbinden \{#connecting-authority-data}
+
+Ein Projekt kann eine Kennung oder URI aus einem Normdatendienst wie der GND oder Wikidata als Eigenschaft einer Entität speichern. Eine Annotation kann die vorgeschlagene Zuordnung und ihre Belege festhalten, wenn diese Identifizierung eine eigene Aussage bleiben soll.
+
+Eine externe Kennung liefert einen Verweis; ob externe Datensätze abgerufen oder synchronisiert werden, hängt von den Tools ab. Für Arbeitsabläufe, die getrennte Datenbanken verbinden, siehe [NAKAR](https://go.thm.de/nakar).
+
+Das Projektmodell legt fest, welche Aussagen und Eigenschaften erfasst werden können. Annotationsformen und Prüfung beschreibt die [Spezifikation](/specification); mit [Nori](/tools/nori) legst du diese Regeln visuell fest.

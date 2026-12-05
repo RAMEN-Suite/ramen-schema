@@ -1,0 +1,97 @@
+---
+title: Mit KI-Unterstützung modellieren
+description: Mit einem KI-Assistenten ein Nori-Modell planen, erweitern und prüfen lassen und das Ergebnis in Nori kontrollieren.
+slug: /tools/nori/advanced/ai-assistance
+---
+
+import Screenshot from '@site/src/components/Screenshot';
+
+# Mit KI-Unterstützung modellieren
+
+Nori hat keine eingebaute KI, aber über ein Modell lässt sich gut mit einer sprechen: Es besteht aus benannten Typen, und sein Export ist eine dokumentierte JSON-Datei. Ein KI-Assistent kann dir helfen, ein Modell zu planen, Regeln zu schreiben, eine exportierte Datei zu erweitern und Lücken zu finden. Die Prüfung bleibt bei Nori: Was der Assistent auch liefert, du baust oder importierst es in Nori und prüfst es dort.
+
+## Das Modell planen, bevor du es baust \{#plan-the-model-before-you-build-it}
+
+Beschreibe deine Quellen und was das Projekt durchsuchbar machen soll, und bitte um einen Vorschlag in den Begriffen von RAMEN. Je konkreter die Beschreibung, desto besser der Vorschlag.
+
+```text
+Ich plane ein Forschungsprojekt in RAMEN, einem Datenmodell mit vier
+Basistypen: Collection, Content, Entity und Annotation. Beziehungen:
+PART_OF (Collection oder Content zu Collection), HAS_ANNOTATION (jeder
+Typ zu Annotation) und REFERS_TO (Annotation zu jedem Typ). Aussagen
+über Personen und Orte werden über Annotationen gemacht, die auf sie
+verweisen.
+
+Quellen: Briefe von Antje Brons, auf Deutsch, viele undatiert, manche
+in mehreren Abschriften erhalten. Nutzende sollen Briefe nach
+Korrespondenzpartner, Ort und Datum finden und Transkriptionen lesen
+können, in denen Personen und Orte markiert sind.
+
+Schlage Knotentypen vor (mit dem Basistyp, den jeder verfeinert),
+Eigenschaften mit Datentypen und ob sie Pflicht sind, Beziehungen mit
+Anzahlen und Annotationstypen mit dem, was sie annotieren und worauf
+sie verweisen. Typnamen bitte auf Englisch. Liste offene Fragen auf,
+statt zu raten.
+```
+
+Behandle die Antwort als Entwurf. Prüfe jeden Typ an echten Quellen und baue die Teile, die du behältst, mit dem [Guide](/tools/nori) auf. Die offenen Fragen sind oft der nützlichste Teil: Sie zeigen, wo dein Projekt entscheiden muss.
+
+## Den Assistenten Regeln schreiben lassen \{#let-the-assistant-write-rules}
+
+Kleine, klar umrissene Aufgaben funktionieren am besten:
+
+- **Muster:** „Schreib einen regulären Ausdruck, der den ganzen Wert prüft und Signaturen wie `BR-0042` und `BR-1310` akzeptiert, aber nicht `BR-42`.“ Teste das Muster mit einigen gültigen und ungültigen Werten, bevor du es unter **Validierungsregeln** einträgst.
+- **Erlaubte Werte:** „Liste die Formen, in denen Briefe im 19. Jahrhundert verschickt wurden, als kurze kleingeschriebene englische Werte mit deutschen Namen.“ Trage das Ergebnis in einen [Datentyp](/tools/nori/data-types) ein.
+- **Beschreibungen:** „Schreib für diese Eigenschaften Beschreibungen in je einem Satz, denen eine studentische Hilfskraft folgen kann.“ Klare Beschreibungen helfen allen, die Daten erfassen.
+
+## Ein exportiertes Modell erweitern \{#extend-an-exported-model}
+
+Für größere Änderungen gibst du dem Assistenten die exportierte Datei und lässt ihn sie bearbeiten:
+
+1. Wähle in Nori **Modell exportieren** und hänge die Datei an deine Unterhaltung an.
+2. Beschreibe die Änderung und nenne die Regeln, die die Datei einhalten muss:
+
+   ```text
+   Dies ist eine aus Nori exportierte RAMEN-Datei. Füge einen Typ
+   Witness hinzu, der Collection verfeinert und PART_OF Letter ist (jede
+   Abschrift gehört zu genau einem Brief), mit den Eigenschaften
+   repository (String, Pflicht) und shelfmark (der vorhandene Datentyp
+   Shelfmark).
+   Lass alle vorhandenen Elemente und IDs unverändert. Gib neuen
+   Elementen eindeutige IDs mit mindestens 16 Zeichen (A–Z, a–z, 0–9,
+   - und _). Verweise auf importierte Elemente mit qualifizierten IDs
+   (modelId:elementId). Ändere das RAMEN-Modell nicht. Gib die
+   vollständige Datei zurück.
+   ```
+
+3. Speichere die Antwort als `.json`-Datei und öffne sie mit **Modell importieren** auf der Startseite von Nori. Nori legt ein neues Projekt an, dein Original bleibt unberührt.
+4. Starte die **Modellprüfung** und sieh dir den Graphen an.
+
+<Screenshot
+  src="/images/tools/nori/de/nori-validation-issues.jpg"
+  alt="Die Modellprüfung eines importierten Modells meldet einen doppelten Eigenschaftsnamen und eine ungültige Wertregel, mit einer Erklärung des ausgewählten Problems und wie es sich beheben lässt."
+/>
+
+Bearbeitete Dateien enthalten oft kleine Fehler, etwa einen doppelt vergebenen Eigenschaftsnamen oder ein Muster, das sich nicht auswerten lässt. Nori listet sie mit einer Erklärung und einem Lösungsweg auf, wie unter [Gemeldete Probleme beheben](/tools/nori/check-and-export#fix-reported-issues) beschrieben. Lässt sich die Datei gar nicht öffnen, nennt Nori den Grund; gib diese Meldung an den Assistenten zurück. Regeln, die Nori nicht bearbeiten kann, werden beim Import entfernt, und Nori sagt dir, welche.
+
+Die [JSON-Schemas](/specification/json-schemas) und das [ausgearbeitete Beispiel](/specification/example) beschreiben das Format. Gib sie dem Assistenten, wenn er RAMEN nicht kennt.
+
+## Das Modell an den Quellen prüfen lassen \{#review-the-model-against-your-sources}
+
+Ein Assistent ist ein nützlicher zweiter Leser. Hänge das exportierte Modell und eine typische Quelle an und frage:
+
+- Welche Aussagen in diesem Brief lassen sich mit diesem Modell nicht erfassen?
+- Welche Eigenschaften sind Pflicht, werden aber oft unbekannt sein?
+- Welche Namen oder Beschreibungen sind mehrdeutig?
+
+Entscheide jeden Punkt selbst. Auch ein gültiges Modell kann verfehlen, was dein Projekt braucht.
+
+## KI-Vorschläge in den Daten einplanen \{#plan-for-ai-suggestions-in-your-data}
+
+Wenn später auch eine KI Transkriptionen oder Identifizierungen vorschlagen soll, plane das jetzt im Modell ein. Ergänze Provenienz über **Vorschläge** → **Provenienz hinzufügen**, damit jeder Datensatz angibt, welche Person oder Software ihn angelegt hat. Eine Eigenschaft `certainty` an Annotationstypen erlaubt, Vorschläge zu markieren, die noch geprüft werden müssen. Wie RAMEN solche Vorschläge behandelt, erklärt [KI-gestütztes Edieren](/concepts/why-ramen#ai-assisted-editing).
+
+:::caution
+
+Wenn du Dateien an einen KI-Dienst schickst, gibst du ihren Inhalt an diesen Dienst weiter. Lade keine unveröffentlichten Transkriptionen, personenbezogenen Daten oder anderes Material hoch, das dein Projekt nicht teilen darf, und halte dich an die Regeln deiner Einrichtung für KI-Tools. Die Prüfung stellt sicher, dass ein Modell formal korrekt ist; ob es zu deiner Forschung passt, prüft sie nicht.
+
+:::

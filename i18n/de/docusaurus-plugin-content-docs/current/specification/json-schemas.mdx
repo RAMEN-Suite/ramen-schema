@@ -1,0 +1,104 @@
+---
+title: JSON-Schemas
+description: Ein Schema für RAMEN-Modelle, Austauschdateien oder erfasste Daten wählen und herunterladen.
+---
+
+import specification from '@site/.generated/specifications.json';
+import CodeBlock from '@theme/CodeBlock';
+
+# JSON-Schemas
+
+Ein JSON-Schema beschreibt die Struktur, der ein JSON-Dokument folgen muss, einschließlich Pflichtfeldern und Werttypen. Wähle ein Schema danach, was dein Dokument enthält. Um erfasste Werte und Verbindungen gegen dein Projektmodell zu prüfen, brauchst du außerdem die [modellbasierte Validierung](/specification/validation).
+
+## Ein Schema wählen \{#choose-a-schema}
+
+| Dein Dokument enthält                                                                          | Dateiname im Paket              |
+| ---------------------------------------------------------------------------------------------- | ------------------------------- |
+| Ein einzelnes RAMEN-Projektmodell einschließlich seiner Annotationsformen                      | `ramen-project.schema.json`     |
+| Ein RAMEN-Modell zusammen mit den Modellen, auf denen es aufbaut, zum Austausch zwischen Tools | `ramen-file.schema.json`        |
+| Erfasste Knoten und Beziehungen                                                                | `model-instances.schema.json`   |
+| Definitionen von Annotationsformen                                                             | `ramen-annotations.schema.json` |
+| Ein einzelnes Modell im zugrunde liegenden RAMEN Model Format (RMF)                            | `model.schema.json`             |
+| Ein RMF-Modell zusammen mit den Modellen, auf denen es aufbaut                                 | `model-file.schema.json`        |
+
+Für die meisten Arbeitsabläufe mit RAMEN nutzt du beim Bearbeiten eines Modells das Projektschema, beim Austausch das Schema für RAMEN-Dateien und für erfasste Daten das Instanzschema. Das Annotationsschema beschreibt Formdefinitionen, keine einzelnen erfassten Annotationen.
+
+### Ein einzelnes Modell oder eine Austauschdatei? \{#a-single-model-or-an-exchange-file}
+
+Eine **Modellebene** enthält die Deklarationen eines Modells. Sie kann andere Modelle importieren und deren Typen verfeinern. Ein Projektmodell kann zum Beispiel das RAMEN-Referenzmodell importieren und `Letter` und `Person` deklarieren.
+
+Eine **Austauschdatei** enthält das Projektmodell und die Modelle, auf denen es aufbaut, seine sogenannten Vorgänger. So kann ein anderes Tool ihre Deklarationen gemeinsam laden. Die Datei bewahrt, welches Modell jedes Element ursprünglich deklariert hat.
+
+### Modelle und erfasste Daten \{#models-and-recorded-data}
+
+Ein Projektmodell legt Typen wie `Person` und die Eigenschaften fest, die sie haben dürfen. Erfasste Daten enthalten einzelne Personen und ihre Eigenschaftswerte. Für diese erfassten Knoten und Beziehungen nutzt du das Schema für Instanzgraphen. Das [ausgearbeitete Beispiel](/specification/example) zeigt beide Dokumente nebeneinander.
+
+## Schemas herunterladen \{#download-schemas}
+
+Diese Dateien werden aus `@ramen-suite/core` exportiert. Jeder Download nutzt die kanonische URL aus dem `$id` des Schemas. Dieselben Dateien liegen im Paket unter `@ramen-suite/core/schemas/<filename>`.
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Schema</th>
+      <th scope="col">Dateiname im Paket</th>
+    </tr>
+  </thead>
+  <tbody>
+    {specification.schemas.map(({ filename, path, title }) => (
+      <tr key={path}>
+        <td>
+          <a href={path}>{title}</a>
+        </td>
+        <td>
+          <code>{filename}</code>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+## Frühere Versionen \{#earlier-versions}
+
+Schemas und Referenzmodelle bleiben unter ihren versionierten URLs verfügbar.
+
+Die Downloads oben beschreiben das aktuelle Core-Release; frühere Versionen stehen unten, sobald es welche gibt. Versionen des Core-Pakets, der Dateiformate und des Referenzmodells sind [unabhängig voneinander](/specification/validation#understand-versions).
+
+{specification.archivedResources.length > 0 ? (
+
+  <ul>
+    {specification.archivedResources.map(({ path, title }) => (
+      <li key={path}>
+        <a href={path}>{title}</a> — <code>{path}</code>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p>Bisher wurden keine früheren Versionen veröffentlicht.</p>
+)}
+
+## Schema-Kennungen \{#schema-identifiers}
+
+Das `$id` eines Schemas kennzeichnet dieses Schema. Das `$schema` eines Dokuments nennt das Schema, das sein Format beschreibt.
+
+Dieses Fragment wählt zum Beispiel das Projektschema von RAMEN. Die übrigen Pflichtfelder eines Projekts sind hier weggelassen.
+
+<CodeBlock language="json">
+  {JSON.stringify(
+    {
+      $schema: specification.schemas.find(({ filename }) => filename === 'ramen-project.schema.json').id,
+    },
+    null,
+    2,
+  )}
+</CodeBlock>
+
+Welche Prüfungen auf diese Dokumente angewendet werden und wie Versionen behandelt werden, beschreibt die [Validierung](/specification/validation).
+
+## Element-IDs und Verweise \{#element-ids-and-references}
+
+Innerhalb eines Modells kennzeichnet `id` ein Modellelement. Verweise nutzen diese IDs, um Definitionen zu verbinden, etwa wenn ein Knotentyp von einem anderen erbt. Ein Verweis in ein importiertes Modell kann die qualifizierte Form `modelId:elementId` verwenden. Halte diese IDs stabil, wenn du ein Modell austauschst oder aktualisierst.
+
+Erfasste Daten haben eigene Knoten- und Beziehungs-IDs. Die `typeId` eines erfassten Knotens zeigt auf seinen modellierten Typ. `fromId` und `toId` einer erfassten Beziehung zeigen auf die erfassten Knoten, die sie verbindet. Eigenschaften wie die `uuid` von RAMEN stehen im Objekt `properties` des Knotens.
+
+IDs haben mindestens 16 Zeichen und verwenden nur `A–Z`, `a–z`, `0–9`, `-` und `_`. Die oben verlinkten Schemas legen die genauen Felder fest. Das [ausgearbeitete Beispiel](/specification/example) zeigt ein vollständiges Modell mit seinen Daten.

@@ -1,0 +1,69 @@
+---
+title: Datentypen anlegen
+description: Eigene Datentypen mit Wertregeln oder einer festen Liste erlaubter Werte festlegen.
+slug: /tools/nori/data-types
+---
+
+import Screenshot from '@site/src/components/Screenshot';
+
+# Datentypen anlegen
+
+Ein Datentyp bündelt einen Werttyp mit seinen Regeln, sodass jede Eigenschaft, die ihn nutzt, denselben Regeln folgt. In diesem Kapitel legst du `Shelfmark` an, einen Text mit festem Muster, und `LetterKind`, eine kurze Liste erlaubter Werte, und verwendest beide bei `Letter`. Wie sie gespeichert werden, beschreibt [Projektdatentypen](/specification/reference-model#project-data-types).
+
+## Die Datentypen öffnen \{#open-the-data-types}
+
+Wähle im Knoteneditor von `Letter` das Buch-Symbol in einem beliebigen Datentyp-Feld. **Datentyp-Einstellungen** zeigt drei Gruppen:
+
+- die eigenen Datentypen deines Projekts, mit **`+`** zum Anlegen,
+- die Datentypen aus RAMEN, etwa `Date`, `URI` und `UUID`,
+- die **Werttypen** `Boolean`, `Float`, `Integer`, `Object` und `String`.
+
+Wähle einen Typ aus, um seine Definition zu sehen. Typen aus RAMEN und Werttypen sind schreibgeschützt.
+
+## Ein Typ mit Muster \{#a-type-with-a-pattern}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-data-type.jpg"
+  alt="Datentyp-Einstellungen mit dem neuen Typ Shelfmark, Werttyp String, beschrieben als Archivsignatur, mit dem Textmuster ^BR-[0-9]{4}$."
+  width={600}
+/>
+
+1. Wähle **`+`** neben deinem Projektnamen.
+2. Gib `Shelfmark` als **Typname** ein. Der **Werttyp** bleibt `String`.
+3. Ergänze die Beschreibung `Archivsignatur, z. B. BR-0042.`
+4. Gib unter **Wertregeln** das **Textmuster** `^BR-[0-9]{4}$` ein.
+
+Jeder Wert muss jetzt aus `BR-` und vier Ziffern bestehen.
+
+## Ein Typ mit erlaubten Werten \{#a-type-with-allowed-values}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-allowed-values.jpg"
+  alt="Der Typ LetterKind mit drei erlaubten Werten: Brief (letter), Postkarte (postcard) und Telegramm (telegram), gefolgt von einer leeren Zeile."
+  width={600}
+/>
+
+1. Wähle erneut **`+`** und gib `LetterKind` als **Typname** ein.
+2. Gib unter **Erlaubte Werte** `Brief` als Name und `letter` als Wert ein und wähle dann **`+`**.
+3. Füge `Postkarte` / `postcard` und `Telegramm` / `telegram` auf dieselbe Weise hinzu.
+
+Den **Namen** sehen die Personen, die Daten erfassen; der **Wert** wird gespeichert. Halte gespeicherte Werte kurz und stabil, denn eine spätere Änderung betrifft vorhandene Daten. Ziehe an den Griffen, um die Reihenfolge zu ändern, in der Tools die Werte anbieten. Die Spezifikation nennt erlaubte Werte [Literals](/specification/reference-model#project-data-types).
+
+## Die neuen Typen verwenden \{#use-the-new-types}
+
+Schließe den Dialog. Füge im Knoteneditor von `Letter` zwei Eigenschaften hinzu:
+
+1. `shelfmark` mit dem Datentyp `Shelfmark`.
+2. `kind` mit dem Datentyp `LetterKind`.
+
+Deine eigenen Datentypen erscheinen im Datentyp-Feld wie die mitgelieferten.
+
+:::note
+
+Wenn du den **Werttyp** eines Typs änderst, fragt Nori zuerst nach, denn Wertregeln und erlaubte Werte, die nicht mehr zum neuen Typ passen, werden entfernt. Entfernst du einen Datentyp, bekommen die Eigenschaften, die ihn nutzen, den darunterliegenden Werttyp.
+
+:::
+
+**Erweiterte Formatregeln** am Ende eines Typs prüfen gängige Formate wie E-Mail, URI, UUID, Datum oder Datum mit Uhrzeit, ohne dass du ein Muster schreiben musst.
+
+Weiter: [Knotentypen verbinden](/tools/nori/relationships).

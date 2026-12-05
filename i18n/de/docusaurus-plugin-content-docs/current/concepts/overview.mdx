@@ -1,0 +1,87 @@
+---
+title: Was ist RAMEN?
+description: Wie RAMEN editorische Daten verbindet und wie Projekte das gemeinsame Modell anpassen.
+slug: /concepts
+---
+
+import Figure, { FigRef } from '@site/src/components/Figure';
+
+# RAMEN – nicht nur eine Nudelsuppe?
+
+Das _Reusable Abstraction Model for Editorial Needs_ (RAMEN) hilft wissenschaftlichen Projekten, ihre Daten zu strukturieren und zu verbinden. Projekte passen sein gemeinsames Modell an ihre Quellen und Forschungsfragen an. [Tools](/tools) können dann dieselben Definitionen nutzen, um Daten zu erfassen, zu annotieren und zu veröffentlichen.
+
+Ein Korrespondenzprojekt kann zum Beispiel einen Brief und seine Transkription ordnen, einen Namen im Text annotieren und dieses Vorkommen mit einer Person verknüpfen. Dieselbe Person lässt sich dann mit Erwähnungen in anderen Briefen verbinden.
+
+## Ein gemeinsames konzeptuelles Modell \{#a-shared-conceptual-model}
+
+RAMEN unterscheidet vier Arten editorischer Objekte. In einem Graphen wird jedes Objekt durch einen **Knoten** dargestellt. **Eigenschaften** beschreiben es, und **Beziehungen** verbinden es mit anderen Knoten.
+
+<Figure
+  id="fig:ramen"
+  number="1"
+  src="/images/concepts/ramen-overview.svg"
+  alt="Das vollständige RAMEN-Referenzmodell mit runden Knoten für Collection, Content, Annotation und Entity in den drei Modellierungsbereichen. PART_OF ordnet Inhalte und Sammlungen; alle vier Typen können Annotationen haben; Annotationen können auf Sammlungen, Inhalte und Entitäten verweisen."
+  caption="Die vier Basistypen von RAMEN und ihre Beziehungen in der Modellierung von Kontext, Inhalt und Wissen."
+  width={700}
+/>
+
+| Knotentyp    | Zweck                                                                   | Beispiel                                                                         |
+| ------------ | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `Collection` | Fasst Inhalte und andere Sammlungen zusammen.                           | Ein Brief vereint seine überlieferten Abschriften und deren Inhalt.              |
+| `Content`    | Speichert Quellenmaterial oder verweist darauf.                         | Eine Transkription speichert Text; ein Bild verweist auf einen Scan.             |
+| `Annotation` | Fügt einem Objekt eine Beschreibung, Deutung oder einen Verweis hinzu.  | Eine Annotation markiert einen Namen im Text und verknüpft ihn mit einer Person. |
+| `Entity`     | Steht für eine Person, einen Ort oder ein anderes Objekt von Interesse. | Dieselbe Person kann in mehreren Briefen erwähnt werden.                         |
+
+Lies die Pfeile in <FigRef id="fig:ramen">Abbildung 1</FigRef> als Aussagen: Inhalt ist `PART_OF` einer Sammlung, Inhalt `HAS_ANNOTATION` eine Annotation, und eine Annotation `REFERS_TO` eine Entität.
+
+**Annotationen verbinden die Modellierungsbereiche.** Sie können Inhalte, Sammlungen, Entitäten oder andere Annotationen beschreiben. Ein Projekt kann eine Textstelle markieren, eine Quelle für das Geburtsdatum einer Person festhalten oder eine Deutung kommentieren.
+
+Mehrere Annotationen können dieselbe Textstelle beschreiben, auch mit unterschiedlichen Deutungen. Über `REFERS_TO` kann eine Annotation auf Inhalte, eine Sammlung oder eine Entität verweisen. Alle erlaubten Verbindungen nennt das [Referenzmodell](/specification/reference-model#relationships).
+
+### Drei Modellierungsbereiche \{#three-modelling-areas}
+
+Die vier Knotentypen unterstützen drei sich überschneidende Bereiche editorischer Arbeit:
+
+- **[Kontextmodellierung](/concepts/context)** ordnet Material in Sammlungen wie Briefe oder Korpora. Derselbe Inhalt kann zu mehr als einer Sammlung gehören.
+- **[Inhaltsmodellierung](/concepts/content)** erfasst Text, Bilder oder anderes Material und annotiert ganze Objekte oder ausgewählte Teile.
+- **[Wissensmodellierung](/concepts/knowledge)** beschreibt Personen, Orte und andere Entitäten und hält über Annotationen Aussagen über sie fest.
+
+## Projektspezifische Verfeinerung \{#project-specific-refinement}
+
+Ein **Projektmodell** legt fest, welche Arten von Objekten ein Projekt erfasst. Ein Korrespondenzprojekt braucht vielleicht `Letter`, `Witness` (eine überlieferte Abschrift eines Briefs), `Text`, `Person` und `Place`.
+
+**Verfeinerung** gibt einem Basistyp von RAMEN eine genauere Rolle im Projekt. `Letter` verfeinert zum Beispiel `Collection` und erbt dessen Eigenschaften. Tools erkennen ihn als Sammlung und können zugleich die Eigenschaften und Regeln nutzen, die für Briefe festgelegt sind.
+
+<Figure
+  id="fig:ramen-refinement"
+  number="2"
+  src="/images/concepts/ramen-refinement.svg"
+  alt="Ein Projektmodell für Korrespondenz: Witness und Letter verfeinern Collection, Text verfeinert Content, Person und Place verfeinern Entity. Annotation wird direkt verwendet. Die Knoten sind durch die Beziehungen verbunden, die dieses Projekt festlegt."
+  caption="Ein Projektmodell für Korrespondenz. Jeder Knoten zeigt seinen Projekttyp über seinem Basistyp aus RAMEN; Annotation wird direkt verwendet."
+  width={700}
+  minWidth={600}
+/>
+
+Ein Projekt kann Eigenschaften und Prüfregeln ergänzen, etwa einen Pflichttitel für Briefe. Es legt auch fest, welche Typen verbunden werden dürfen und wie viele Verbindungen erlaubt sind. So kann jede Abschrift zum Beispiel genau einem Brief angehören müssen.
+
+Projekte können den gemeinsamen Typ `Annotation` direkt verwenden und Arten von Annotationen an ihrem `type` unterscheiden, etwa einen Namen oder einen Kommentar. Jede Art kann eigene Regeln haben, zum Beispiel dass eine Namensannotation auf genau eine `Person` verweist. [Inhalte erfassen](/concepts/content#typing-content-annotations) führt diese Regeln ein.
+
+:::note[Drei Bedeutungen von „type“]
+
+Das Wort _type_ hat drei Rollen. Ein **Knotentyp** wie `Letter` oder `Person` sagt, welche Art von Datensatz etwas ist. Die **Eigenschaft `type`** einer Annotation, etwa `person` oder `comment`, sagt, welche Art von Annotation es ist. Der **`type`** eines Selektors, etwa `TextPositionSelector`, sagt, wie eine Textstelle oder ein Bildbereich gefunden wird. Die Texte nennen die Rolle immer dann, wenn es darauf ankommt.
+
+:::
+
+Das Modell legt die Regeln fest; **erfasste Daten** enthalten die einzelnen Briefe, Transkriptionen, Annotationen und Personen. Die [Spezifikation](/specification) liefert die genauen Definitionen, Dateiformate und Prüfregeln; ihr [ausgearbeitetes Beispiel](/specification/example) zeigt ein vollständiges kleines Modell mit Daten.
+
+## Mit bestehenden Standards arbeiten \{#working-with-existing-standards}
+
+Projekte können etablierte Formate beibehalten, etwa TEI für die Textkodierung oder Bilder, die über IIIF bereitgestellt werden. RAMEN beschreibt, wie diese Inhalte geordnet, annotiert und mit anderen Objekten im Projekt verbunden sind. Die [Inhaltsbeispiele](/concepts/content#using-teixml-and-ramen) zeigen einen Weg, TEI-kodierte Namen auf Annotationen und Entitäten abzubilden.
+
+Ein Absatz oder eine Tabelle kann innerhalb eines Dokuments kodiert bleiben. Ein eigener Knoten lohnt sich, wenn das Projekt darauf verweisen oder es als eigenständiges Objekt beschreiben, prüfen oder veröffentlichen will.
+
+## Mit RAMEN arbeiten \{#working-with-ramen}
+
+Mit [Nori](/tools/nori) legst du ein Projektmodell visuell an. Die [Spezifikation](/specification) beschreibt die Dateien, die Tools austauschen, und wie RAMEN Core sie prüft.
+
+[Warum RAMEN?](/concepts/why-ramen) erklärt die Modellierungsentscheidungen; [Verwandte Standards](/concepts/related-standards) beschreibt die Bezüge zu bestehenden Ansätzen.

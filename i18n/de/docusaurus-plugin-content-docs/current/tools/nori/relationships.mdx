@@ -1,0 +1,63 @@
+---
+title: Knotentypen verbinden
+description: Beziehungen zwischen Knotentypen erlauben und festlegen, wie viele Verbindungen zulässig sind.
+slug: /tools/nori/relationships
+---
+
+import Screenshot from '@site/src/components/Screenshot';
+
+# Knotentypen verbinden
+
+Eine Beziehung im Modell erlaubt, Datensätze zweier Typen zu verbinden. RAMEN legt fest, welche Beziehungen es zwischen seinen Basistypen gibt; dein Modell wählt aus, welche davon deine Typen nutzen und wie oft.
+
+| Beziehung        | Von                     | Nach       | Bedeutet                                    |
+| ---------------- | ----------------------- | ---------- | ------------------------------------------- |
+| `PART_OF`        | Collection oder Content | Collection | gehört zu, etwa ein Text zu einem Brief     |
+| `HAS_ANNOTATION` | jeder Typ               | Annotation | trägt eine Annotation                       |
+| `REFERS_TO`      | Annotation              | jeder Typ  | die Annotation handelt von diesem Datensatz |
+
+Personen und Orte werden nicht direkt mit Briefen verbunden. Ein Brief erwähnt eine Person über eine Annotation, die per `REFERS_TO` auf die Person verweist. So lässt sich jede Aussage auf eine Textstelle zurückführen. Siehe [Aussagen als Annotationen festhalten](/concepts/why-ramen#recording-statements-as-annotations).
+
+## Beziehungen ziehen \{#draw-relationships}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-draw-relationship.jpg"
+  alt="Das Werkzeug Beziehung ziehen ist aktiv und Annotation ist als Quelle ausgewählt. Ein Hinweis fragt nach dem Zielknoten."
+/>
+
+1. Wähle in der Werkzeugleiste **Beziehung ziehen** (<kbd>L</kbd>).
+2. Ziehe von `Text` nach `Letter` oder wähle die beiden Knoten nacheinander aus. Nori legt `PART_OF` an, weil RAMEN in dieser Richtung nur diese Beziehung erlaubt.
+3. Verbinde die übrigen Paare auf dieselbe Weise:
+   - `Text` → `Annotation` (`HAS_ANNOTATION`)
+   - `Letter` → `Annotation` (`HAS_ANNOTATION`)
+   - `Annotation` → `Person` (`REFERS_TO`)
+   - `Annotation` → `Place` (`REFERS_TO`)
+4. Wechsle zurück zu **Auswählen** (<kbd>V</kbd>).
+
+Die Richtung zählt. Ist in der gezogenen Richtung keine Beziehung erlaubt, sagt Nori das und legt nichts an. Um einen Knoten mit sich selbst zu verbinden, etwa um Briefe in einem Konvolut zu verschachteln, doppelklicke ihn mit dem Werkzeug zum Ziehen.
+
+<Screenshot
+  src="/images/tools/nori/de/nori-model-complete.jpg"
+  alt="Der Graph nach dem Ziehen: Text PART_OF Letter, Text und Letter HAS_ANNOTATION Annotation, Annotation REFERS_TO Person und Place."
+/>
+
+Wähle **Layout zurücksetzen** (<kbd>⇧ R</kbd>), um den Graphen anzuordnen, und **Ansicht einpassen** (<kbd>F</kbd>), um alle Knoten ins Bild zu holen. Du kannst Knoten auch verschieben, mit dem Scrollrad zoomen und den Hintergrund ziehen, um die Ansicht zu verschieben.
+
+## Festlegen, wie viele Verbindungen erlaubt sind \{#set-how-many-connections-are-allowed}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-relationship-bounds.jpg"
+  alt="Der Tab Beziehungen von Letter. Für Text PART_OF Letter bietet das Anzahl-Menü neben Letter Beliebig viele, Optional, Pflicht und Mindestens einer sowie die Felder Min. und Max."
+/>
+
+1. Öffne `Letter` im Knoteneditor und wechsle zu **Beziehungen**. Jede Zeile liest sich von links nach rechts: Quelltyp, seine Anzahl, Beziehung, Anzahl, Zieltyp.
+2. Wähle in der Zeile `Text – PART_OF – Letter` die Anzahl neben `Letter`.
+3. Wähle **Pflicht**. Jeder Text gehört jetzt zu genau einem Brief.
+
+Lies die Anzahl neben einem Typ als „wie viele von diesem Typ für einen Datensatz am anderen Ende“. Die Anzahl neben `Text` bleibt bei `0…∞`, ein Brief kann also beliebig viele Texte haben. Nutze die Vorgaben **Optional** (`0…1`), **Pflicht** (`1`), **Mindestens einer** (`1…∞`) oder trage **Min.** und **Max.** selbst ein. Die Spezifikation nennt diese Anzahl _bounds_.
+
+Um eine Beziehung zu entfernen, wähle den Papierkorb in ihrer Zeile oder nutze im Graphen das Werkzeug zum Entfernen (<kbd>E</kbd>) und wähle den Pfeil aus.
+
+Die Regel hinter dieser Ansicht beschreibt [Beziehungen einschränken](/specification/reference-model#restricting-relationships).
+
+Weiter: [Annotationstypen festlegen](/tools/nori/annotation-types).

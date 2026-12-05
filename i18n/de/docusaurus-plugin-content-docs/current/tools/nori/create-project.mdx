@@ -1,0 +1,80 @@
+---
+title: Projekt anlegen
+description: Ein Nori-Projekt starten und sich im Arbeitsbereich zurechtfinden.
+slug: /tools/nori/create-project
+---
+
+import Screenshot, { Marker } from '@site/src/components/Screenshot';
+
+# Projekt anlegen
+
+Ein Nori-Projekt enthält ein Projektmodell. In diesem Kapitel legst du ein leeres Projekt für die Korrespondenz Brons an und lernst den Arbeitsbereich kennen.
+
+## Projekt starten \{#start-the-project}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-home.jpg"
+  alt="Die Startseite von Nori mit den Aktionen Projekt öffnen, Projekt anlegen und Modell importieren."
+/>
+
+Die Startseite bietet drei Aktionen:
+
+- **Projekt öffnen** setzt ein Projekt fort, das in diesem Browser gespeichert ist.
+- **Projekt anlegen** startet ein neues.
+- **Modell importieren** öffnet eine Modelldatei, die du oder jemand anderes exportiert hat.
+
+<Screenshot
+  src="/images/tools/nori/de/nori-create-project.jpg"
+  alt="Das Formular Projekt anlegen mit dem Namen Korrespondenz Brons, einer Beschreibung und der nicht angehakten Option, mit einem Briefwechsel-Beispiel zu starten."
+  width={480}
+/>
+
+1. Wähle **Projekt anlegen**.
+2. Gib `Korrespondenz Brons` als **Projektname** ein. Namen haben 3–70 Zeichen und lassen sich später ändern.
+3. Ergänze eine **Beschreibung**, etwa `Briefe von Antje Brons mit den Personen und Orten, die sie erwähnen.` Sie hilft anderen, die das Modell öffnen.
+4. Lass **Mit einem Briefwechsel-Beispiel starten** leer. Du baust das Modell selbst auf.
+5. Wähle **Projekt anlegen**.
+
+:::tip
+
+Hake **Mit einem Briefwechsel-Beispiel starten** in einem zweiten Projekt an, wenn du zuerst ein fertiges Modell erkunden möchtest. Es enthält Briefe, Texte, Personen, Orte und fertige Annotationstypen.
+
+:::
+
+## Im Arbeitsbereich zurechtfinden \{#find-your-way-around}
+
+<Screenshot
+  src="/images/tools/nori/de/nori-workspace.jpg"
+  alt="Der leere Arbeitsbereich von Nori mit nummerierten Markierungen: 1 die Werkzeugleiste oben, 2 der leere Graph in der Mitte mit Schaltflächen für Collection, Entity, Content und Annotation, 3 Verfeinerungen und 4 Basisknoten links, 5 Details und 6 Modellebenen rechts."
+  markers={[
+    { x: 17.97, y: 4 },
+    { x: 50, y: 36.7 },
+    { x: 1.72, y: 10.75 },
+    { x: 1.72, y: 55.42 },
+    { x: 78.96, y: 10.75 },
+    { x: 78.96, y: 76.08 },
+  ]}
+/>
+
+| Bereich                               | Funktion                                                                                                            |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| <Marker n={1}>Werkzeugleiste</Marker> | Rückgängig und Wiederholen, die Werkzeuge zum Auswählen, Ziehen und Entfernen, Layout, Bereiche, Prüfung und Export |
+| <Marker n={2}>Graph</Marker>          | Zeigt Knotentypen als Kästen und Beziehungen als Pfeile                                                             |
+| <Marker n={3}>Verfeinerungen</Marker> | Listet deine Knotentypen unter dem Typ, den sie verfeinern; **`+`** legt einen neuen an                             |
+| <Marker n={4}>Basisknoten</Marker>    | Listet die Typen, auf denen du aufbauen kannst, aus RAMEN und aus deinem eigenen Modell                             |
+| <Marker n={5}>Details</Marker>        | Zeigt die Eigenschaften des ausgewählten Knotentyps; **Knoten bearbeiten** öffnet den Knoteneditor                  |
+| <Marker n={6}>Modellebenen</Marker>   | Listet die Modellebenen, von RAMEN auf Ebene `0` bis zu deinem Projekt auf Ebene `1`                                |
+
+Jeder Bereich lässt sich mit seinem **×** schließen und über die Werkzeugleiste wieder öffnen. Nori speichert jede Änderung sofort in deinem Browser; einen Speichern-Knopf gibt es nicht.
+
+## Sprache und Darstellung wählen \{#choose-language-and-theme}
+
+Das Zahnrad oben rechts öffnet die **Einstellungen**. Unter **Aussehen** wählst du die Sprache der Oberfläche (Deutsch, Englisch, Französisch, Italienisch oder Spanisch) und eine Darstellung. **Animationen** lassen sich unter **Verhalten** ausschalten.
+
+:::caution
+
+Im Browser liegen Projekte im Speicher des Browsers, in dem du sie angelegt hast. Wenn du die Websitedaten löschst, sind sie weg. Exportiere dein Modell regelmäßig, wie in [Modell prüfen und exportieren](/tools/nori/check-and-export) beschrieben.
+
+:::
+
+Weiter: [Knotentypen anlegen](/tools/nori/node-types).
