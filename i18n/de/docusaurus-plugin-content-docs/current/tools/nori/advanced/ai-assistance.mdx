@@ -40,7 +40,7 @@ Behandle die Antwort als Entwurf. Prüfe jeden Typ an echten Quellen und baue di
 
 Kleine, klar umrissene Aufgaben funktionieren am besten:
 
-- **Muster:** „Schreib einen regulären Ausdruck, der den ganzen Wert prüft und Signaturen wie `BR-0042` und `BR-1310` akzeptiert, aber nicht `BR-42`.“ Teste das Muster mit einigen gültigen und ungültigen Werten, bevor du es unter **Validierungsregeln** einträgst.
+- **Muster:** „Schreib einen regulären Ausdruck, der den ganzen Wert prüft und Signaturen wie `BR-0042` und `BR-1310` akzeptiert, aber nicht `BR-42`.“ Teste das Muster mit einigen gültigen und ungültigen Werten, bevor du es unter **Validierung** einträgst.
 - **Erlaubte Werte:** „Liste die Formen, in denen Briefe im 19. Jahrhundert verschickt wurden, als kurze kleingeschriebene englische Werte mit deutschen Namen.“ Trage das Ergebnis in einen [Datentyp](/tools/nori/data-types) ein.
 - **Beschreibungen:** „Schreib für diese Eigenschaften Beschreibungen in je einem Satz, denen eine studentische Hilfskraft folgen kann.“ Klare Beschreibungen helfen allen, die Daten erfassen.
 
@@ -53,8 +53,8 @@ Für größere Änderungen gibst du dem Assistenten die exportierte Datei und l�
 
    ```text
    Dies ist eine aus Nori exportierte RAMEN-Datei. Füge einen Typ
-   Witness hinzu, der Collection verfeinert und PART_OF Letter ist (jede
-   Abschrift gehört zu genau einem Brief), mit den Eigenschaften
+   Witness hinzu, der Collection verfeinert und PART_OF Letter ist (jeder
+   Textzeuge gehört zu genau einem Brief), mit den Eigenschaften
    repository (String, Pflicht) und shelfmark (der vorhandene Datentyp
    Shelfmark).
    Lass alle vorhandenen Elemente und IDs unverändert. Gib neuen
@@ -74,7 +74,7 @@ Für größere Änderungen gibst du dem Assistenten die exportierte Datei und l�
 
 Bearbeitete Dateien enthalten oft kleine Fehler, etwa einen doppelt vergebenen Eigenschaftsnamen oder ein Muster, das sich nicht auswerten lässt. Nori listet sie mit einer Erklärung und einem Lösungsweg auf, wie unter [Gemeldete Probleme beheben](/tools/nori/check-and-export#fix-reported-issues) beschrieben. Lässt sich die Datei gar nicht öffnen, nennt Nori den Grund; gib diese Meldung an den Assistenten zurück. Regeln, die Nori nicht bearbeiten kann, werden beim Import entfernt, und Nori sagt dir, welche.
 
-Die [JSON-Schemas](/specification/json-schemas) und das [ausgearbeitete Beispiel](/specification/example) beschreiben das Format. Gib sie dem Assistenten, wenn er RAMEN nicht kennt.
+Die [JSON-Schemas](/specification/json-schemas) und das [durchgehende Beispiel](/specification/example) beschreiben das Format. Gib sie dem Assistenten, wenn er RAMEN nicht kennt.
 
 ## Das Modell an den Quellen prüfen lassen \{#review-the-model-against-your-sources}
 

@@ -1,6 +1,6 @@
 ---
 title: Referenzmodell
-description: Basistypen, Beziehungen und projektspezifische Verfeinerungen in RAMEN.
+description: Basistypen, Beziehungen und wie Projekte sie in RAMEN verfeinern.
 ---
 
 import specification from '@site/.generated/specifications.json';
@@ -8,79 +8,79 @@ import Figure from '@site/src/components/Figure';
 
 # Referenzmodell
 
-Das Referenzmodell von RAMEN legt die gemeinsamen Knotentypen und Beziehungen fest, auf denen Projekte aufbauen. Ein **Knoten** steht für ein Objekt in deinen Daten. Eine **Beziehung** verbindet zwei Knoten.
+Das Referenzmodell legt die gemeinsamen Knotentypen und Beziehungen fest, auf denen alle Projekte aufbauen. Ein **Knoten** steht für ein Objekt in deinen Daten, eine **Beziehung** verbindet zwei Knoten.
 
 ## Basistypen \{#base-node-types}
 
-| Typ          | Zweck                                                                      | Beispiel für einen Projekttyp   |
-| ------------ | -------------------------------------------------------------------------- | ------------------------------- |
-| `Collection` | Ordnet Inhalte und andere Sammlungen.                                      | `Letter`                        |
-| `Content`    | Enthält Material wie Text oder ein Bild oder verweist darauf.              | `Text`                          |
-| `Annotation` | Hält eine Beschreibung, Deutung oder einen Verweis an einem Objekt fest.   | Der gemeinsame Typ `Annotation` |
-| `Entity`     | Steht für eine identifizierbare Person, einen Ort oder ein anderes Objekt. | `Person`                        |
+| Typ          | Wofür                                                             | Beispiel für einen Projekttyp   |
+| ------------ | ----------------------------------------------------------------- | ------------------------------- |
+| `Collection` | Ordnet Inhalte und andere Sammlungen.                             | `Letter`                        |
+| `Content`    | Enthält Material wie Text oder ein Bild oder verweist darauf.     | `Text`                          |
+| `Annotation` | Beschreibt, deutet oder verknüpft ein Objekt.                     | Der gemeinsame Typ `Annotation` |
+| `Entity`     | Steht für eine Person, einen Ort oder etwas anderes Bestimmbares. | `Person`                        |
 
 ### Geerbte Eigenschaften \{#inherited-properties}
 
-Die Basistypen bringen diese Eigenschaften mit. Projekttypen erben sie und können eigene ergänzen.
+Diese Eigenschaften bringen die Basistypen mit. Projekttypen erben sie und können weitere ergänzen.
 
-| Eigenschaft | Verfügbar an              | Anforderung                                                           |
-| ----------- | ------------------------- | --------------------------------------------------------------------- |
-| `uuid`      | Alle vier Basistypen      | Eine UUID, die als Schlüssel des Datensatzes dient.                   |
-| `label`     | `Collection` und `Entity` | Ein lesbarer Name.                                                    |
-| `type`      | `Annotation`              | Ein Name, der eine vom Projekt deklarierte Annotationsform wählt.     |
-| `selector`  | `Annotation`              | Ein optionales Objekt, das den annotierten Teil des Objekts bestimmt. |
+| Eigenschaft | Gibt es bei               | Vorgabe                                                       |
+| ----------- | ------------------------- | ------------------------------------------------------------- |
+| `uuid`      | allen vier Basistypen     | Genau eine UUID als Schlüssel des Datensatzes.                |
+| `label`     | `Collection` und `Entity` | Genau ein lesbarer Name.                                      |
+| `type`      | `Annotation`              | Ein Name, der auf eine Annotationsform des Projekts verweist. |
+| `selector`  | `Annotation`              | Optional ein Objekt, das den annotierten Teil angibt.         |
 
-Eigenschaften für Inhalte wie `text` oder `url` legen Projekte fest; der Basistyp `Content` schreibt sie nicht vor.
+Eigenschaften für Inhalte wie `text` oder `url` legt das Projekt selbst fest. Der Basistyp `Content` gibt keine vor.
 
 ## Beziehungen \{#relationships}
 
-Die Richtung einer Beziehung zählt. Lies jedes Beispiel von der Quelle links zum Ziel rechts.
+Bei Beziehungen kommt es auf die Richtung an. Die Beispiele lesen sich von der Quelle links zum Ziel rechts.
 
-| Beziehung        | Bedeutung                                                           | Beispiel                                      |
-| ---------------- | ------------------------------------------------------------------- | --------------------------------------------- |
-| `PART_OF`        | Ordnet einen Inhalt oder eine Sammlung in eine Sammlung ein.        | Ein `Text` ist Teil eines `Letter`.           |
-| `HAS_ANNOTATION` | Hängt eine Annotation an ein Objekt.                                | Ein `Text` hat eine `Annotation`.             |
-| `REFERS_TO`      | Verbindet eine Annotation mit dem Objekt, auf das sie sich bezieht. | Eine `Annotation` verweist auf eine `Person`. |
+| Beziehung        | Bedeutung                                                 | Beispiel                                      |
+| ---------------- | --------------------------------------------------------- | --------------------------------------------- |
+| `PART_OF`        | Ein Inhalt oder eine Sammlung gehört zu einer Sammlung.   | Ein `Text` ist Teil eines `Letter`.           |
+| `HAS_ANNOTATION` | Hängt eine Annotation an ein Objekt.                      | Ein `Text` hat eine `Annotation`.             |
+| `REFERS_TO`      | Verbindet eine Annotation mit dem Objekt, um das es geht. | Eine `Annotation` verweist auf eine `Person`. |
 
-Alle vier Basistypen können über `HAS_ANNOTATION` Annotationen haben. Eine Annotation kann per `REFERS_TO` auf eine Sammlung, einen Inhalt oder eine Entität verweisen. Ein Projekt deklariert ausdrücklich, welche Beziehungen seine Typen nutzen dürfen: Jede Projektbeziehung verfeinert eine dieser drei und nennt einen Quell- und einen Zieltyp.
+Alle vier Basistypen können über `HAS_ANNOTATION` Annotationen haben. Über `REFERS_TO` kann eine Annotation auf eine Sammlung, einen Inhalt oder eine Entität verweisen. Welche Beziehungen seine Typen nutzen dürfen, legt jedes Projekt ausdrücklich fest. Jede Beziehung im Projekt verfeinert eine dieser drei und nennt einen Quell- und einen Zieltyp.
 
 ## Das Modell für ein Projekt verfeinern \{#refining-the-model-for-a-project}
 
-**Verfeinerung** spezialisiert einen bestehenden Typ. Ein Projekt kann zum Beispiel `Letter` als Verfeinerung von `Collection` festlegen. `Letter` erbt die Eigenschaften von `Collection` und kann projektspezifische Eigenschaften ergänzen.
+Durch **Verfeinerung** entsteht aus einem vorhandenen Typ ein speziellerer. Ein Projekt kann zum Beispiel `Letter` als Verfeinerung von `Collection` anlegen. `Letter` erbt dann alle Eigenschaften von `Collection` und kann eigene dazubekommen.
 
-Ein Projekt kann einen Basistyp auch direkt verwenden. Es kann `Annotation` beibehalten und für jede Art von Annotation, die es erfasst, eine **Annotationsform** deklarieren. Eine Form legt zusätzliche Eigenschaften und die Beziehungen fest, die dieser Art von Annotation zur Verfügung stehen.
+Ein Projekt kann einen Basistyp aber auch unverändert verwenden. Bei `Annotation` ist das üblich: Das Projekt legt dann für jede Art von Annotation eine **Annotationsform** an. Sie bestimmt, welche zusätzlichen Eigenschaften und welche Beziehungen diese Art von Annotation haben darf.
 
-Ein Projekt kann etwa eine Form `person` für Namensvorkommen in einem Text deklarieren und verlangen, dass jede Annotation dieser Form auf genau eine `Person` verweist. Siehe die [Beispiele zu Inhaltsannotationen](/concepts/content).
+So kann ein Projekt etwa eine Form `person` für Namen im Text anlegen und verlangen, dass jede dieser Annotationen auf genau eine `Person` verweist. Siehe die [Beispiele zu Inhaltsannotationen](/concepts/content).
 
-## Eigenschaften und Constraints \{#properties-and-constraints}
+## Eigenschaften und Regeln \{#properties-and-constraints}
 
-Eigenschaften beschreiben einzelne Objekte. Eine Eigenschaftsdefinition nennt Namen, Datentyp und die erlaubte Anzahl von Werten. Ein Projekt kann `Letter` zum Beispiel einen verpflichtenden `title` vom Typ `String` geben.
+Eigenschaften beschreiben einzelne Objekte. Für jede Eigenschaft wird festgelegt, wie sie heißt, welchen Datentyp sie hat und wie viele Werte erlaubt sind. Ein Projekt kann `Letter` zum Beispiel einen Pflichttitel `title` vom Typ `String` geben.
 
-| Definition         | Feld          | Bedeutung                                                                                                                                                |
-| ------------------ | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Datentyp           | `typeId`      | Die Art des Werts, etwa `String`, `Boolean`, `Integer`, `Float` oder `Object`.                                                                           |
-| Bounds             | `bounds`      | Die minimale und maximale Anzahl von Werten oder Verbindungen.                                                                                           |
-| Key                | `isKey`       | Ein verpflichtender Einzelwert, der einen Datensatz innerhalb des deklarierenden Typs und seiner Verfeinerungen im geprüften Graphen eindeutig bestimmt. |
-| Eindeutige Werte   | `isUnique`    | Die Werte einer mehrwertigen Eigenschaft dürfen sich innerhalb eines Datensatzes nicht wiederholen. Standard: `true`.                                    |
-| Geordnete Werte    | `isOrdered`   | Die Reihenfolge mehrerer Werte trägt Bedeutung. Die Validierung prüft keine Reihenfolge. Standard: `true`.                                               |
-| Von Tools vergeben | `isReadOnly`  | Tools erzeugen oder berechnen den Wert; Personen geben ihn nicht ein. Standard: `false`.                                                                 |
-| Constraint         | `constraints` | Eine zusätzliche Regel, etwa ein Muster oder ein Datumsformat.                                                                                           |
+| Angabe               | Feld          | Bedeutung                                                                                                                                       |
+| -------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Datentyp             | `typeId`      | Welche Art von Wert, etwa `String`, `Boolean`, `Integer`, `Float` oder `Object`.                                                                |
+| Anzahl               | `bounds`      | Wie viele Werte oder Verbindungen mindestens und höchstens erlaubt sind.                                                                        |
+| Schlüssel            | `isKey`       | Genau ein Wert, der den Datensatz eindeutig macht, und zwar unter allen Datensätzen dieses Typs und seiner Verfeinerungen im geprüften Graphen. |
+| Keine Wiederholungen | `isUnique`    | Bei mehreren Werten darf sich innerhalb eines Datensatzes kein Wert wiederholen. Standard: `true`.                                              |
+| Reihenfolge zählt    | `isOrdered`   | Bei mehreren Werten hat ihre Reihenfolge eine Bedeutung. Geprüft wird die Reihenfolge nicht. Standard: `true`.                                  |
+| Von Tools vergeben   | `isReadOnly`  | Ein Tool erzeugt oder berechnet den Wert, niemand gibt ihn von Hand ein. Standard: `false`.                                                     |
+| Regel                | `constraints` | Eine zusätzliche Bedingung, etwa ein Muster oder ein Datumsformat.                                                                              |
 
-Das Referenzmodell liefert außerdem textbasierte Datentypen mit vordefinierten Constraints: `UUID`, `Date` für Kalenderdaten wie `1898-12-19`, `DateTime` für Datum und Uhrzeit mit Zeitzone, `URI` für absolute URIs und `Email`. Projekte können diese Typen verwenden, ohne sie neu zu deklarieren, oder [eigene](#project-data-types) deklarieren.
+Außerdem bringt das Referenzmodell einige Datentypen für Text mit fertigen Regeln mit: `UUID`, `Date` für Kalenderdaten wie `1898-12-19`, `DateTime` für Datum und Uhrzeit mit Zeitzone, `URI` für absolute URIs und `Email`. Projekte können sie direkt verwenden oder [eigene Datentypen](#project-data-types) anlegen.
 
-Bounds werden als `lowerBound` und `upperBound` geschrieben. Ein verpflichtender Einzelwert nutzt `1` und `1`, ein optionaler Einzelwert `0` und `1`. Eine obere Grenze von `-1` setzt kein Maximum; die untere Grenze gilt weiterhin.
+Die Anzahl steht in `lowerBound` und `upperBound`. Ein Pflichtwert hat `1` und `1`, ein optionaler einzelner Wert `0` und `1`. Mit `-1` als Obergrenze gibt es kein Maximum, die Untergrenze gilt aber weiter.
 
-`isReadOnly` legt fest, wer einen Wert liefert, nicht wie er geprüft wird. Ein Beispiel ist `uuid` in RAMEN: Ein Tool erzeugt den Wert, wenn es einen Datensatz anlegt. Ein Tool kann einen Wert auch berechnen, etwa einen Erstellungs- oder Änderungszeitpunkt. Wie ein Wert berechnet wird, hält das Modell nicht fest. Die Validierung prüft solche Werte wie alle anderen; ein Tool, das Datensätze anlegt, muss die verpflichtenden daher liefern können.
+`isReadOnly` sagt, wer einen Wert liefert, nicht wie er geprüft wird. Ein Beispiel ist `uuid` in RAMEN: Das Tool erzeugt den Wert, wenn es einen Datensatz anlegt. Ein Tool kann einen Wert auch berechnen, etwa den Zeitpunkt der Erstellung oder der letzten Änderung. Wie es das tut, steht nicht im Modell. Geprüft werden solche Werte wie alle anderen. Ein Tool, das Datensätze anlegt, muss Pflichtwerte also selbst liefern können.
 
-Constraints schränken die Werte ein, die eine Eigenschaft akzeptiert. Ein Projekt kann etwa einen nicht leeren Titel verlangen, eine Kennung, die einem Muster entspricht, oder einen Wert zwischen `0` und `1`. Jede Constraint nennt eine Regelsprache (`language`) und einen Ausdruck (`expression`):
+Regeln schränken ein, welche Werte eine Eigenschaft annimmt. Ein Projekt kann zum Beispiel verlangen, dass ein Titel nicht leer ist, dass eine Kennung einem Muster folgt oder dass ein Wert zwischen `0` und `1` liegt. Jede Regel hat eine Sprache (`language`) und einen Ausdruck (`expression`):
 
-| Sprache       | Ausdruck                                                   | Beispiel                                              |
-| ------------- | ---------------------------------------------------------- | ----------------------------------------------------- |
-| `format`      | Einer von `uri`, `uuid`, `date`, `date-time` oder `email`. | `"date"` akzeptiert `1898-12-19`.                     |
-| `regex`       | Ein regulärer Ausdruck, gegen einen Textwert geprüft.      | `"\\S"` verlangt mindestens ein Nicht-Leerzeichen.    |
-| `json-schema` | Ein JSON-Schema-Objekt, das auf den Wert angewendet wird.  | `{ "minimum": 0, "maximum": 1 }` begrenzt einen Wert. |
+| Sprache       | Ausdruck                                                    | Beispiel                                              |
+| ------------- | ----------------------------------------------------------- | ----------------------------------------------------- |
+| `format`      | Eines von `uri`, `uuid`, `date`, `date-time` oder `email`.  | `"date"` akzeptiert `1898-12-19`.                     |
+| `regex`       | Ein regulärer Ausdruck, der auf einen Text angewendet wird. | `"\\S"` verlangt mindestens ein sichtbares Zeichen.   |
+| `json-schema` | Ein JSON-Schema-Objekt, das auf den Wert angewendet wird.   | `{ "minimum": 0, "maximum": 1 }` begrenzt einen Wert. |
 
-Ein regulärer Ausdruck trifft an beliebiger Stelle im Wert, sofern er nicht mit `^` und `$` verankert ist; `^[A-Z]{2}[0-9]+$` prüft daher den ganzen Wert. Eine Constraint kann außerdem eine `message` tragen, die angezeigt wird, wenn die Regel verletzt ist, und eine `severity`. Die Standardstufe `error` lässt die Prüfung scheitern; `warn` und `info` melden den Befund, ohne dass die Prüfung scheitert.
+Ein regulärer Ausdruck darf irgendwo im Wert passen, solange er nicht mit `^` und `$` verankert ist. `^[A-Z]{2}[0-9]+$` prüft also den ganzen Wert. Eine Regel kann außerdem eine `message` haben, die bei einem Verstoß erscheint, und eine `severity`. Bei der Standardstufe `error` schlägt die Prüfung fehl. `warn` und `info` melden nur einen Hinweis.
 
 ```json
 {
@@ -92,13 +92,13 @@ Ein regulärer Ausdruck trifft an beliebiger Stelle im Wert, sofern er nicht mit
 }
 ```
 
-Tools können weitere Regelsprachen bei RAMEN Core registrieren. Daten mit solchen Regeln lassen sich nur dort vollständig prüfen, wo dieselben Sprachen verfügbar sind. Wie diese Regeln angewendet werden, beschreibt die [Validierung](/specification/validation#property-values).
+Tools können in RAMEN Core weitere Regelsprachen registrieren. Daten mit solchen Regeln lassen sich dann aber nur dort vollständig prüfen, wo dieselben Sprachen zur Verfügung stehen. Wie die Regeln angewendet werden, steht unter [Validierung](/specification/validation#property-values).
 
-## Projektdatentypen \{#project-data-types}
+## Eigene Datentypen \{#project-data-types}
 
-Ein Projekt kann eigene Datentypen für Werte deklarieren, die mehrere Eigenschaften teilen. Ein Datentyp nennt einen `baseType`, also `String`, `Boolean`, `Integer`, `Float` oder `Object`, und kann Constraints, eine Liste erlaubter Werte oder beides ergänzen. Jede Eigenschaft, die den Typ verwendet, wendet diese Regeln dann zusätzlich zu ihren eigenen Constraints an.
+Wenn mehrere Eigenschaften dieselbe Art von Wert haben, kann ein Projekt dafür einen eigenen Datentyp anlegen. Er hat einen `baseType`, also `String`, `Boolean`, `Integer`, `Float` oder `Object`, und kann Regeln, eine Liste erlaubter Werte oder beides mitbringen. Diese Regeln gelten dann für jede Eigenschaft mit diesem Typ, zusätzlich zu deren eigenen Regeln.
 
-Ein Signaturtyp akzeptiert zum Beispiel nur Werte wie `BR-0042`:
+Ein Typ für Signaturen erlaubt zum Beispiel nur Werte wie `BR-0042`:
 
 ```json
 {
@@ -110,7 +110,7 @@ Ein Signaturtyp akzeptiert zum Beispiel nur Werte wie `BR-0042`:
 }
 ```
 
-**Literale** zählen die erlaubten Werte eines Typs auf. Jedes Literal hat einen `name` und den Wert, der in den Daten gespeichert wird: `literal` bei einem `String`-Typ oder einen numerischen `value` bei einem `Integer`- oder `Float`-Typ. Ohne `literal` speichert ein `String`-Literal seinen `name`. Ein erfasster Wert muss einem der Literale entsprechen; Namen und gespeicherte Werte müssen innerhalb des Typs eindeutig sein.
+**Literale** zählen die erlaubten Werte eines Typs auf. Jedes Literal hat einen `name` und den Wert, der in den Daten steht: `literal` bei `String`, eine Zahl in `value` bei `Integer` oder `Float`. Fehlt `literal`, wird bei `String` der `name` gespeichert. Ein Wert in den Daten muss zu einem der Literale passen. Namen und Werte dürfen innerhalb eines Typs nur einmal vorkommen.
 
 ```json
 {
@@ -126,76 +126,76 @@ Ein Signaturtyp akzeptiert zum Beispiel nur Werte wie `BR-0042`:
 }
 ```
 
-Ein Literal kann eigene Constraints tragen, die nur für Werte gelten, die ihm entsprechen. Projektdatentypen stehen in den `classifiers` des Modells neben seinen Knotentypen. [Nori](/tools/nori/data-types) legt sie in den **Datentyp-Einstellungen** an.
+Ein Literal kann eigene Regeln haben, die nur für seinen Wert gelten. Eigene Datentypen stehen im Modell unter `classifiers`, neben den Knotentypen. In [Nori](/tools/nori/data-types) legst du sie unter **Datentypen** an.
 
 ## Annotationsformen und Selektoren \{#annotation-shapes-and-selectors}
 
-Eine **Annotationsform** (annotation shape) legt die zusätzlichen Eigenschaften und erlaubten Verbindungen für eine Art von Annotation fest. In erfassten Daten wählt die Eigenschaft `type` einer Annotation ihre Form, während `typeId` ihren Knotentyp nennt, etwa den gemeinsamen Typ `Annotation`.
+Eine **Annotationsform** (annotation shape) legt fest, welche zusätzlichen Eigenschaften und Verbindungen eine bestimmte Art von Annotation haben darf. In den Daten verweist die Eigenschaft `type` einer Annotation auf ihre Form, `typeId` dagegen auf ihren Knotentyp, etwa den gemeinsamen Typ `Annotation`.
 
-Eine Form zählt jede Beziehung auf, die ihre Annotationen nutzen dürfen, jeweils mit Richtung und Bounds. Eine Form `person` kann zum Beispiel genau ein eingehendes `HAS_ANNOTATION` von einem Text und genau ein ausgehendes `REFERS_TO` auf eine Person verlangen. Beziehungen, die die Form nicht nennt, sind für diese Art von Annotation nicht erlaubt, und die Bounds einer Form können die Bounds der Beziehung selbst nicht erweitern. Das [ausgearbeitete Beispiel](/specification/example#the-annotation-shape) zeigt eine vollständige Form.
+Eine Form zählt jede Beziehung auf, die ihre Annotationen haben dürfen, jeweils mit Richtung und Anzahl. Eine Form `person` kann zum Beispiel verlangen, dass genau ein `HAS_ANNOTATION` von einem Text hereinkommt und genau ein `REFERS_TO` zu einer Person hinausgeht. Beziehungen, die nicht in der Form stehen, sind für diese Art von Annotation verboten. Eine Form kann die erlaubte Anzahl einer Beziehung nur einschränken, nicht erweitern. Ein vollständiges Beispiel steht im [durchgehenden Beispiel](/specification/example#the-annotation-shape).
 
-Ein **Selektor** bestimmt einen Teil des annotierten Objekts, etwa eine Textstelle oder einen Bildbereich. RAMEN übernimmt das Selektormuster aus dem W3C Web Annotation Data Model. Ein `TextPositionSelector` mit `start: 0` und `end: 5` wählt „Gaius“ am Anfang von „Gaius wrote.“ Der Anfang ist eingeschlossen, das Ende ausgeschlossen.
+Ein **Selektor** gibt an, welcher Teil des Objekts annotiert ist, etwa eine Textstelle oder ein Bildausschnitt. Die Selektoren stammen aus dem W3C Web Annotation Data Model. Ein `TextPositionSelector` mit `start: 0` und `end: 5` wählt „Gaius“ am Anfang von „Gaius wrote.“ Der Anfang gehört dazu, das Ende nicht.
 
 <Figure
   id="fig:annotation-reference"
   number="1"
   src="/images/specification/annotation-reference.svg"
   alt="Text enthält Gaius wrote, Gaius ist ausgewählt. HAS_ANNOTATION verbindet den Text mit einer person-Annotation mit einem TextPositionSelector von 0 bis 5. REFERS_TO verbindet die Annotation mit der Person Gaius van B."
-  caption="Der Selektor findet den Namen im Text; der Verweis bestimmt die Person."
+  caption="Der Selektor zeigt, wo der Name steht. Der Verweis zeigt, wer gemeint ist."
   width={700}
   minWidth={600}
 />
 
-Ein Selektorobjekt muss einen nicht leeren `type` angeben. Core prüft nur diese Anforderung. Selektorspezifische Felder wie `start` und `end` prüft und interpretiert das Tool, das die Daten nutzt, ebenso, ob die Auswahl zum Inhalt passt. Projekt-Constraints können weitere Prüfungen ergänzen, etwa eine `json-schema`-Constraint, die verlangt, dass `start` und `end` nicht negative ganze Zahlen sind.
+Ein Selektor muss einen `type` haben, der nicht leer ist. Mehr prüft Core nicht. Felder wie `start` und `end` wertet das Tool aus, das die Daten nutzt, und es prüft auch, ob die Auswahl zum Inhalt passt. Weitere Prüfungen kann das Projekt über Regeln ergänzen, etwa mit einer `json-schema`-Regel, nach der `start` und `end` ganze Zahlen ab null sein müssen.
 
-| Selektor               | Felder                | Findet                                     |
-| ---------------------- | --------------------- | ------------------------------------------ |
-| `TextPositionSelector` | `start`, `end`        | Einen Textbereich über Zeichenpositionen.  |
-| `FragmentSelector`     | `value`, `conformsTo` | Einen Bildbereich wie `xywh=50,40,120,90`. |
+| Selektor               | Felder                | Wählt                                         |
+| ---------------------- | --------------------- | --------------------------------------------- |
+| `TextPositionSelector` | `start`, `end`        | Einen Textabschnitt über Zeichenpositionen.   |
+| `FragmentSelector`     | `value`, `conformsTo` | Einen Bildausschnitt wie `xywh=50,40,120,90`. |
 
-Projekte können andere Selektortypen verwenden, wenn ihre Tools sie unterstützen.
+Andere Selektortypen sind möglich, wenn die Tools des Projekts sie unterstützen.
 
-## Modell-Metadaten \{#model-metadata}
+## Zusätzliche Angaben im Modell \{#model-metadata}
 
-Die `ext`-Objekte in Modell- und Formdefinitionen enthalten Metadaten wie Tool-Einstellungen oder Abbildungen auf externe Vokabulare. Ein Projekt kann dort zum Beispiel dokumentieren, wie seine [Provenienz-Eigenschaften](/concepts/related-standards#provenance) den Lebenszyklus-Begriffen des W3C entsprechen. Tools sollten ihre eigenen Einträge kennzeichnen, um Namenskonflikte zu vermeiden.
+In den `ext`-Objekten von Modellen und Annotationsformen können Tools zusätzliche Angaben ablegen, etwa eigene Einstellungen oder Zuordnungen zu externen Vokabularen. Ein Projekt kann dort zum Beispiel festhalten, welchen Begriffen des W3C seine [Provenienz-Eigenschaften](/concepts/related-standards#provenance) entsprechen. Damit sich Einträge verschiedener Tools nicht in die Quere kommen, sollte jedes Tool seine eigenen kennzeichnen.
 
-Core bewahrt `ext`, ohne ihm eine Bedeutung im Modell zuzuweisen. Eine Erweiterung deklariert keine Instanzeigenschaften und ergänzt keine Prüfregeln. Eigenschaften, die zu geprüften Daten gehören, müssen im Modell oder in der Annotationsform deklariert sein. Tool-Metadaten, die getrennt von diesen Daten gespeichert werden, verantwortet das Tool; ein Unterstrich als Präfix nimmt eine Eigenschaft nicht von der Prüfung aus.
+Core behält `ext` bei, wertet es aber nicht aus. Was in `ext` steht, legt weder Eigenschaften für Daten an noch ergänzt es Prüfregeln. Eigenschaften, die in geprüften Daten vorkommen, müssen im Modell oder in der Annotationsform stehen. Angaben, die ein Tool getrennt von diesen Daten speichert, sind seine Sache. Ein Unterstrich am Anfang eines Namens nimmt eine Eigenschaft übrigens nicht von der Prüfung aus.
 
 ## Modellebenen \{#model-levels}
 
-Projekte können auf einem Modell aufbauen, das RAMEN bereits spezialisiert. Jede Ebene importiert das Modell, auf dem sie aufbaut, und deklariert ihre eigenen Verfeinerungen. So können mehrere Projekte Definitionen teilen und die Details ergänzen, die sie brauchen.
+Ein Projekt kann auch auf einem Modell aufbauen, das RAMEN schon verfeinert hat. Jede Ebene importiert das Modell darunter und legt ihre eigenen Verfeinerungen fest. So können sich mehrere Projekte gemeinsame Definitionen teilen und trotzdem eigene Details ergänzen.
 
-Ein gemeinsames Korrespondenzmodell kann zum Beispiel `Collection` zu `Letter` verfeinern. Ein Projekt kann `Letter` dann zu `ResearchLetter` verfeinern. Dieser Typ erbt die Eigenschaften von `Letter` und `Collection`. Ein einzelner Brief, der im Projekt erfasst wird, ist eine Instanz seines modellierten Typs. Siehe [Modelle und erfasste Daten](/specification/json-schemas#models-and-recorded-data).
+Ein gemeinsames Korrespondenzmodell kann zum Beispiel `Collection` zu `Letter` verfeinern, ein Projekt darauf `Letter` zu `ResearchLetter`. `ResearchLetter` erbt dann die Eigenschaften von `Letter` und `Collection`. Jeder Brief, den das Projekt erfasst, ist ein Datensatz dieses Typs. Siehe [Modelle und erfasste Daten](/specification/json-schemas#models-and-recorded-data).
 
 ## Beziehungen einschränken \{#restricting-relationships}
 
-Ein Projektmodell legt fest, welche Knotentypen verbunden werden dürfen und wie viele Verbindungen erlaubt sind. Diese Grenzen heißen **Kardinalitäten**. Ein Projekt kann zum Beispiel `Witness` als Verfeinerung von `Collection` festlegen und verlangen, dass jede Abschrift Teil genau eines `Letter` ist.
+Im Projektmodell steht, welche Knotentypen verbunden werden dürfen und wie oft. Diese Grenzen heißen **Kardinalitäten**. Ein Projekt kann zum Beispiel `Witness` als Verfeinerung von `Collection` anlegen und verlangen, dass jeder Textzeuge zu genau einem `Letter` gehört.
 
-Jedes Ende einer Beziehung hat eigene Bounds. Lies die Bounds an einem Ende als „wie viele Datensätze an diesem Ende für einen Datensatz am anderen Ende“. Bei `Witness PART_OF Letter` zählt `to.bounds` die Briefe pro Abschrift, `from.bounds` die Abschriften pro Brief. Genau einen Brief pro Abschrift zu verlangen begrenzt nicht, wie viele Abschriften ein Brief haben kann.
+Jedes Ende einer Beziehung hat seine eigene Anzahl. Sie sagt: „So viele Datensätze an diesem Ende gehören zu einem Datensatz am anderen Ende.“ Bei `Witness PART_OF Letter` zählt `to.bounds` die Briefe je Textzeuge, `from.bounds` die Textzeugen je Brief. Wenn jeder Textzeuge zu genau einem Brief gehört, kann ein Brief trotzdem beliebig viele Textzeugen haben.
 
 <Figure
   id="fig:relationship-bounds"
   number="2"
   src="/images/specification/relationship-bounds.svg"
-  alt="Witness PART_OF Letter. from.bounds 0..* zählt Abschriften pro Brief; to.bounds 1..1 zählt Briefe pro Abschrift."
-  caption="Nach dieser Projektregel gehört jede Abschrift zu genau einem Brief. Ein Brief kann null oder mehr Abschriften haben."
+  alt="Witness PART_OF Letter. from.bounds 0..* zählt Textzeugen je Brief; to.bounds 1..1 zählt Briefe je Textzeuge."
+  caption="Nach dieser Regel gehört jeder Textzeuge zu genau einem Brief. Ein Brief kann keinen, einen oder mehrere Textzeugen haben."
   width={700}
   minWidth={600}
 />
 
-Geerbte Beziehungsdefinitionen lassen sich verfeinern und ihre Bounds einengen. Wie diese Regeln geprüft werden, beschreibt die [Validierung](/specification/validation).
+Geerbte Beziehungen lassen sich weiter verfeinern und ihre Anzahl enger fassen. Wie das geprüft wird, steht unter [Validierung](/specification/validation).
 
-## Mitglieder ordnen \{#ordering-members}
+## Reihenfolgen festhalten \{#ordering-members}
 
-`PART_OF` hält Zugehörigkeit fest, keine Abfolge. Um eine Reihenfolge festzuhalten, hängt ein Projekt eine Ordnungsannotation an die Sammlung und deklariert die Eigenschaften, die es braucht. Zwei Muster sind üblich:
+`PART_OF` sagt nur, was dazugehört, nicht in welcher Reihenfolge. Braucht ein Projekt eine Reihenfolge, hängt es eine Annotation an die Sammlung und legt dafür passende Eigenschaften an. Zwei Wege sind üblich:
 
-- **Eine Liste:** Die Annotation verweist auf alle Mitglieder und speichert deren Datensatz-IDs in einer deklarierten Eigenschaft `sequence`, zum Beispiel `["witness-record-a1", "witness-record-b1"]`.
-- **Eine Position pro Mitglied:** Je Mitglied verweist eine Annotation auf dieses Mitglied und speichert eine deklarierte numerische `position`, etwa `1` oder `2`.
+- **Eine Liste:** Eine Annotation verweist auf alle Mitglieder und speichert deren Datensatz-IDs in einer Eigenschaft `sequence`, zum Beispiel `["witness-record-a1", "witness-record-b1"]`.
+- **Eine Position je Mitglied:** Für jedes Mitglied gibt es eine Annotation, die darauf verweist und eine Zahl in `position` speichert, etwa `1` oder `2`.
 
-Die Reihenfolge gehört zu dieser Sammlung; dasselbe Objekt kann anderswo eine andere Position haben. RAMEN gibt `sequence`, `position` oder einer Eigenschaft namens `sort` keine eingebaute Bedeutung. Tools interpretieren diese Werte und prüfen Zugehörigkeit, doppelte Positionen und fehlende Einträge so, wie es das Projekt verlangt.
+Die Reihenfolge gilt nur für diese Sammlung. In einer anderen Sammlung kann dasselbe Objekt an anderer Stelle stehen. `sequence`, `position` oder eine Eigenschaft `sort` haben in RAMEN keine feste Bedeutung. Tools werten sie aus und prüfen je nach Projekt, ob alle Mitglieder dazugehören, ob Positionen doppelt vorkommen oder ob Einträge fehlen.
 
-Ein Tool kann intern auch eine `NEXT`-Kette zwischen Mitgliedern führen. `NEXT` ist keine RAMEN-Beziehung; solche Verbindungen bleiben deshalb außerhalb der Daten, die an Core übergeben werden, und das Tool prüft die Kette selbst auf Zyklen, Verzweigungen oder fehlende Mitglieder. Für den Austausch als RAMEN-Daten verwende eine deklarierte Ordnungsannotation.
+Ein Tool kann intern auch eine Kette aus `NEXT`-Verbindungen zwischen den Mitgliedern führen. `NEXT` ist aber keine Beziehung von RAMEN. Solche Verbindungen gehören deshalb nicht in die Daten, die an Core gehen, und das Tool muss selbst prüfen, ob die Kette Schleifen, Verzweigungen oder Lücken hat. Für den Austausch als RAMEN-Daten nimm eine Annotation wie oben beschrieben.
 
-## Das Referenzmodell herunterladen und nutzen \{#download-and-use-the-reference-model}
+## Referenzmodell herunterladen \{#download-and-use-the-reference-model}
 
-Die <a href={specification.referenceModel}>JSON-Datei des RAMEN-Referenzmodells</a> enthält die maschinenlesbaren Definitionen. RAMEN Core exportiert dasselbe Modell als `RAMEN_MODEL` aus `@ramen-suite/core/ramen`. Das [ausgearbeitete Beispiel](/specification/example) nennt die qualifizierten IDs, mit denen Projekte auf seine Typen verweisen.
+Die <a href={specification.referenceModel}>JSON-Datei des Referenzmodells</a> enthält alle Definitionen in maschinenlesbarer Form. RAMEN Core stellt dasselbe Modell als `RAMEN_MODEL` aus `@ramen-suite/core/ramen` bereit. Mit welchen qualifizierten IDs Projekte auf die Typen verweisen, zeigt das [durchgehende Beispiel](/specification/example).

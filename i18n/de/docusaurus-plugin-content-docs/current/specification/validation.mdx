@@ -1,84 +1,100 @@
 ---
 title: Validierung
-description: Dokumentstruktur, Regeln des Projektmodells und erfasste RAMEN-Daten prüfen.
+description: Aufbau der Dokumente, Regeln des Projektmodells und erfasste Daten prüfen.
 ---
 
 import Figure from '@site/src/components/Figure';
 
 # Validierung
 
-Die Validierung prüft Dokumentstruktur, Modelldefinitionen und erfasste Daten. RAMEN Core stellt diese Prüfungen bereit. Besteht die Prüfung, folgen die Daten den deklarierten Regeln; ob sie wissenschaftlich zutreffen, muss weiterhin editorisch geprüft werden.
+RAMEN Core prüft drei Dinge: wie ein Dokument aufgebaut ist, ob das Modell stimmig ist und ob die erfassten Daten zum Modell passen. Wenn alles besteht, halten sich die Daten an die Regeln des Modells. Ob sie inhaltlich stimmen, muss weiterhin das Projekt beurteilen.
 
-## Die Dokumentstruktur prüfen \{#check-the-document-structure}
+## Aufbau des Dokuments \{#check-the-document-structure}
 
-JSON Schema prüft Pflichtfelder, Werttypen und andere strukturelle Bedingungen. Beginne mit dem [Schema für dein Dokument](/specification/json-schemas).
+JSON Schema prüft, ob Pflichtfelder da sind, ob die Werte die richtige Art haben und ob das Dokument auch sonst richtig aufgebaut ist. Am Anfang steht also das [passende Schema](/specification/json-schemas).
 
-Ein Schema kann zum Beispiel verlangen, dass ein Feld einen Text enthält. Um eine erfasste Beziehung zu prüfen, braucht es außerdem das Projektmodell, das ihre erlaubten Quell- und Zieltypen festlegt.
+Ein Schema kann zum Beispiel verlangen, dass in einem Feld Text steht. Ob eine erfasste Beziehung erlaubt ist, kann es dagegen nicht prüfen. Dafür braucht es das Projektmodell, denn dort steht, welche Typen sie verbinden darf.
 
-## Das Projektmodell prüfen \{#check-the-project-model}
+## Das Projektmodell \{#check-the-project-model}
 
-RAMEN Core löst Verweise zwischen Modellelementen auf und prüft die Deklarationen des Modells. Dazu gehören importierte Modelle, geerbte Definitionen, Einschränkungen von Beziehungen, Annotationsformen, Namen und Kennungen. Namen von Knoten- und Datentypen müssen zum Beispiel 1–40 Zeichen haben und dürfen nicht mit anderen Namen im Projekt kollidieren.
+RAMEN Core löst alle Verweise im Modell auf und prüft, ob die Definitionen zusammenpassen. Dazu gehören importierte Modelle, geerbte Definitionen, eingeschränkte Beziehungen, Annotationsformen, Namen und IDs. Namen von Knoten- und Datentypen müssen zum Beispiel 1 bis 40 Zeichen lang sein und dürfen im Projekt nicht doppelt vorkommen.
 
-Ein RAMEN-Projekt muss das Referenzmodell von RAMEN importieren, direkt oder über ein anderes Modell. Die Modelle, von denen es abhängt, müssen für diese Prüfungen verfügbar sein.
+Jedes RAMEN-Projekt muss das Referenzmodell von RAMEN importieren, direkt oder über ein anderes Modell. Für die Prüfung müssen alle Modelle vorliegen, auf denen das Projekt aufbaut.
 
-## Erfasste Daten prüfen \{#check-recorded-data}
+## Erfasste Daten \{#check-recorded-data}
 
-RAMEN Core prüft erfasste Knoten und Beziehungen gegen ein gültiges Projektmodell. Dazu gehören Pflichteigenschaften, Datentypen, Keys, Constraints, erlaubte Beziehungen, Kardinalitäten und Annotationsformen.
+RAMEN Core prüft erfasste Knoten und Beziehungen gegen ein gültiges Projektmodell: Pflichtwerte, Datentypen, Schlüssel, Regeln, erlaubte Beziehungen, Kardinalitäten und Annotationsformen.
 
-### Eigenschaftswerte \{#property-values}
+### Werte \{#property-values}
 
-Verschiedene Regeln beantworten verschiedene Fragen:
+Jede Art von Regel prüft etwas anderes:
 
-| Regel       | Beispiel für eine Projektanforderung                                                   | Was gegen die Regel verstößt                            |
-| ----------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Pflichtwert | Ein `Letter` muss genau einen `title` haben.                                           | Der Titel fehlt.                                        |
-| Datentyp    | Ein `score` muss ein `Float` sein.                                                     | Der Wert ist der Text `"high"`.                         |
-| Constraint  | Ein Titel muss mindestens ein Zeichen enthalten.                                       | Der Wert ist der leere Text `""`.                       |
-| Constraint  | Ein Wert muss zwischen `0` und `1` liegen.                                             | Der Wert ist `1.5`.                                     |
-| Key         | Eine `uuid` muss in ihrem deklarierenden Typ und seinen Verfeinerungen eindeutig sein. | Zwei Datensätze in diesem Bereich nutzen dieselbe UUID. |
+| Regel       | Beispiel aus einem Projekt                                                    | Was die Regel verletzt               |
+| ----------- | ----------------------------------------------------------------------------- | ------------------------------------ |
+| Pflichtwert | Ein `Letter` muss genau einen `title` haben.                                  | Der Titel fehlt.                     |
+| Datentyp    | Ein `score` muss ein `Float` sein.                                            | Der Wert ist der Text `"high"`.      |
+| Regel       | Ein Titel muss mindestens ein Zeichen enthalten.                              | Der Wert ist der leere Text `""`.    |
+| Regel       | Ein Wert muss zwischen `0` und `1` liegen.                                    | Der Wert ist `1.5`.                  |
+| Schlüssel   | Eine `uuid` darf in ihrem Typ und dessen Verfeinerungen nur einmal vorkommen. | Zwei Datensätze haben dieselbe UUID. |
 
-Einen Text zu verlangen schließt einen leeren Text noch nicht aus. Diese zusätzliche Regel liefert eine Constraint. Die verfügbaren Regelsprachen beschreibt das [Referenzmodell](/specification/reference-model#properties-and-constraints).
+Dass ein Wert Text sein muss, schließt leeren Text noch nicht aus. Dafür braucht es eine eigene Regel. Welche Regelsprachen es gibt, steht im [Referenzmodell](/specification/reference-model#properties-and-constraints).
 
 ### Verbindungen \{#connections}
 
-Ein Projekt kann zum Beispiel verlangen, dass jeder `Witness` zu genau einem `Letter` gehört. Die Abbildung vergleicht eine erlaubte Verbindung mit zwei Verbindungen, die gegen diese Regel verstoßen. Auch eine Abschrift ohne Brief würde die Prüfung nicht bestehen; dieser Fall ist nicht abgebildet.
+Ein Projekt kann zum Beispiel verlangen, dass jeder `Witness` zu genau einem `Letter` gehört. Die Abbildung zeigt einen Fall, der die Regel erfüllt, und einen, der sie verletzt. Ein Textzeuge ganz ohne Brief würde die Prüfung ebenfalls nicht bestehen, ist aber nicht abgebildet.
 
 <Figure
   id="fig:cardinality-validation"
   number="1"
   src="/images/specification/cardinality-validation.svg"
-  alt="Das Projekt verlangt, dass jeder Witness Teil genau eines Letter ist. Eine Abschrift, die mit einem Brief verbunden ist, erfüllt die Regel. Eine Abschrift, die mit zwei Briefen verbunden ist, verstößt dagegen."
-  caption="Dieselbe Projektregel, angewendet auf zwei Beispiele erfasster Daten."
+  alt="Das Projekt verlangt, dass jeder Witness Teil genau eines Letter ist. Ein Textzeuge, der mit einem Brief verbunden ist, erfüllt die Regel. Ein Textzeuge, der mit zwei Briefen verbunden ist, verletzt sie."
+  caption="Eine Regel des Projekts, angewendet auf zwei Beispiele."
   width={700}
   minWidth={600}
 />
 
-Prüfungen von Verbindungszahlen oder der Eindeutigkeit von Keys brauchen den vollständigen geprüften Graphen. Ein einzelner Datensatz oder eine neue Verbindung allein liefert diesen Kontext nicht.
+Ob die Zahl der Verbindungen stimmt oder ein Schlüssel eindeutig ist, lässt sich nur am vollständigen Graphen prüfen. Ein einzelner Datensatz oder eine einzelne neue Verbindung reicht dafür nicht.
 
 ## Ergebnisse lesen \{#read-the-results}
 
-Core meldet jeden Befund als Diagnose:
+Core meldet jeden Befund als Diagnose mit diesen Feldern:
 
-| Feld       | Bedeutung                                                             |
-| ---------- | --------------------------------------------------------------------- |
-| `severity` | `error`, `warn` oder `info`. Nur Fehler lassen die Prüfung scheitern. |
-| `code`     | Eine stabile Kennung wie `INSTANCE_CARDINALITY_INVALID`.              |
-| `message`  | Eine lesbare Erklärung.                                               |
-| `path`     | Die Stelle im geprüften Dokument, etwa `/nodes/0/properties/date`.    |
-| `ref`      | Die ID des Modellelements oder Datensatzes, den der Befund betrifft.  |
+| Feld         | Bedeutung                                                                       |
+| ------------ | ------------------------------------------------------------------------------- |
+| `severity`   | `error`, `warn` oder `info`. Nur Fehler (`error`) lassen die Prüfung scheitern. |
+| `code`       | Eine feste Kennung wie `INSTANCE_CARDINALITY_INVALID`.                          |
+| `message`    | Eine Erklärung zum Lesen.                                                       |
+| `path`       | Die Stelle im geprüften Dokument, etwa `/nodes/0/properties/date`.              |
+| `ref`        | Die ID des Modellelements oder Datensatzes, um den es geht.                     |
+| `instanceId` | Die ID des betroffenen Datensatzes in den erfassten Daten.                      |
 
-Tools können über den Code auf einen Befund reagieren und über den Pfad den betroffenen Datensatz hervorheben. Das [ausgearbeitete Beispiel](/specification/example#what-validation-reports) zeigt typische Befunde.
+Über den Code kann ein Tool gezielt auf einen Befund reagieren, über `path` oder `instanceId` den betroffenen Datensatz hervorheben. Eine fehlende Verbindung hat keine Stelle im Dokument. Solche Befunde nennen den Datensatz deshalb über `instanceId`. Typische Befunde zeigt das [durchgehende Beispiel](/specification/example#what-validation-reports).
 
-## Versionen verstehen \{#understand-versions}
+## Versionen \{#understand-versions}
 
-Drei Versionsnummern beschreiben verschiedene Teile des Systems.
+Drei Versionsnummern beziehen sich auf ganz verschiedene Dinge:
 
-| Version                           | Was sie bezeichnet                                       |
-| --------------------------------- | -------------------------------------------------------- |
-| Version des Core-Pakets           | Das installierte Release von `@ramen-suite/core`.        |
-| Version des Dokumentformats       | Das Format, das die `$schema`-URL eines Dokuments wählt. |
-| Version des RAMEN-Referenzmodells | Das gemeinsame Modell, auf dem ein Projekt aufbaut.      |
+| Version        | Bezeichnet                                                        |
+| -------------- | ----------------------------------------------------------------- |
+| Core-Version   | Die installierte Version von `@ramen-suite/core`.                 |
+| Formatversion  | Das Dateiformat, auf das die `$schema`-URL verweist.              |
+| Referenzmodell | Die Version des gemeinsamen Modells, auf dem ein Projekt aufbaut. |
 
-Diese Versionen sind unabhängig voneinander. Prüfe beim Austausch eines Dokuments seine Schema-URL und Modellimporte ebenso wie die Core-Version deiner Anwendung.
+Die drei hängen nicht voneinander ab. Wenn du ein Dokument übernimmst, prüfe deshalb seine Schema-URL und seine Importe und nicht nur, welche Core-Version deine Anwendung nutzt.
 
-Frühere Schemas und Referenzmodelle bleiben unter ihren versionierten URLs verfügbar. Archivierte Downloads findest du unter [Frühere Versionen](/specification/json-schemas#earlier-versions).
+### Projektmodelle versionieren \{#versioning-project-models}
+
+RAMEN Core kann zwei Stände eines Projektmodells vergleichen und für jede Modellebene einordnen, wie stark sie sich geändert hat:
+
+| Einstufung  | Bedeutung                                                  | Beispiel                                                       |
+| ----------- | ---------------------------------------------------------- | -------------------------------------------------------------- |
+| `breaking`  | Vorhandene Daten oder Tools passen womöglich nicht mehr.   | Eine Eigenschaft fällt weg, heißt anders oder ist neu Pflicht. |
+| `additive`  | Es ist etwas dazugekommen, vorhandene Daten passen weiter. | Ein neuer Knotentyp oder eine neue optionale Eigenschaft.      |
+| `editorial` | Nur Namen oder Beschreibungen haben sich geändert.         | Ein Knotentyp wurde umbenannt.                                 |
+| `unchanged` | Nichts, was das Modell betrifft, hat sich geändert.        | Nur die Versionsnummer ist neu.                                |
+
+Core erkennt Elemente an ihrer ID. Wird ein Knotentyp umbenannt, bleibt seine ID gleich, und die Daten zeigen weiter auf ihn. Wird dagegen eine Eigenschaft umbenannt, ist das `breaking`, weil die Werte in den Daten unter dem Namen der Eigenschaft stehen. Löscht jemand ein Element und legt ein neues mit demselben Namen an, meldet Core das als Entfernen und Hinzufügen und weist auf eine mögliche Umbenennung hin, die ein Mensch prüfen sollte.
+
+Versionsnummern vergibt Core nicht, und vorhandene Daten passt Core auch nicht an. [Nori](/tools/nori/check-and-export) nutzt die Einstufung, um beim Export eine passende Version vorzuschlagen.
+
+Ältere Schemas und Referenzmodelle bleiben unter ihren URLs mit Versionsnummer erreichbar. Die Downloads stehen unter [Frühere Versionen](/specification/json-schemas#earlier-versions).

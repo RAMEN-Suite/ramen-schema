@@ -1,6 +1,6 @@
 ---
-title: Ausgearbeitetes Beispiel
-description: Ein vollständiges kleines RAMEN-Projektmodell, seine erfassten Daten und die Prüfergebnisse.
+title: Durchgehendes Beispiel
+description: Ein kleines, vollständiges Projektmodell mit Daten und den Ergebnissen der Prüfung.
 ---
 
 import CodeBlock from '@theme/CodeBlock';
@@ -12,25 +12,25 @@ import reference from '@site/specifications/files/ramen/1.0.0/model.json';
 export const json = (value) => JSON.stringify(value, null, 2);
 export const named = (items, name) => items.find((item) => item.name === name);
 
-# Ausgearbeitetes Beispiel
+# Durchgehendes Beispiel
 
-Diese Seite begleitet ein kleines Projekt vom Modell bis zu geprüften Daten. Das Projekt sammelt Briefe, ihre Transkriptionen und die darin genannten Personen. Es braucht drei Projekttypen, drei Beziehungen und eine Art von Annotation.
+Auf dieser Seite geht ein kleines Projekt den ganzen Weg vom Modell bis zu geprüften Daten. Das Projekt sammelt Briefe, ihre Transkriptionen und die Personen, die darin vorkommen. Dafür reichen drei eigene Typen, drei Beziehungen und eine Art von Annotation.
 
 <Figure
   id="fig:model-and-data"
   number="1"
   src="/images/specification/model-and-data.svg"
   alt="Das Projektmodell deklariert Letter, Text und Person und verwendet Annotation mit dem Annotationstyp person. Text ist PART_OF genau eines Letter, Text HAS_ANNOTATION Annotation, und jede Annotation vom Typ person verweist per REFERS_TO auf genau eine Person. Darunter zeigen vier Datensätze über typeId auf diese Typen und nutzen dieselben Beziehungen."
-  caption="Das Projektmodell legt fest, was es geben darf; die erfassten Daten enthalten, was es gibt. Jeder Datensatz nennt seinen Typ über typeId."
+  caption="Das Modell legt fest, was es geben darf. Die Daten enthalten, was es tatsächlich gibt. Jeder Datensatz nennt über typeId seinen Typ."
   width={800}
   minWidth={600}
 />
 
-Beide Dateien stehen zum Download bereit: das <a href="/downloads/letters-project.json">Projektmodell</a> und die <a href="/downloads/letters-instances.json">erfassten Daten</a>. Sie bestehen die Prüfung ohne Fehler.
+Beide Dateien kannst du herunterladen: das <a href="/downloads/letters-project.json">Projektmodell</a> und die <a href="/downloads/letters-instances.json">erfassten Daten</a>. Sie bestehen die Prüfung ohne Fehler.
 
 ## Das Projektmodell \{#the-project-model}
 
-Ein Projektmodell ist ein JSON-Dokument. Es benennt das Modell, importiert das RAMEN-Referenzmodell und deklariert die eigenen Typen und Beziehungen des Projekts.
+Ein Projektmodell ist ein einzelnes JSON-Dokument. Es gibt dem Modell einen Namen, importiert das Referenzmodell von RAMEN und legt die eigenen Typen und Beziehungen des Projekts fest.
 
 <CodeBlock language="json" title="Kopf und Import">
   {json({
@@ -44,11 +44,11 @@ Ein Projektmodell ist ein JSON-Dokument. Es benennt das Modell, importiert das R
   })}
 </CodeBlock>
 
-`$schema` wählt das [Projektschema](/specification/json-schemas). `id` kennzeichnet das Modell; auch jedes Element darin hat eine eigene `id`. Diese IDs brauchen mindestens 16 Zeichen aus `A–Z`, `a–z`, `0–9`, `-` und `_`. Meist erzeugen Tools sie; dieses Beispiel verwendet lesbare IDs.
+`$schema` verweist auf das [Projektschema](/specification/json-schemas). `id` ist die Kennung des Modells, und auch jedes Element darin hat eine eigene `id`. Sie besteht aus mindestens 16 Zeichen aus `A–Z`, `a–z`, `0–9`, `-` und `_`. Normalerweise erzeugen Tools diese IDs. Hier sind sie zur besseren Lesbarkeit von Hand gewählt.
 
 ### Auf RAMEN-Typen verweisen \{#referring-to-ramen-types}
 
-Ein Projekt verweist auf ein Element eines importierten Modells über eine **qualifizierte ID**: die Modell-ID, einen Doppelpunkt und die Element-ID. Das RAMEN-Referenzmodell `{reference.id}` stellt diese Basistypen bereit:
+Auf ein Element aus einem importierten Modell verweist ein Projekt mit einer **qualifizierten ID**: Modell-ID, Doppelpunkt, Element-ID. Das Referenzmodell `{reference.id}` bringt diese Basistypen mit:
 
 <table>
   <thead>
@@ -73,64 +73,64 @@ Ein Projekt verweist auf ein Element eines importierten Modells über eine **qua
 
 ### Knotentypen \{#node-types}
 
-`Letter` verfeinert `Collection`: Sein Eintrag in `superTypes` zeigt auf den Sammlungstyp von RAMEN. Er erbt `uuid` und `label` und ergänzt ein optionales `date`. Die Eigenschaft `date` nutzt den Datentyp `Date` von RAMEN; ihre Werte müssen also Kalenderdaten wie `1898-12-19` sein.
+`Letter` verfeinert `Collection`. Dafür zeigt sein Eintrag in `superTypes` auf den Sammlungstyp von RAMEN. `Letter` erbt `uuid` und `label` und bekommt zusätzlich ein optionales `date`. Weil `date` den Datentyp `Date` von RAMEN nutzt, sind nur Kalenderdaten wie `1898-12-19` erlaubt.
 
 <CodeBlock language="json" title="Letter">
   {json(named(project.classifiers, 'Letter'))}
 </CodeBlock>
 
-`bounds` gibt die Anzahl der Werte an: `0` bis `1` macht `date` optional und einwertig. Die Flags beschreiben weitere Regeln:
+`bounds` gibt an, wie viele Werte erlaubt sind. Mit `0` bis `1` ist `date` optional und hat höchstens einen Wert. Die Schalter legen weitere Regeln fest:
 
-| Flag         | Bedeutung bei `true`                                                                                                                             |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `isKey`      | Der Wert kennzeichnet den Datensatz. Er muss genau einmal vorhanden und unter den Datensätzen des Typs und seiner Verfeinerungen eindeutig sein. |
-| `isReadOnly` | Tools vergeben den Wert, etwa indem sie ihn erzeugen oder berechnen; Personen geben ihn nicht ein.                                               |
-| `isUnique`   | Eine Eigenschaft mit mehreren Werten darf innerhalb eines Datensatzes keinen Wert wiederholen.                                                   |
-| `isOrdered`  | Bei einer Eigenschaft mit mehreren Werten trägt deren Reihenfolge Bedeutung.                                                                     |
+| Schalter     | Bedeutung bei `true`                                                                                                                                      |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `isKey`      | Der Wert macht den Datensatz eindeutig. Er muss genau einmal da sein und darf bei keinem anderen Datensatz des Typs oder seiner Verfeinerungen vorkommen. |
+| `isReadOnly` | Ein Tool erzeugt oder berechnet den Wert, niemand gibt ihn von Hand ein.                                                                                  |
+| `isUnique`   | Bei mehreren Werten darf sich innerhalb eines Datensatzes keiner wiederholen.                                                                             |
+| `isOrdered`  | Bei mehreren Werten hat ihre Reihenfolge eine Bedeutung.                                                                                                  |
 
-`Text` verfeinert `Content` und verlangt genau einen Wert `text`. `Person` verfeinert `Entity` und ergänzt nichts; es erbt `uuid` und `label`. Das Projekt verwendet `Annotation` direkt und deklariert dafür keinen eigenen Typ.
+`Text` verfeinert `Content` und verlangt genau einen Wert für `text`. `Person` verfeinert `Entity` und bringt nichts Eigenes mit, nur das geerbte `uuid` und `label`. `Annotation` verwendet das Projekt direkt, ohne eigenen Typ.
 
 ### Beziehungen \{#relationships}
 
-Jede Beziehung verfeinert eine der Beziehungen von RAMEN und nennt einen Quelltyp (`from`) und einen Zieltyp (`to`). Diese hier erlaubt, dass ein Text `PART_OF` eines Briefs ist:
+Jede Beziehung verfeinert eine der Beziehungen von RAMEN und nennt einen Quelltyp (`from`) und einen Zieltyp (`to`). Diese hier erlaubt, dass ein Text zu einem Brief gehört (`PART_OF`):
 
 <CodeBlock language="json" title="Text PART_OF Letter">
   {json(named(project.relations, 'PART_OF'))}
 </CodeBlock>
 
-Jedes Ende hat eigene Bounds. Lies sie als „wie viele an diesem Ende für einen Datensatz am anderen Ende“:
+Jedes Ende hat seine eigene Anzahl. Sie sagt, wie viele Datensätze an diesem Ende zu einem Datensatz am anderen Ende gehören:
 
 - `to.bounds` ist `1..1`: Ein Text gehört zu genau einem Brief.
-- `from.bounds` ist `0..*`: Ein Brief kann beliebig viele Texte haben. Eine obere Grenze von `-1` bedeutet kein Maximum.
+- `from.bounds` ist `0..*`: Ein Brief kann beliebig viele Texte haben. `-1` als Obergrenze heißt: kein Maximum.
 
-Die beiden anderen Beziehungen erlauben, dass Texte Annotationen haben und Annotationen auf Personen verweisen. Beide behalten die Standardgrenzen `0..*`.
+Die beiden anderen Beziehungen erlauben, dass Texte Annotationen haben und Annotationen auf Personen verweisen. Für beide gilt die Standardanzahl `0..*`.
 
 ### Die Annotationsform \{#the-annotation-shape}
 
-Die Form `person` beschreibt Annotationen, deren `type` `person` ist. Eine Form zählt **jede** Beziehung auf, die eine solche Annotation nutzen darf, mit der erlaubten Anzahl:
+Die Form `person` gilt für alle Annotationen mit dem `type` `person`. Sie zählt **jede** Beziehung auf, die eine solche Annotation haben darf, jeweils mit der erlaubten Anzahl:
 
 <CodeBlock language="json" title="Form person">
   {json(project.annotations[0])}
 </CodeBlock>
 
-Eine `person`-Annotation muss an genau einem Text hängen (`incoming`) und auf genau eine Person verweisen (`outgoing`). Eine Beziehung, die die Form nicht nennt, ist für diese Art von Annotation nicht erlaubt, auch wenn das Modell sie für `Annotation` allgemein zulässt. Eine Form kann außerdem `properties` deklarieren, etwa einen Kommentartext.
+Eine `person`-Annotation muss also an genau einem Text hängen (`incoming`) und auf genau eine Person verweisen (`outgoing`). Was nicht in der Form steht, ist für diese Annotationen verboten, auch wenn das Modell es für `Annotation` allgemein erlaubt. Eine Form kann außerdem eigene `properties` haben, etwa einen Kommentartext.
 
 ## Die erfassten Daten \{#the-recorded-data}
 
-Erfasste Daten sind ein eigenes JSON-Dokument mit zwei Listen: `nodes` und `relations`. Es folgt dem [Instanzschema](/specification/json-schemas#choose-a-schema).
+Die erfassten Daten stehen in einem eigenen JSON-Dokument mit zwei Listen, `nodes` und `relations`. Es folgt dem [Instanzschema](/specification/json-schemas#choose-a-schema).
 
 <CodeBlock language="json" title="letters-instances.json">
   {json(instances)}
 </CodeBlock>
 
-- Die `id` eines Knotens kennzeichnet den Datensatz in diesem Graphen. `typeId` nennt seinen modellierten Typ; die Annotation verwendet die qualifizierte ID des RAMEN-Typs `Annotation`, weil das Projekt ihn direkt nutzt.
-- `properties` enthält die Werte. Der Brief braucht ein `label`, weil `Collection` eines verlangt; die `uuid` ist für jeden Datensatz Pflicht.
-- Der `type` der Annotation wählt die Form `person`. Ihr `selector` markiert die Positionen `0` bis `5`, das Wort „Gaius“ in „Gaius wrote.“.
-- Die `typeId` einer Beziehung nennt die deklarierte Beziehung; `fromId` und `toId` nennen die verbundenen Datensätze.
+- Die `id` eines Knotens ist die Kennung des Datensatzes in diesem Graphen. `typeId` nennt seinen Typ. Bei der Annotation ist das die qualifizierte ID des RAMEN-Typs `Annotation`, weil das Projekt ihn direkt nutzt.
+- In `properties` stehen die Werte. Der Brief braucht ein `label`, weil `Collection` es verlangt. Die `uuid` braucht jeder Datensatz.
+- Der `type` der Annotation verweist auf die Form `person`. Ihr `selector` markiert die Positionen `0` bis `5`, also das Wort „Gaius“ in „Gaius wrote.“.
+- Bei einer Beziehung nennt `typeId` die Beziehung aus dem Modell, `fromId` und `toId` die beiden verbundenen Datensätze.
 
 ## Was die Prüfung meldet \{#what-validation-reports}
 
-Die Prüfung meldet Probleme als Diagnosen. Jede Diagnose hat eine `severity`, einen stabilen `code`, eine `message` und einen `path` oder `ref`, der auf die betroffenen Daten zeigt. Diese Änderungen am Beispiel erzeugen jeweils einen Fehler:
+Probleme meldet die Prüfung als Diagnosen. Jede hat eine `severity`, einen festen `code`, eine `message` und einen `path` oder `ref`, der auf die betroffenen Daten zeigt. Jede dieser Änderungen am Beispiel führt zu genau einem Fehler:
 
 | Änderung an den Daten                | Code                                             | Meldung                                                                         |
 | ------------------------------------ | ------------------------------------------------ | ------------------------------------------------------------------------------- |
@@ -138,6 +138,6 @@ Die Prüfung meldet Probleme als Diagnosen. Jede Diagnose hat eine `severity`, e
 | Die Beziehung `REFERS_TO` entfernen  | `RAMEN_INSTANCE_ANNOTATION_RELATION_CARDINALITY` | Annotation 'person' requires 1..1 matching relation(s), found 0.                |
 | Das Datum als `19.12.1898` schreiben | `CONSTRAINT_FORMAT_MISMATCH`                     | Value must be an RFC 3339 full-date.                                            |
 
-Der erste Fehler kommt aus den Bounds der Beziehung, der zweite aus der Annotationsform, der dritte aus dem Datentyp `Date`. Würde die Form `person` die eingehende Beziehung `HAS_ANNOTATION` nicht nennen, würde die angehängte Annotation mit `RAMEN_INSTANCE_ANNOTATION_RELATION_NOT_ALLOWED` abgelehnt.
+Der erste Fehler kommt von der erlaubten Anzahl der Beziehung, der zweite von der Annotationsform, der dritte vom Datentyp `Date`. Stünde die eingehende Beziehung `HAS_ANNOTATION` nicht in der Form `person`, würde Core die angehängte Annotation mit `RAMEN_INSTANCE_ANNOTATION_RELATION_NOT_ALLOWED` ablehnen.
 
-Alle Prüfungen beschreibt die [Validierung](/specification/validation), die gemeinsamen Typen, auf denen dieses Beispiel aufbaut, das [Referenzmodell](/specification/reference-model). Die Meldungen von Core sind auf Englisch.
+Alle Prüfungen stehen unter [Validierung](/specification/validation), die gemeinsamen Typen im [Referenzmodell](/specification/reference-model). Core gibt seine Meldungen auf Englisch aus.

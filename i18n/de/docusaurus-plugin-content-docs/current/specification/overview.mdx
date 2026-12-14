@@ -1,31 +1,31 @@
 ---
 title: Spezifikation
 sidebar_label: Überblick
-description: Das RAMEN-Referenzmodell verstehen, ein JSON-Schema wählen und Daten prüfen.
+description: Das Referenzmodell von RAMEN kennenlernen, das passende JSON-Schema wählen und Daten prüfen.
 slug: /specification
 ---
 
 # Spezifikation
 
-Die Spezifikation legt die gemeinsamen Typen von RAMEN fest, ihre Beziehungen und die Dateiformate, in denen Modelle und Daten ausgetauscht werden. Ein Projektmodell baut auf diesen Definitionen auf und legt eigene Typen, Eigenschaften und Prüfregeln fest.
+Die Spezifikation legt die gemeinsamen Typen von RAMEN fest, ihre Beziehungen und die Dateiformate, in denen Modelle und Daten ausgetauscht werden. Ein Projektmodell baut darauf auf und ergänzt eigene Typen, Eigenschaften und Prüfregeln.
 
-## Finden, was du brauchst \{#find-what-you-need}
+## Was steht wo? \{#find-what-you-need}
 
-| Thema                                              | Was du dort findest                                                                    |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [Referenzmodell](/specification/reference-model)   | Basistypen, geerbte Eigenschaften, Beziehungen und projektspezifische Verfeinerungen.  |
-| [JSON-Schemas](/specification/json-schemas)        | Hilfe bei der Wahl eines Schemas, Downloads und Dateiformate.                          |
-| [Validierung](/specification/validation)           | Prüfungen für Dokumentstruktur, Eigenschaftswerte und erlaubte Verbindungen.           |
-| [Ausgearbeitetes Beispiel](/specification/example) | Ein vollständiges kleines Projektmodell, seine erfassten Daten und die Prüfergebnisse. |
+| Seite                                            | Inhalt                                                                              |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| [Referenzmodell](/specification/reference-model) | Basistypen, geerbte Eigenschaften, Beziehungen und wie Projekte sie verfeinern.     |
+| [JSON-Schemas](/specification/json-schemas)      | Welches Schema wofür, Downloads und Dateiformate.                                   |
+| [Validierung](/specification/validation)         | Was geprüft wird: Aufbau der Dokumente, Werte und erlaubte Verbindungen.            |
+| [Durchgehendes Beispiel](/specification/example) | Ein kleines, vollständiges Projektmodell mit Daten und den Ergebnissen der Prüfung. |
 
-Eine Einführung mit Abbildungen bietet [Was ist RAMEN?](/concepts). Die Dateien in der Praxis zeigt das [ausgearbeitete Beispiel](/specification/example). Ein Modell visuell anlegen kannst du mit [Nori](/tools/nori).
+Eine Einführung mit Abbildungen gibt [Was ist RAMEN?](/concepts). Wie die Dateien in der Praxis aussehen, zeigt das [durchgehende Beispiel](/specification/example). Grafisch anlegen kannst du ein Modell mit [Nori](/tools/nori).
 
-## RAMEN Core verwenden \{#using-ramen-core}
+## RAMEN Core \{#using-ramen-core}
 
-Das npm-Paket [`@ramen-suite/core`](https://www.npmjs.com/package/@ramen-suite/core) implementiert das Referenzmodell und das RAMEN Model Format (RMF). Es enthält die hier veröffentlichten Schemas und Schnittstellen, um Modelle anzulegen, auszutauschen und zu prüfen.
+Das npm-Paket [`@ramen-suite/core`](https://www.npmjs.com/package/@ramen-suite/core) setzt das Referenzmodell und das RAMEN Model Format (RMF) um. Es enthält die hier veröffentlichten Schemas und Funktionen, mit denen du Modelle anlegen, austauschen und prüfen kannst.
 
 ```sh
 npm install @ramen-suite/core
 ```
 
-Die [Guides zu RAMEN Core](https://ramen-suite.github.io/ramen-core/) erklären, wie du diese Schnittstellen in deiner Anwendung nutzt (Englisch).
+Wie du das Paket in deiner Anwendung einsetzt, erklären die [Anleitungen zu RAMEN Core](https://ramen-suite.github.io/ramen-core/) (auf Englisch).

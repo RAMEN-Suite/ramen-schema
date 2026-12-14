@@ -1,80 +1,80 @@
 ---
 title: Verwandte Standards
-description: Wie RAMEN sich zu Textkodierung, Annotation, Bildauslieferung, Ontologien und Graphvalidierung verhält.
+description: Wie RAMEN zu Textkodierung, Annotation, Bildbereitstellung, Ontologien und Graphprüfung steht.
 slug: /concepts/related-standards
 ---
 
 # Verwandte Standards
 
-Projekte können RAMEN zusammen mit bestehenden Kodierungen, Vokabularen und Auslieferungsdiensten nutzen. Entscheidend ist, was jeweils beschrieben wird: der Inhalt selbst, die Bedeutung von Projekttypen oder die Verbindungen zwischen editorischen Objekten.
+RAMEN lässt sich gut mit vorhandenen Kodierungen, Vokabularen und Bilddiensten kombinieren. Wichtig ist, was jeweils beschrieben wird: der Inhalt selbst, die Bedeutung der Projekttypen oder die Verbindungen zwischen editorischen Objekten.
 
-| Standard oder Ansatz | Verwendung mit RAMEN                                              |
-| -------------------- | ----------------------------------------------------------------- |
-| TEI                  | Kodierte Dokumente beibehalten oder ausgewähltes Markup abbilden. |
-| W3C Web Annotation   | Selektoren und Lebenszyklus-Eigenschaften wie `creator` nutzen.   |
-| IIIF                 | Auf Bilder und ihre Bereiche verweisen.                           |
-| CIDOC CRM und LRMoo  | Die Bedeutung von Projekttypen über Abbildungen dokumentieren.    |
-| SHACL                | Prüfansätze vergleichen; kein gemeinsames Format für Formen.      |
-| TAG und ATAG         | Die innere Struktur von Text als Graph darstellen.                |
+| Standard oder Ansatz | Zusammen mit RAMEN                                               |
+| -------------------- | ---------------------------------------------------------------- |
+| TEI                  | Kodierte Dokumente behalten oder ausgewähltes Markup übernehmen. |
+| W3C Web Annotation   | Selektoren und Angaben zur Entstehung wie `creator` nutzen.      |
+| IIIF                 | Auf Bilder und Bildausschnitte verweisen.                        |
+| CIDOC CRM und LRMoo  | Die Bedeutung von Projekttypen über Zuordnungen dokumentieren.   |
+| SHACL                | Prüfansätze vergleichen, ohne gemeinsames Format für Shapes.     |
+| TAG und ATAG         | Den inneren Aufbau eines Textes als Graph darstellen.            |
 
 ## TEI \{#tei}
 
-Ein Projekt kann TEI-Dokumente als Inhalte behalten, ausgewähltes Markup auf RAMEN-Annotationen abbilden oder beides kombinieren. Werte wie `type="person"` an einem `rs`-Element können Annotationstypen liefern. Die Abbildung legt das Projekt fest.
+Ein Projekt kann TEI-Dokumente als Inhalte behalten, ausgewähltes Markup in RAMEN-Annotationen übertragen oder beides verbinden. Werte wie `type="person"` an einem `rs`-Element bieten sich als Annotationstypen an. Wie übertragen wird, legt das Projekt fest. Die Annotationstypen im [Vokabular von Nori](/tools/nori/annotation-types#take-types-from-the-vocabulary) nennen jeweils das passende TEI-Element, etwa `placeName` für `place`.
 
-[TEI](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/NH.html) unterstützt für überlappende Strukturen außerdem Milestones und Standoff-Markup. Text und Annotation lassen sich also in beiden Ansätzen trennen. Siehe das [TEI/XML-Beispiel](/concepts/content#using-teixml-and-ramen).
+Auch [TEI](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/NH.html) kennt für überlappende Strukturen Milestones und Standoff-Markup. Text und Annotation lassen sich also in beiden Ansätzen trennen. Siehe das [Beispiel zu TEI/XML](/concepts/content#using-teixml-and-ramen).
 
 ## W3C Web Annotation Data Model \{#w3c-web-annotation-data-model}
 
-RAMEN übernimmt das Selektormuster aus dem [W3C Web Annotation Data Model](https://www.w3.org/TR/annotation-model/), darunter `TextPositionSelector` und `FragmentSelector`.
+Die Selektoren in RAMEN stammen aus dem [W3C Web Annotation Data Model](https://www.w3.org/TR/annotation-model/), etwa `TextPositionSelector` und `FragmentSelector`.
 
-Die Annotationsstrukturen unterscheiden sich. W3C-Annotationen haben Ziele (targets) und optionale Inhalte (bodies). RAMEN verbindet Annotationen über `HAS_ANNOTATION` und `REFERS_TO` mit editorischen Objekten. Projekte legen Annotationsformen fest. Provenienz ist nicht in die Basistypen von RAMEN eingebaut; siehe [Provenienz](#provenance).
+Die Annotationen selbst sind anders aufgebaut. Beim W3C hat eine Annotation ein Ziel (target) und optional einen Inhalt (body). In RAMEN verbinden `HAS_ANNOTATION` und `REFERS_TO` die Annotation mit editorischen Objekten, und die Projekte legen ihre Annotationsformen selbst fest. Angaben zur Provenienz sind in den Basistypen von RAMEN nicht vorgesehen, siehe [Provenienz](#provenance).
 
 ## Provenienz \{#provenance}
 
-Projekte können Provenienz-Eigenschaften für Datensätze vom Typ `Collection`, `Content`, `Annotation` und `Entity` deklarieren. Sie können festhalten, wer einen Text transkribiert, einen Personendatensatz angelegt oder eine Annotation hinzugefügt hat. Ihre Bedeutung sollte eindeutig sein: Der Zeitpunkt, an dem ein Datensatz angelegt wurde, ist etwas anderes als ein historisches Datum wie das Datum eines Briefs.
+Projekte können für `Collection`, `Content`, `Annotation` und `Entity` eigene Eigenschaften zur Provenienz anlegen. Damit lässt sich festhalten, wer einen Text transkribiert, eine Person angelegt oder eine Annotation gesetzt hat. Was eine solche Eigenschaft bedeutet, sollte klar sein: Wann ein Datensatz angelegt wurde, ist etwas anderes als ein historisches Datum, etwa das Datum eines Briefs.
 
-Für Annotationen können Projekte diese Lebenszyklus-Begriffe aus dem W3C Web Annotation Data Model verwenden:
+Für Annotationen bieten sich diese Begriffe aus dem W3C Web Annotation Data Model an:
 
-| Eigenschaft | Bedeutung                                                                      | RAMEN-Datentyp |
-| ----------- | ------------------------------------------------------------------------------ | -------------- |
-| `creator`   | Person, Organisation oder Software, die für die Annotation verantwortlich ist. | `URI`          |
-| `created`   | Zeitpunkt der Erstellung.                                                      | `DateTime`     |
-| `modified`  | Zeitpunkt der letzten Änderung.                                                | `DateTime`     |
+| Eigenschaft | Bedeutung                                                          | Datentyp in RAMEN |
+| ----------- | ------------------------------------------------------------------ | ----------------- |
+| `creator`   | Person, Organisation oder Software, von der die Annotation stammt. | `URI`             |
+| `created`   | Wann die Annotation angelegt wurde.                                | `DateTime`        |
+| `modified`  | Wann sie zuletzt geändert wurde.                                   | `DateTime`        |
 
-`URI` und `DateTime` liefert das Referenzmodell von RAMEN. Ein Wert für `creator` bezeichnet den Akteur über eine absolute URI. Für den Austausch nach W3C müssen Zeitstempel UTC verwenden und auf `Z` enden; `DateTime` in RAMEN akzeptiert auch andere Zeitzonenversätze.
+`URI` und `DateTime` bringt das Referenzmodell von RAMEN schon mit. `creator` nennt die verantwortliche Person oder Software über eine absolute URI. Für den Austausch nach W3C müssen Zeitangaben in UTC stehen und auf `Z` enden. `DateTime` in RAMEN erlaubt auch andere Zeitzonen.
 
-Tools setzen diese Werte meist selbst. Kennzeichne solche Eigenschaften mit [`isReadOnly`](/specification/reference-model#properties-and-constraints), damit Erfassungstools sie anzeigen, aber nicht zur Bearbeitung anbieten.
+Meist setzen Tools diese Werte selbst. Markiere solche Eigenschaften deshalb mit [`isReadOnly`](/specification/reference-model#properties-and-constraints). Eingabetools zeigen sie dann an, lassen sie aber nicht bearbeiten. In Nori legt **Provenienz hinzufügen** unter [Vorschläge](/tools/nori/properties) alle drei Eigenschaften mit diesen Datentypen an und markiert sie als schreibgeschützt.
 
-Deklariere gemeinsame Eigenschaften an einer Verfeinerung des jeweiligen Basistyps. `EditorialAnnotation` kann zum Beispiel Provenienz-Eigenschaften für Annotationen bereitstellen und `Transcription` für transkribierte Inhalte. Eigenschaften, die nur bestimmte Arten von Annotationen brauchen, lassen sich in deren Formen deklarieren. Optionale Grenzen erlauben Datensätze ohne Provenienz, etwa aus älteren Importen.
+Eigenschaften, die viele Datensätze brauchen, legst du am besten an einer Verfeinerung des Basistyps an. `EditorialAnnotation` kann zum Beispiel die Provenienz für Annotationen mitbringen, `Transcription` die für transkribierte Inhalte. Was nur einzelne Arten von Annotationen brauchen, gehört in deren Annotationsform. Sind die Eigenschaften optional, bleiben auch Datensätze ohne Provenienz gültig, etwa aus älteren Importen.
 
-Tools können Provenienzwerte setzen, wenn sie Datensätze anlegen oder ändern, und sollten bestehende Zuschreibungen beim Import erhalten. Das setzt ausdrückliche Unterstützung im Tool voraus.
+Tools können die Werte setzen, wenn sie Datensätze anlegen oder ändern, und sollten beim Import vorhandene Angaben übernehmen. Das muss ein Tool aber ausdrücklich unterstützen.
 
-:::info[Ausdrückliche Zuordnung von Provenienz]
+:::info[Provenienz ausdrücklich zuordnen]
 
-Namen wie `creator` und `created` machen Eigenschaften noch nicht zu Provenienzfeldern. Tools sollten eine ausdrückliche Zuordnung verlangen, bevor sie deren Werte automatisch setzen. Wie diese Zuordnung eingerichtet wird, hängt vom Tool ab.
+Eine Eigenschaft wird nicht dadurch zur Provenienzangabe, dass sie `creator` oder `created` heißt. Bevor ein Tool solche Werte automatisch setzt, sollte die Zuordnung ausdrücklich eingerichtet sein. Wie das geht, hängt vom Tool ab.
 
 :::
 
-`REFERS_TO` bezeichnet den Gegenstand einer Annotation und sollte deshalb keine Urheberschaft festhalten. `generator` und `generated` beschreiben beim W3C die Erzeugung einer Serialisierung, etwa eines Exports, nicht die ursprüngliche Erstellung der Annotation.
+`REFERS_TO` zeigt, worum es in einer Annotation geht, und eignet sich daher nicht, um festzuhalten, wer sie verfasst hat. `generator` und `generated` beschreiben beim W3C, wie eine Ausgabe entstanden ist, etwa ein Export, nicht wann und von wem die Annotation ursprünglich angelegt wurde.
 
 ## IIIF \{#iiif}
 
-RAMEN-Inhalte können auf ein Bild verweisen, das über [IIIF](https://iiif.io/api/) ausgeliefert wird, und Bereiche darin über Selektoren bestimmen. IIIF bietet Schnittstellen für die Auslieferung und Präsentation von Bildern. RAMEN beschreibt die Verbindungen des Bildes zu anderen Objekten im Projekt.
+Ein Inhalt in RAMEN kann auf ein Bild verweisen, das über [IIIF](https://iiif.io/api/) bereitgestellt wird. Selektoren wählen darin Ausschnitte. IIIF regelt, wie Bilder ausgeliefert und präsentiert werden. RAMEN beschreibt, wie das Bild mit anderen Objekten im Projekt zusammenhängt.
 
 ## CIDOC CRM und LRMoo \{#cidoc-crm-and-lrmoo}
 
-Projekte können Abbildungen zwischen ihren Typen und Klassen in [CIDOC CRM](https://www.cidoc-crm.org/) oder [LRMoo](https://cidoc-crm.org/extensions/lrmoo/html/LRMoo_v1.1.1.html) dokumentieren. Diese Ontologien beschreiben Begriffe aus dem Kulturerbe und der Bibliografie. Eine Abbildung hängt von der Bedeutung des Projekttyps ab; die Verfeinerung eines RAMEN-Basistyps begründet diese Entsprechung nicht.
+Projekte können dokumentieren, welchen Klassen aus [CIDOC CRM](https://www.cidoc-crm.org/) oder [LRMoo](https://cidoc-crm.org/extensions/lrmoo/html/LRMoo_v1.1.1.html) ihre Typen entsprechen. Diese Ontologien beschreiben Begriffe aus dem Kulturerbe- und Bibliotheksbereich. Ob ein Typ einer Klasse entspricht, hängt davon ab, was er bedeutet. Dass er einen bestimmten Basistyp von RAMEN verfeinert, sagt darüber noch nichts.
 
 ## SHACL \{#shacl}
 
-RAMEN-Projektmodelle und [SHACL](https://www.w3.org/TR/shacl/) formulieren beide Bedingungen für erfasste Daten. SHACL prüft RDF-Graphen. RAMEN Core prüft Instanzen gegen Projekttypen, Eigenschaften und erlaubte Verbindungen in einem eigenen Modellformat. Annotationsformen in RAMEN sind keine SHACL-Shapes. Siehe [Validierung](/specification/validation).
+Projektmodelle in RAMEN und [SHACL](https://www.w3.org/TR/shacl/) legen beide Regeln für erfasste Daten fest. SHACL prüft RDF-Graphen. RAMEN Core prüft Daten gegen die Typen, Eigenschaften und Verbindungen eines Projektmodells im eigenen Modellformat. Annotationsformen in RAMEN sind keine SHACL-Shapes. Siehe [Validierung](/specification/validation).
 
 ## Text als Graph \{#text-as-graph}
 
-Ein Inhalt kann intern eine Graphdarstellung verwenden. [TAG](https://huygensing.github.io/TAG/) stellt Text, Markup und Annotationen in einem gerichteten Property-Hypergraphen dar. ATAG nutzt Strukturen wie verkettete Zeichenknoten. Es sind unterschiedliche Ansätze; RAMEN schreibt keinen davon vor. Das [ATAG-Beispiel](/concepts/content#graph-serialised-text-with-atag) zeigt, wie eine Zeichenkette mit RAMEN-Objekten verbunden wird.
+Ein Inhalt kann intern selbst als Graph aufgebaut sein. [TAG](https://huygensing.github.io/TAG/) stellt Text, Markup und Annotationen in einem gerichteten Property-Hypergraphen dar. ATAG arbeitet zum Beispiel mit verketteten Zeichenknoten. Beides sind eigene Ansätze, RAMEN schreibt keinen davon vor. Wie eine Zeichenkette mit RAMEN-Objekten verbunden wird, zeigt das [Beispiel zu ATAG](/concepts/content#graph-serialised-text-with-atag).
 
 ## Property-Graphen und Linked Data \{#property-graphs-and-linked-data}
 
-RAMEN verwendet einen Property-Graphen. Annotationsknoten geben editorischen Aussagen eine Identität, Eigenschaften und Verbindungen zu weiteren Annotationen. Entitäten können außerdem Kennungen aus Normdateien wie der GND oder Wikidata tragen. Siehe [Normdaten anbinden](/concepts/knowledge#connecting-authority-data).
+RAMEN arbeitet mit einem Property-Graphen. Weil Aussagen eigene Annotationsknoten sind, haben sie eine Identität, Eigenschaften und können selbst wieder annotiert werden. Entitäten können außerdem Kennungen aus Normdaten wie der GND oder Wikidata tragen. Siehe [Normdaten anbinden](/concepts/knowledge#connecting-authority-data).
 
-Auch RDF kann Aussagen als Ressourcen darstellen. Eine Abbildung bräuchte ausdrückliche Regeln für Identitäten, Typen, Eigenschaften und Beziehungen in RAMEN. Eine RDF-Serialisierung von RAMEN-Daten gehört nicht zur aktuellen Spezifikation.
+Auch in RDF lassen sich Aussagen als eigene Ressourcen darstellen. Für eine Übertragung bräuchte es aber klare Regeln, wie Identitäten, Typen, Eigenschaften und Beziehungen aus RAMEN abgebildet werden. Eine RDF-Ausgabe von RAMEN-Daten gehört derzeit nicht zur Spezifikation.
