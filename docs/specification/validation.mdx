@@ -59,15 +59,16 @@ Checks involving connection counts or key uniqueness need the complete graph bei
 
 Core reports each finding as a diagnostic:
 
-| Field      | Meaning                                                                   |
-| ---------- | ------------------------------------------------------------------------- |
-| `severity` | `error`, `warn`, or `info`. Only errors make validation fail.             |
-| `code`     | A stable identifier such as `INSTANCE_CARDINALITY_INVALID`.               |
-| `message`  | A readable explanation.                                                   |
-| `path`     | The location in the checked document, such as `/nodes/0/properties/date`. |
-| `ref`      | The ID of the model element or record the finding concerns.               |
+| Field        | Meaning                                                                   |
+| ------------ | ------------------------------------------------------------------------- |
+| `severity`   | `error`, `warn`, or `info`. Only errors make validation fail.             |
+| `code`       | A stable identifier such as `INSTANCE_CARDINALITY_INVALID`.               |
+| `message`    | A readable explanation.                                                   |
+| `path`       | The location in the checked document, such as `/nodes/0/properties/date`. |
+| `ref`        | The ID of the model element or record the finding concerns.               |
+| `instanceId` | The ID of the affected record in recorded data.                           |
 
-Tools can use the code to react to a finding and the path to highlight the affected record. The [worked example](/specification/example#what-validation-reports) shows typical findings.
+Tools can use the code to react to a finding and the path or `instanceId` to highlight the affected record. A missing connection has no position in the document, so such findings name the record through `instanceId`. The [worked example](/specification/example#what-validation-reports) shows typical findings.
 
 ## Understand versions
 
@@ -80,5 +81,20 @@ Three version numbers describe different parts of the system.
 | RAMEN reference model version | The shared model a project builds on.              |
 
 These versions are independent. When exchanging a document, check its schema URL and model imports as well as the Core version used by your application.
+
+### Versioning project models
+
+RAMEN Core can compare two states of a project model and classify the changes of each model level:
+
+| Category    | Meaning                                   | Example                                          |
+| ----------- | ----------------------------------------- | ------------------------------------------------ |
+| `breaking`  | Existing data or tools may no longer fit. | A property is removed, renamed, or now required. |
+| `additive`  | Something was added; existing data fits.  | A new node type or optional property.            |
+| `editorial` | Only names or descriptions changed.       | A node type is renamed.                          |
+| `unchanged` | Nothing that affects the model changed.   | Only the version number changed.                 |
+
+Core identifies elements by their IDs. Renaming a node type keeps its ID, so recorded data still points to it. Renaming a property is breaking because recorded values are stored under the property name. If an element is deleted and a new one with the same name is created, Core reports a removal and an addition and lists the pair as a possible rename for a person to check.
+
+Core does not choose version numbers or migrate recorded data. [Nori](/tools/nori/check-and-export) uses the classification to suggest a model version when you export.
 
 Earlier schemas and reference models remain available at their versioned URLs. See [earlier versions](/specification/json-schemas#earlier-versions) for archived downloads.

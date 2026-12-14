@@ -19,7 +19,7 @@ Projects can use RAMEN alongside existing encodings, vocabularies, and delivery 
 
 ## TEI
 
-A project can keep TEI documents as content, map selected markup to RAMEN annotations, or combine both. Values such as `type="person"` on an `rs` element can provide annotation types. The project defines the mapping.
+A project can keep TEI documents as content, map selected markup to RAMEN annotations, or combine both. Values such as `type="person"` on an `rs` element can provide annotation types. The project defines the mapping. The annotation types in [Nori's vocabulary](/tools/nori/annotation-types#take-types-from-the-vocabulary) name matching TEI elements, such as `placeName` for `place`.
 
 [TEI](https://www.tei-c.org/release/doc/tei-p5-doc/en/html/NH.html) also supports milestones and standoff markup for overlapping structures. Separation of text and annotation is therefore available in both approaches. See the [TEI/XML example](/concepts/content#using-teixml-and-ramen).
 
@@ -43,7 +43,7 @@ For annotations, projects can use these lifecycle terms from the W3C Web Annotat
 
 `URI` and `DateTime` are supplied by the RAMEN reference model. A creator value identifies the agent by an absolute URI. For W3C exchange, timestamps must use UTC ending in `Z`; RAMEN's `DateTime` also accepts other timezone offsets.
 
-Tools usually set these values themselves. Mark such properties with [`isReadOnly`](/specification/reference-model#properties-and-constraints) so that data-entry tools display them without offering them for editing.
+Tools usually set these values themselves. Mark such properties with [`isReadOnly`](/specification/reference-model#properties-and-constraints) so that data-entry tools display them without offering them for editing. In Nori, **Add provenance** in the [property suggestions](/tools/nori/properties) adds all three properties with these data types and marks them as read-only.
 
 Declare shared properties on a refinement of the relevant base type. For example, `EditorialAnnotation` can provide provenance properties for annotations, and `Transcription` for transcribed content. Properties needed only by particular annotation kinds can be declared in their shapes. Optional bounds allow records without provenance, including older imports.
 

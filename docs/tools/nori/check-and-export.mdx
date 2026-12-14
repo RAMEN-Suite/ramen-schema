@@ -48,6 +48,8 @@ Model validation checks the model itself. Recorded data is checked later against
 
 The RAMEN file contains your model together with the RAMEN reference model it builds on, so other tools can load it on its own. It follows the [RAMEN file schema](/specification/json-schemas). Export also serves as a backup of the project stored in your browser.
 
+Before saving, Nori compares each level with its last export and lists the changes. Under **Versions** it suggests a new version for each level: a new major version for changes that are not backward compatible, a new minor version for additions, and a new patch version for editorial changes. You can enter a higher version yourself. **Recent exports** keeps your last exports for download or to restore them. See [Versioning project models](/specification/validation#versioning-project-models) for how changes are classified.
+
 ## Change the look of the graph
 
 <Screenshot
