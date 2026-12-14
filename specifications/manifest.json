@@ -4,46 +4,46 @@
     {
       "id": "https://ramen-schema.org/model/1.0.0/file.schema.json",
       "path": "/model/1.0.0/file.schema.json",
-      "title": "RMF shared model graph",
+      "title": "RMF model file",
       "kind": "schema",
-      "coreVersion": "0.3.0",
-      "sha256": "cdd668315b0c35a49384a62984e0e36998d1575f1c2de957e31f12e748a8f556",
+      "coreVersion": "0.3.1",
+      "sha256": "edeb7c1b0f2ae0ac5d7565ed74135f2d83b5312f39090ada7b82846977d1d86a",
       "filename": "model-file.schema.json"
     },
     {
       "id": "https://ramen-schema.org/model/1.0.0/instances.schema.json",
       "path": "/model/1.0.0/instances.schema.json",
-      "title": "RAMEN model instance graph",
+      "title": "RMF instance data",
       "kind": "schema",
-      "coreVersion": "0.1.0",
-      "sha256": "2e5a4a236be2083ac6f24d673cbb6617f95749bea54bbc0eaf8405129544fa92",
+      "coreVersion": "0.3.1",
+      "sha256": "b1e0179a044eae547f6853f964da45565d10abf5491d4abe606dca79a038ee85",
       "filename": "model-instances.schema.json"
     },
     {
       "id": "https://ramen-schema.org/model/1.0.0/schema.json",
       "path": "/model/1.0.0/schema.json",
-      "title": "RAMEN model format",
+      "title": "RMF model",
       "kind": "schema",
-      "coreVersion": "0.3.0",
-      "sha256": "b76cbee427719e9d449ed74914f2b55e153a60dde2e77da5c36e539f0cdf5483",
+      "coreVersion": "0.3.1",
+      "sha256": "3233e7408e4e475ad523a71ac8a88c64288d22629691708b89037d2eba44830b",
       "filename": "model.schema.json"
     },
     {
       "id": "https://ramen-schema.org/ramen/1.0.0/annotations.schema.json",
       "path": "/ramen/1.0.0/annotations.schema.json",
-      "title": "RAMEN Annotation Definitions",
+      "title": "RAMEN annotation shapes",
       "kind": "schema",
-      "coreVersion": "0.1.0",
-      "sha256": "20dfc44b6e548aef6f2f6b6af1e852e75d89add052676a6672d9ce0b990c6336",
+      "coreVersion": "0.3.1",
+      "sha256": "5d9edc4f4fd2152b2e8f737547c4c88a0c7efc33c44238ba3ed8eb35a91f105d",
       "filename": "ramen-annotations.schema.json"
     },
     {
       "id": "https://ramen-schema.org/ramen/1.0.0/file.schema.json",
       "path": "/ramen/1.0.0/file.schema.json",
-      "title": "RAMEN shared model graph",
+      "title": "RAMEN model file",
       "kind": "schema",
-      "coreVersion": "0.3.0",
-      "sha256": "28b6a0be3e58bb8d081457d629250d7cd670b68bd52da67104dffe0a5e1eee1b",
+      "coreVersion": "0.3.1",
+      "sha256": "eb32caab74cc155b54cbdc4e00d233d566701cc3a21b9240ecbb9a17d2390fbf",
       "filename": "ramen-file.schema.json"
     },
     {
@@ -51,16 +51,16 @@
       "path": "/ramen/1.0.0/model.json",
       "title": "RAMEN reference model 1.0.0",
       "kind": "reference-model",
-      "coreVersion": "0.1.0",
-      "sha256": "37f500d3677547b2436c396e3a35f4770f140694374a6093e8b5932e3e1f3653"
+      "coreVersion": "0.3.1",
+      "sha256": "2d86a57e37d1f89b259f939b94d682e070b33d024e9e38839fbd44dd4514b6b6"
     },
     {
       "id": "https://ramen-schema.org/ramen/1.0.0/project.schema.json",
       "path": "/ramen/1.0.0/project.schema.json",
       "title": "RAMEN project model",
       "kind": "schema",
-      "coreVersion": "0.3.0",
-      "sha256": "9a91160bada7ddc40e2e70d5186eb08eed10ad5d920ee1006724a6ff3da52b19",
+      "coreVersion": "0.3.1",
+      "sha256": "46176f4d9eb79978e55c590ec01590c2799316fc16d2ed8efe7fa359938ff235",
       "filename": "ramen-project.schema.json"
     }
   ]
