@@ -97,7 +97,7 @@ See [validation](/specification/validation) for the checks applied to these docu
 
 ## Element IDs and references
 
-Within a model, `id` identifies a model element. References use these IDs to connect definitions, for example when a node type inherits from another type. A reference into an imported model can use the qualified form `modelId:elementId`. Keep these IDs stable when exchanging or updating a model: Core recognises an element across versions by its ID, not its name. See [Versioning project models](/specification/validation#versioning-project-models).
+Within a model, `id` identifies a model element. References use these IDs to connect definitions, for example when a node type inherits from another type. A reference into an imported model can use the qualified form `modelId:elementId`. Keep these IDs stable when exchanging or updating a model, because Core recognises an element across versions by its ID, not its name. See [Versioning project models](/specification/validation#versioning-project-models).
 
 Recorded data has its own node and relationship IDs. A recorded node's `typeId` points to its modelled type. A recorded relationship's `fromId` and `toId` point to the recorded nodes it connects. Properties such as RAMEN's `uuid` are carried in the node's `properties` object.
 

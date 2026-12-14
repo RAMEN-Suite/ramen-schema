@@ -157,9 +157,11 @@ Andere Selektortypen sind möglich, wenn die Tools des Projekts sie unterstütze
 
 ## Zusätzliche Angaben im Modell \{#model-metadata}
 
-In den `ext`-Objekten von Modellen und Annotationsformen können Tools zusätzliche Angaben ablegen, etwa eigene Einstellungen oder Zuordnungen zu externen Vokabularen. Ein Projekt kann dort zum Beispiel festhalten, welchen Begriffen des W3C seine [Provenienz-Eigenschaften](/concepts/related-standards#provenance) entsprechen. Damit sich Einträge verschiedener Tools nicht in die Quere kommen, sollte jedes Tool seine eigenen kennzeichnen.
+Fast jedes Objekt in einem Modell kann ein `ext`-Objekt haben, also Knotentypen, Eigenschaften, Beziehungen, Datentypen, Regeln und Annotationsformen. Core behält es unverändert bei, gibt ihm aber keine Bedeutung im Modell und prüft keine Daten dagegen.
 
-Core behält `ext` bei, wertet es aber nicht aus. Was in `ext` steht, legt weder Eigenschaften für Daten an noch ergänzt es Prüfregeln. Eigenschaften, die in geprüften Daten vorkommen, müssen im Modell oder in der Annotationsform stehen. Angaben, die ein Tool getrennt von diesen Daten speichert, sind seine Sache. Ein Unterstrich am Anfang eines Namens nimmt eine Eigenschaft übrigens nicht von der Prüfung aus.
+Was ein Projekt prüfen will, gehört deshalb ins Modell selbst, als Eigenschaft, Beziehung, Datentyp oder Regel. Auch Provenienzangaben wie `creator` und `created` sind darum ganz normale Eigenschaften. `ext` ist nur für Angaben eines Tools gedacht, die mit dem Modell weitergegeben werden sollen, etwa die Darstellungseinstellungen eines Modellierungstools. Andere Tools dürfen Einträge ignorieren, die sie nicht kennen, und jedes Tool sollte seine eigenen kennzeichnen.
+
+Auch ein Unterstrich am Anfang eines Eigenschaftsnamens nimmt eine Eigenschaft nicht von der Prüfung aus.
 
 ## Modellebenen \{#model-levels}
 

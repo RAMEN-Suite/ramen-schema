@@ -157,9 +157,11 @@ Projects can use other selector types if their tools support them.
 
 ## Model metadata
 
-The `ext` objects in model and annotation-shape definitions hold metadata such as tool settings or mappings to external vocabularies. For example, a project can document how its [provenance properties](/concepts/related-standards#provenance) correspond to W3C lifecycle terms. Tools should identify their own entries to avoid naming conflicts.
+Most objects in a model can carry an `ext` object, including node types, properties, relations, data types, rules, and annotation shapes. Core keeps it unchanged but gives it no meaning in the model and does not validate data against it.
 
-Core preserves `ext` without assigning it model semantics. An extension does not declare instance properties or add validation rules. Properties that belong to validated data must be declared in the model or annotation shape. Tool metadata stored separately from that data remains the tool's responsibility. An underscore prefix does not exempt a property from validation.
+Anything a project wants to validate therefore belongs in the model itself, as a property, relation, data type, or rule. This is why provenance fields such as `creator` and `created` are ordinary properties. Use `ext` only for tool details that should travel with the model when it is passed on, such as the display settings of a modelling tool. Other tools may ignore entries they do not know, and each tool should mark its own entries to avoid conflicts.
+
+An underscore at the start of a property name does not exempt it from validation either.
 
 ## Model levels
 
