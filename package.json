@@ -12,21 +12,20 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "prestart": "npm run schemas:export",
-    "start": "docusaurus start",
-    "prestart:de": "npm run schemas:export",
-    "start:de": "docusaurus start --locale de",
-    "prebuild": "npm run schemas:export",
     "build": "docusaurus build",
-    "serve": "docusaurus serve",
-    "schemas:export": "node tools/export-specifications.ts",
-    "schemas:sync": "node tools/export-specifications.ts --sync",
-    "typecheck": "tsc && tsc --project tools/tsconfig.json",
-    "test": "node --test tools/*.test.ts",
     "format": "prettier --check docs i18n src tools docusaurus.config.ts sidebars.ts tsconfig.json package.json README.md .github/workflows",
     "format:fix": "prettier --write docs i18n src tools docusaurus.config.ts sidebars.ts tsconfig.json package.json README.md .github/workflows",
     "postinstall": "node tools/export-specifications.ts --install",
-    "prepare": "git config core.hooksPath .githooks"
+    "prebuild": "npm run schemas:export",
+    "prepare": "git config core.hooksPath .githooks",
+    "prestart": "npm run schemas:export",
+    "schemas:export": "node tools/export-specifications.ts",
+    "schemas:sync": "node tools/export-specifications.ts --sync",
+    "serve": "docusaurus serve",
+    "start": "docusaurus start",
+    "start:all": "npm run build && npm run serve",
+    "test": "node --test tools/*.test.ts",
+    "typecheck": "tsc && tsc --project tools/tsconfig.json"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",
