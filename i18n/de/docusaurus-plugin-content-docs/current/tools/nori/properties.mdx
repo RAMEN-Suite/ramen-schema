@@ -16,7 +16,7 @@ Wähle `Letter` im Graphen aus und dann **Knoten bearbeiten** unter **Details**.
 
 <Screenshot
   src="/images/tools/nori/de/nori-node-editor.jpg"
-  alt="Der Knoteneditor für Letter mit nummerierten Markierungen: 1 der Typ Letter, der Collection verfeinert, über seiner Stelle im Graphen; 2 die Tabs Eigenschaften und Beziehungen; 3 Geerbte Eigenschaften uuid und label; 4 der Abschnitt Aus Korrespondenz Brons mit date und summary; 5 die leere Zeile Neue Eigenschaft; 6 Vorschläge."
+  alt="Der Knoteneditor für Letter mit nummerierten Markierungen. 1 der Typ Letter, der Collection verfeinert, über seiner Stelle im Graphen. 2 die Tabs Eigenschaften und Beziehungen. 3 Geerbte Eigenschaften uuid und label. 4 der Abschnitt Aus Korrespondenz Brons mit date und summary. 5 die leere Zeile Neue Eigenschaft. 6 Vorschläge."
   markers={[
     { x: 8.47, y: 5.29 },
     { x: 61.6, y: 3.97 },
@@ -30,8 +30,8 @@ Wähle `Letter` im Graphen aus und dann **Knoten bearbeiten** unter **Details**.
 | Teil                                         | Funktion                                                                                             |
 | -------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | <Marker n={1}>Typ</Marker>                   | Name des Typs und der Typ, den er verfeinert, über seinen Nachbarn im Graphen                        |
-| <Marker n={2}>Tabs</Marker>                  | Wechsel zwischen **Eigenschaften** und **Beziehungen**; `Annotation` hat zusätzlich **Annotationen** |
-| <Marker n={3}>Geerbte Eigenschaften</Marker> | Eigenschaften aus RAMEN und tieferen Ebenen; sie lassen sich hier nicht ändern                       |
+| <Marker n={2}>Tabs</Marker>                  | Wechsel zwischen **Eigenschaften** und **Beziehungen**. `Annotation` hat zusätzlich **Annotationen** |
+| <Marker n={3}>Geerbte Eigenschaften</Marker> | Eigenschaften aus RAMEN und tieferen Ebenen, die sich hier nicht ändern lassen                       |
 | <Marker n={4}>Dein Projekt</Marker>          | Die Eigenschaften, die du hinzufügst, in einem Abschnitt mit dem Namen deines Projekts               |
 | <Marker n={5}>Neue Eigenschaft</Marker>      | Die Zeile, in der du die nächste Eigenschaft hinzufügst                                              |
 | <Marker n={6}>Vorschläge</Marker>            | Häufige Ergänzungen, die zum Basistyp passen                                                         |
@@ -64,7 +64,7 @@ Jede Eigenschaftszeile hat von links nach rechts diese Bedienelemente:
 
 Wähle das Regler-Symbol in der Zeile `date`.
 
-- **Wert erforderlich** macht die Eigenschaft verpflichtend. Schalte es ein: Jeder Brief braucht ein Datum. Pflichteigenschaften zeigen ein rotes Sternchen. In der Modelldatei setzt das die untere [Grenze (bound)](/specification/reference-model#properties-and-constraints) der Eigenschaft auf `1`.
+- **Wert erforderlich** macht die Eigenschaft verpflichtend. Schalte es ein, damit jeder Brief ein Datum braucht. Pflichteigenschaften zeigen ein rotes Sternchen. In der Modelldatei setzt das die untere [Grenze (bound)](/specification/reference-model#properties-and-constraints) der Eigenschaft auf `1`.
 - **Automatisch vergeben** markiert einen Wert, den Tools erzeugen oder berechnen, etwa `uuid` oder einen Erstellungszeitpunkt. Personen, die Daten erfassen, sehen den Wert, können ihn aber nicht bearbeiten.
 - **Als Kennung verwenden** markiert die Eigenschaft, die einen Datensatz identifiziert. Die Spezifikation nennt sie [Key](/specification/reference-model#properties-and-constraints). Bei RAMEN übernimmt das bereits `uuid`, deshalb ist der Schalter nicht verfügbar.
 - **Beschreibung** erklärt die Eigenschaft den Personen, die Daten erfassen. Schreib eine für jede Eigenschaft, deren Bedeutung nicht offensichtlich ist.
@@ -75,7 +75,7 @@ Wenn **Mehrere Werte erlauben** an ist, regelt ein dritter Tab, **Listeneinstell
 
 <Screenshot
   src="/images/tools/nori/de/nori-property-rules.jpg"
-  alt="Der Tab Validierung für summary. Maximale Textlänge ist 500; minimale Länge, Textmuster und erlaubte Werte sind leer."
+  alt="Der Tab Validierung für summary. Maximale Textlänge ist 500. Minimale Länge, Textmuster und erlaubte Werte sind leer."
   width={600}
 />
 
@@ -103,7 +103,7 @@ Wenn mehrere Eigenschaften dieselbe Regel brauchen, lege sie einmal als [Datenty
   alt="Die Leiste Vorschläge mit Provenienz hinzufügen, Text hinzufügen und Bild hinzufügen."
 />
 
-Unter dem Editor bietet **Vorschläge** <Marker n={6} /> häufige Ergänzungen, die zum Basistyp passen. Öffne `Text` und wähle **Text hinzufügen**: Nori ergänzt eine Eigenschaft `text` für die Transkription. Füge eine Eigenschaft `language` von Hand hinzu. Andere Vorschläge ergänzen Provenienz (wer einen Datensatz wann angelegt hat), eine Bild-URL, eine Sprache oder einen Medientyp. Warum Provenienz wichtig ist, erklärt [Provenienz](/concepts/related-standards#provenance).
+Unter dem Editor bietet **Vorschläge** <Marker n={6} /> häufige Ergänzungen, die zum Basistyp passen. Öffne `Text` und wähle **Text hinzufügen**. Nori ergänzt dann eine Eigenschaft `text` für die Transkription. Füge eine Eigenschaft `language` von Hand hinzu. Andere Vorschläge ergänzen Provenienz (wer einen Datensatz wann angelegt hat), eine Bild-URL, eine Sprache oder einen Medientyp. Warum Provenienz wichtig ist, erklärt [Provenienz](/concepts/related-standards#provenance).
 
 <Screenshot
   src="/images/tools/nori/de/nori-letter-properties.jpg"

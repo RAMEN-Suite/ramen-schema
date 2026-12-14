@@ -31,7 +31,7 @@ Collections can also have annotations. A project might attach commentary to a le
 
 :::note[Ordering]
 
-`PART_OF` records membership, not sequence. A project that needs an order, such as the witnesses of a letter or the sections of a reading path, records it in an annotation on the collection. The order then belongs to that collection; the same object can have a different position elsewhere. The [reference model](/specification/reference-model#ordering-members) describes the options.
+`PART_OF` records membership, not sequence. A project that needs an order, such as the witnesses of a letter or the sections of a reading path, records it in an annotation on the collection. The order then belongs to that collection, so the same object can have a different position elsewhere. The [reference model](/specification/reference-model#ordering-members) describes the options.
 
 :::
 
@@ -41,7 +41,7 @@ These examples show possible project models. They describe **types and permitted
 
 ### Correspondence
 
-A correspondence model can connect `Text`, `Witness`, `Letter`, and `Corpus` through `PART_OF`. The transcription belongs to a witness; the witness belongs to a letter; the letter belongs to a corpus.
+A correspondence model can connect `Text`, `Witness`, `Letter`, and `Corpus` through `PART_OF`. The transcription belongs to a witness, the witness to a letter, and the letter to a corpus.
 
 One corpus can also belong to another. A project could group the correspondence between two people within its larger corpus of letters.
 
@@ -50,7 +50,7 @@ One corpus can also belong to another. A project could group the correspondence 
   number="2"
   src="/images/concepts/example-correspondence.svg"
   alt="Text is part of a Witness, the Witness is part of a Letter, and the Letter is part of a Corpus. A loop permits one Corpus to be part of another."
-  caption="A correspondence model. The Corpus loop permits nested corpora; it does not mean a recorded corpus contains itself."
+  caption="A correspondence model. The Corpus loop permits nested corpora. It does not mean that a corpus contains itself."
   width={700}
 />
 

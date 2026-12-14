@@ -16,7 +16,7 @@ Select `Letter` in the graph and choose **Edit node** in **Details**.
 
 <Screenshot
   src="/images/tools/nori/nori-node-editor.jpg"
-  alt="The node editor for Letter, with numbered markers: 1 the type Letter, which refines Collection, above its place in the graph; 2 the tabs Properties and Relationships; 3 Inherited properties uuid and label; 4 the section From Brons Correspondence with date and summary; 5 the empty row New property; 6 Property suggestions."
+  alt="The node editor for Letter, with numbered markers. 1 the type Letter, which refines Collection, above its place in the graph. 2 the tabs Properties and Relationships. 3 Inherited properties uuid and label. 4 the section From Brons Correspondence with date and summary. 5 the empty row New property. 6 Property suggestions."
   markers={[
     { x: 8.47, y: 5.29 },
     { x: 60.33, y: 3.97 },
@@ -30,8 +30,8 @@ Select `Letter` in the graph and choose **Edit node** in **Details**.
 | Part                                        | What it does                                                                           |
 | ------------------------------------------- | -------------------------------------------------------------------------------------- |
 | <Marker n={1}>Type</Marker>                 | Name of the type and the type it refines, above its neighbours in the graph            |
-| <Marker n={2}>Tabs</Marker>                 | Switch between **Properties** and **Relationships**; `Annotation` adds **Annotations** |
-| <Marker n={3}>Inherited properties</Marker> | Properties from RAMEN and lower levels; they cannot be changed here                    |
+| <Marker n={2}>Tabs</Marker>                 | Switch between **Properties** and **Relationships**. `Annotation` adds **Annotations** |
+| <Marker n={3}>Inherited properties</Marker> | Properties from RAMEN and lower levels, which cannot be changed here                   |
 | <Marker n={4}>Your project</Marker>         | The properties you add, in a section named after your project                          |
 | <Marker n={5}>New property</Marker>         | The row where you add the next property                                                |
 | <Marker n={6}>Property suggestions</Marker> | Common additions that fit the base type                                                |
@@ -64,7 +64,7 @@ Each property row has these controls, from left to right:
 
 Select the sliders icon in the `date` row.
 
-- **Require a value** makes the property mandatory. Switch it on: every letter needs a date. Required properties show a red asterisk. In the model file, this sets the property's lower [bound](/specification/reference-model#properties-and-constraints) to `1`.
+- **Require a value** makes the property mandatory. Switch it on so that every letter needs a date. Required properties show a red asterisk. In the model file, this sets the property's lower [bound](/specification/reference-model#properties-and-constraints) to `1`.
 - **Assigned automatically** marks a value that tools generate or compute, such as `uuid` or a creation time. People recording data see the value but cannot edit it.
 - **Use as ID** marks the property that identifies a record. The specification calls it a [key](/specification/reference-model#properties-and-constraints). RAMEN's `uuid` already does this, so the switch is unavailable.
 - **Description** explains the property to the people who record data. Write one for every property whose meaning is not obvious.
@@ -75,7 +75,7 @@ When **Allow multiple values** is on, a third tab, **List settings**, controls t
 
 <Screenshot
   src="/images/tools/nori/nori-property-rules.jpg"
-  alt="The Validation tab for summary. Maximum text length is 500; minimum length, text pattern, and allowed values are empty."
+  alt="The Validation tab for summary. Maximum text length is 500. Minimum length, text pattern, and allowed values are empty."
   width={600}
 />
 
@@ -103,7 +103,7 @@ If several properties need the same rule, define it once as a [data type](/tools
   alt="The Property suggestions bar with Add provenance, Add text, and Add image."
 />
 
-Below the editor, **Property suggestions** <Marker n={6} /> offers common additions that fit the base type. Open `Text` and choose **Add text**: Nori adds a `text` property for the transcription. Add a `language` property by hand. Other suggestions add provenance (who created a record and when), an image URL, a language, or a media type. See [Provenance](/concepts/related-standards#provenance) for why provenance matters.
+Below the editor, **Property suggestions** <Marker n={6} /> offers common additions that fit the base type. Open `Text` and choose **Add text**. Nori adds a `text` property for the transcription. Add a `language` property by hand. Other suggestions add provenance (who created a record and when), an image URL, a language, or a media type. See [Provenance](/concepts/related-standards#provenance) for why provenance matters.
 
 <Screenshot
   src="/images/tools/nori/nori-letter-properties.jpg"

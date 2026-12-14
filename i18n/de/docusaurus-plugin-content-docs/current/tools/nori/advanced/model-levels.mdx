@@ -8,7 +8,7 @@ import Screenshot from '@site/src/components/Screenshot';
 
 # Auf einem gemeinsamen Modell aufbauen
 
-Eine Modellebene enthält die Festlegungen eines Modells. RAMEN ist Ebene `0`, dein Projekt Ebene `1`. Eine neue Ebene baut auf allen Ebenen darunter auf: Sie kann deren Typen verfeinern und eigene hinzufügen, aber sie nicht ändern.
+Eine Modellebene enthält die Festlegungen eines Modells. RAMEN ist Ebene `0`, dein Projekt Ebene `1`. Eine neue Ebene baut auf allen Ebenen darunter auf. Sie kann deren Typen verfeinern und eigene hinzufügen, aber sie nicht ändern.
 
 Ebenen lohnen sich, wenn mehrere Projekte einen gemeinsamen Kern haben. Eine Forschungsgruppe kann etwa ein Korrespondenzmodell auf Ebene `1` pflegen, und jedes Projekt ergänzt auf Ebene `2`, was nur es selbst braucht. Änderungen an der gemeinsamen Ebene erreichen dann alle Projekte, und die Daten bleiben vergleichbar. Die Regeln beschreibt [Modellebenen](/specification/reference-model#model-levels).
 
@@ -23,7 +23,7 @@ Ebenen lohnen sich, wenn mehrere Projekte einen gemeinsamen Kern haben. Eine For
 1. Wähle unter **Modellebenen** die Aktion **Ebene anlegen**.
 2. Gib einen **Ebenennamen** ein, etwa `Familienbriefe Brons`, und eine Beschreibung.
 3. Behalte die **Modellversion** `1.0.0` bei oder gib eine eigene Versionsnummer ein.
-4. Gib eine **Modell-URI** ein: eine stabile Kennung für das Modell, etwa eine URL, die dein Projekt verwaltet. Andere Modelle verweisen darauf, wenn sie auf deinem aufbauen.
+4. Gib eine **Modell-URI** ein, also eine stabile Kennung für das Modell, etwa eine URL, die dein Projekt verwaltet. Andere Modelle verweisen darauf, wenn sie auf deinem aufbauen.
 5. Wähle **Ebene anlegen**. Die neue Ebene wird zur aktuellen.
 
 Über das Stift-Symbol neben einer Ebene änderst du diese Angaben später. Wähle eine Ebene in der Liste aus, um an ihr zu arbeiten.
@@ -40,7 +40,7 @@ Auf der neuen Ebene gruppiert **Verfeinerungen** deine Typen nach den Typen der 
 1. Wähle unter **Basisknoten** das Verfeinern-Symbol neben `Letter`.
 2. Nenne den neuen Typ `FamilyLetter`.
 
-**Details** zeigt, woher jede geerbte Eigenschaft stammt: `uuid` und `label` aus RAMEN, `date` bis `kind` aus der Korrespondenzebene. Ergänze Eigenschaften, Beziehungen und Annotationstypen, die nur Familienbriefe brauchen, etwa ein `familyRole` an einem neuen Annotationstyp.
+**Details** zeigt, woher jede geerbte Eigenschaft stammt. `uuid` und `label` kommen aus RAMEN, `date` bis `kind` aus der Korrespondenzebene. Ergänze Eigenschaften, Beziehungen und Annotationstypen, die nur Familienbriefe brauchen, etwa ein `familyRole` an einem neuen Annotationstyp.
 
 ## Ebenen getrennt halten \{#keep-levels-apart}
 

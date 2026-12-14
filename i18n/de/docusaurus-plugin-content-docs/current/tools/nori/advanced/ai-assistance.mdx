@@ -34,15 +34,15 @@ sie verweisen. Typnamen bitte auf Englisch. Liste offene Fragen auf,
 statt zu raten.
 ```
 
-Behandle die Antwort als Entwurf. Prüfe jeden Typ an echten Quellen und baue die Teile, die du behältst, mit dem [Guide](/tools/nori) auf. Die offenen Fragen sind oft der nützlichste Teil: Sie zeigen, wo dein Projekt entscheiden muss.
+Behandle die Antwort als Entwurf. Prüfe jeden Typ an echten Quellen und baue die Teile, die du behältst, mit dem [Guide](/tools/nori) auf. Die offenen Fragen sind oft der nützlichste Teil, weil sie zeigen, wo dein Projekt entscheiden muss.
 
 ## Den Assistenten Regeln schreiben lassen \{#let-the-assistant-write-rules}
 
 Kleine, klar umrissene Aufgaben funktionieren am besten:
 
-- **Muster:** „Schreib einen regulären Ausdruck, der den ganzen Wert prüft und Signaturen wie `BR-0042` und `BR-1310` akzeptiert, aber nicht `BR-42`.“ Teste das Muster mit einigen gültigen und ungültigen Werten, bevor du es unter **Validierung** einträgst.
-- **Erlaubte Werte:** „Liste die Formen, in denen Briefe im 19. Jahrhundert verschickt wurden, als kurze kleingeschriebene englische Werte mit deutschen Namen.“ Trage das Ergebnis in einen [Datentyp](/tools/nori/data-types) ein.
-- **Beschreibungen:** „Schreib für diese Eigenschaften Beschreibungen in je einem Satz, denen eine studentische Hilfskraft folgen kann.“ Klare Beschreibungen helfen allen, die Daten erfassen.
+- Lass dir ein Muster schreiben, etwa mit „Schreib einen regulären Ausdruck, der den ganzen Wert prüft und Signaturen wie `BR-0042` und `BR-1310` akzeptiert, aber nicht `BR-42`.“ Teste das Muster mit einigen gültigen und ungültigen Werten, bevor du es unter **Validierung** einträgst.
+- Lass dir erlaubte Werte vorschlagen, etwa mit „Liste die Formen, in denen Briefe im 19. Jahrhundert verschickt wurden, als kurze kleingeschriebene englische Werte mit deutschen Namen.“ Trage das Ergebnis in einen [Datentyp](/tools/nori/data-types) ein.
+- Lass dir Beschreibungen formulieren, etwa mit „Schreib für diese Eigenschaften Beschreibungen in je einem Satz, denen eine studentische Hilfskraft folgen kann.“ Klare Beschreibungen helfen allen, die Daten erfassen.
 
 ## Ein exportiertes Modell erweitern \{#extend-an-exported-model}
 
@@ -72,7 +72,7 @@ Für größere Änderungen gibst du dem Assistenten die exportierte Datei und l�
   alt="Die Modellprüfung eines importierten Modells meldet einen doppelten Eigenschaftsnamen und eine ungültige Wertregel, mit einer Erklärung des ausgewählten Problems und wie es sich beheben lässt."
 />
 
-Bearbeitete Dateien enthalten oft kleine Fehler, etwa einen doppelt vergebenen Eigenschaftsnamen oder ein Muster, das sich nicht auswerten lässt. Nori listet sie mit einer Erklärung und einem Lösungsweg auf, wie unter [Gemeldete Probleme beheben](/tools/nori/check-and-export#fix-reported-issues) beschrieben. Lässt sich die Datei gar nicht öffnen, nennt Nori den Grund; gib diese Meldung an den Assistenten zurück. Regeln, die Nori nicht bearbeiten kann, werden beim Import entfernt, und Nori sagt dir, welche.
+Bearbeitete Dateien enthalten oft kleine Fehler, etwa einen doppelt vergebenen Eigenschaftsnamen oder ein Muster, das sich nicht auswerten lässt. Nori listet sie mit einer Erklärung und einem Lösungsweg auf, wie unter [Gemeldete Probleme beheben](/tools/nori/check-and-export#fix-reported-issues) beschrieben. Lässt sich die Datei gar nicht öffnen, nennt Nori den Grund. Gib diese Meldung an den Assistenten zurück. Regeln, die Nori nicht bearbeiten kann, werden beim Import entfernt, und Nori sagt dir, welche.
 
 Die [JSON-Schemas](/specification/json-schemas) und das [durchgehende Beispiel](/specification/example) beschreiben das Format. Gib sie dem Assistenten, wenn er RAMEN nicht kennt.
 
@@ -92,6 +92,6 @@ Wenn später auch eine KI Transkriptionen oder Identifizierungen vorschlagen sol
 
 :::caution
 
-Wenn du Dateien an einen KI-Dienst schickst, gibst du ihren Inhalt an diesen Dienst weiter. Lade keine unveröffentlichten Transkriptionen, personenbezogenen Daten oder anderes Material hoch, das dein Projekt nicht teilen darf, und halte dich an die Regeln deiner Einrichtung für KI-Tools. Die Prüfung stellt sicher, dass ein Modell formal korrekt ist; ob es zu deiner Forschung passt, prüft sie nicht.
+Wenn du Dateien an einen KI-Dienst schickst, gibst du ihren Inhalt an diesen Dienst weiter. Lade keine unveröffentlichten Transkriptionen, personenbezogenen Daten oder anderes Material hoch, das dein Projekt nicht teilen darf, und halte dich an die Regeln deiner Einrichtung für KI-Tools. Die Prüfung stellt sicher, dass ein Modell formal korrekt ist, aber nicht, ob es zu deiner Forschung passt.
 
 :::

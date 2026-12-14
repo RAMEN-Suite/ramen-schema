@@ -8,7 +8,7 @@ import CodeBlock from '@theme/CodeBlock';
 
 # JSON-Schemas
 
-Ein JSON-Schema beschreibt, wie ein JSON-Dokument aufgebaut sein muss: welche Felder Pflicht sind und welche Art von Werten sie haben. Welches Schema du brauchst, hängt davon ab, was in deinem Dokument steht. Ob erfasste Werte und Verbindungen zu deinem Projektmodell passen, prüft erst die [Validierung gegen das Modell](/specification/validation).
+Ein JSON-Schema beschreibt, wie ein JSON-Dokument aufgebaut sein muss, also welche Felder Pflicht sind und welche Art von Werten sie haben. Welches Schema du brauchst, hängt davon ab, was in deinem Dokument steht. Ob erfasste Werte und Verbindungen zu deinem Projektmodell passen, prüft erst die [Validierung gegen das Modell](/specification/validation).
 
 ## Welches Schema? \{#choose-a-schema}
 
@@ -21,7 +21,7 @@ Ein JSON-Schema beschreibt, wie ein JSON-Dokument aufgebaut sein muss: welche Fe
 | ein einzelnes Modell im zugrunde liegenden RAMEN Model Format (RMF)      | `model.schema.json`             |
 | ein RMF-Modell mit allen Modellen, auf denen es aufbaut                  | `model-file.schema.json`        |
 
-Meist reichen drei davon: das Projektschema, solange du an einem Modell arbeitest, das Schema für RAMEN-Dateien, wenn du es weitergibst, und das Instanzschema für erfasste Daten. Das Annotationsschema beschreibt Annotationsformen, nicht einzelne Annotationen in den Daten.
+Meist reichen drei davon. Solange du an einem Modell arbeitest, nutzt du das Projektschema, zum Weitergeben das Schema für RAMEN-Dateien und für erfasste Daten das Instanzschema. Das Annotationsschema beschreibt Annotationsformen, nicht einzelne Annotationen in den Daten.
 
 ### Ein einzelnes Modell oder eine Austauschdatei? \{#a-single-model-or-an-exchange-file}
 

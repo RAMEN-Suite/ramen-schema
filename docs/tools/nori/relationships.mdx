@@ -8,7 +8,7 @@ import Screenshot from '@site/src/components/Screenshot';
 
 # Connect node types
 
-A relationship in the model allows records of two types to be connected. RAMEN decides which relationships exist between its base types; your model chooses which of them your types use and how often.
+A relationship in the model allows records of two types to be connected. RAMEN decides which relationships exist between its base types, and your model chooses which of them your types use and how often.
 
 | Relationship     | From                  | To         | Means                                  |
 | ---------------- | --------------------- | ---------- | -------------------------------------- |
@@ -50,7 +50,7 @@ Choose **Reset layout** (<kbd>⇧ R</kbd>) to arrange the graph and **Fit to scr
   alt="The Relationships tab of Letter. For Text PART_OF Letter, the bounds menu next to Letter offers Any number, Optional, Required, and At least one, as well as Min and Max fields."
 />
 
-1. Open `Letter` in the node editor and switch to **Relationships**. Each row reads from left to right: source type, its bounds, relationship, bounds, target type.
+1. Open `Letter` in the node editor and switch to **Relationships**. Each row reads from left to right as source type, its bounds, relationship, bounds, and target type.
 2. In the row `Text – PART_OF – Letter`, select the bounds next to `Letter`.
 3. Choose **Required**. Every text now belongs to exactly one letter.
 

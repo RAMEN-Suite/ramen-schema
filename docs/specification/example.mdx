@@ -21,12 +21,12 @@ This page follows one small project from model to validated data. The project co
   number="1"
   src="/images/specification/model-and-data.svg"
   alt="The project model declares Letter, Text and Person and uses Annotation with the annotation type person. Text is PART_OF exactly one Letter, Text HAS_ANNOTATION Annotation, and each annotation of type person REFERS_TO exactly one Person. Below, four records point to these types through typeId and use the same relationships."
-  caption="The project model declares what may exist; the recorded data contains what does exist. Each record names its type through typeId."
+  caption="The project model declares what may exist, and the recorded data contains what does exist. Each record names its type through typeId."
   width={800}
   minWidth={600}
 />
 
-Both files are available for download: the <a href="/downloads/letters-project.json">project model</a> and the <a href="/downloads/letters-instances.json">recorded data</a>. They validate without errors.
+You can download both files, the <a href="/downloads/letters-project.json">project model</a> and the <a href="/downloads/letters-instances.json">recorded data</a>. They validate without errors.
 
 ## The project model
 
@@ -44,11 +44,11 @@ A project model is one JSON document. It names the model, imports the RAMEN refe
   })}
 </CodeBlock>
 
-`$schema` selects the [project schema](/specification/json-schemas). `id` identifies the model; every element inside it has its own `id` as well. These IDs need at least 16 characters from `A–Z`, `a–z`, `0–9`, `-`, and `_`. Tools usually generate them; this example uses readable IDs.
+`$schema` selects the [project schema](/specification/json-schemas). `id` identifies the model, and every element inside it has its own `id` as well. These IDs need at least 16 characters from `A–Z`, `a–z`, `0–9`, `-`, and `_`. Tools usually generate them, but this example uses readable IDs.
 
 ### Referring to RAMEN types
 
-A project refers to an element of an imported model with a **qualified ID**: the model ID, a colon, and the element ID. The RAMEN reference model `{reference.id}` provides these base types:
+A project refers to an element of an imported model with a **qualified ID**, made of the model ID, a colon, and the element ID. The RAMEN reference model `{reference.id}` provides these base types:
 
 <table>
   <thead>
@@ -73,22 +73,22 @@ A project refers to an element of an imported model with a **qualified ID**: the
 
 ### Node types
 
-`Letter` refines `Collection`: its `superTypes` entry points to the RAMEN collection type. It inherits `uuid` and `label` and adds an optional `date`. The `date` property uses RAMEN's `Date` data type, so its values must be calendar dates such as `1898-12-19`.
+`Letter` refines `Collection`, so its `superTypes` entry points to the RAMEN collection type. It inherits `uuid` and `label` and adds an optional `date`. The `date` property uses RAMEN's `Date` data type, so its values must be calendar dates such as `1898-12-19`.
 
 <CodeBlock language="json" title="Letter">
   {json(named(project.classifiers, 'Letter'))}
 </CodeBlock>
 
-`bounds` gives the number of values: `0` to `1` makes `date` optional and single-valued. The flags describe further rules:
+`bounds` gives the number of values. `0` to `1` makes `date` optional and single-valued. The flags describe further rules:
 
 | Flag         | Meaning when `true`                                                                                                    |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------- |
 | `isKey`      | The value identifies the record. It must be present once and unique among the records of the type and its refinements. |
-| `isReadOnly` | Tools assign the value, for example by generating or computing it; people do not enter it.                             |
+| `isReadOnly` | Tools generate or compute the value. People do not enter it.                                                           |
 | `isUnique`   | A property with several values must not repeat a value within one record.                                              |
 | `isOrdered`  | For a property with several values, their order carries meaning.                                                       |
 
-`Text` refines `Content` and requires one `text` value. `Person` refines `Entity` and adds nothing; it inherits `uuid` and `label`. The project uses `Annotation` directly and does not declare a type for it.
+`Text` refines `Content` and requires one `text` value. `Person` refines `Entity` and only inherits `uuid` and `label`. The project uses `Annotation` directly and does not declare a type for it.
 
 ### Relationships
 
@@ -100,8 +100,8 @@ Each relationship refines one of the RAMEN relationships and names a source type
 
 Each end carries its own bounds. Read them as “how many at this end for one record at the other end”:
 
-- `to.bounds` is `1..1`: one text belongs to exactly one letter.
-- `from.bounds` is `0..*`: one letter can have any number of texts. An upper bound of `-1` means no maximum.
+- `to.bounds` is `1..1`, so one text belongs to exactly one letter.
+- `from.bounds` is `0..*`, so one letter can have any number of texts. An upper bound of `-1` means no maximum.
 
 The other two relationships allow texts to have annotations and annotations to refer to persons. Both keep the default bounds `0..*`.
 
@@ -117,16 +117,16 @@ A `person` annotation must be attached to exactly one text (`incoming`) and refe
 
 ## The recorded data
 
-Recorded data is a separate JSON document with two lists: `nodes` and `relations`. It follows the [instance schema](/specification/json-schemas#choose-a-schema).
+Recorded data is a separate JSON document with the two lists `nodes` and `relations`. It follows the [instance schema](/specification/json-schemas#choose-a-schema).
 
 <CodeBlock language="json" title="letters-instances.json">
   {json(instances)}
 </CodeBlock>
 
-- A node's `id` identifies the record in this graph. `typeId` names its modelled type; the annotation uses the qualified ID of the RAMEN `Annotation` type because the project uses it directly.
-- `properties` holds the values. The letter needs a `label` because `Collection` requires one; the `uuid` is required on every record.
+- A node's `id` identifies the record in this graph. `typeId` names its modelled type. The annotation uses the qualified ID of the RAMEN `Annotation` type because the project uses it directly.
+- `properties` holds the values. The letter needs a `label` because `Collection` requires one. Every record needs a `uuid`.
 - The annotation's `type` selects the `person` shape. Its `selector` marks positions `0` to `5`, the word “Gaius” in “Gaius wrote.”.
-- A relation's `typeId` names the declared relationship; `fromId` and `toId` name the connected records.
+- A relation's `typeId` names the declared relationship, and `fromId` and `toId` name the connected records.
 
 ## What validation reports
 

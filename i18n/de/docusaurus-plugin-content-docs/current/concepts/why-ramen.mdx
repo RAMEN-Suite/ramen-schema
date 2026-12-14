@@ -1,6 +1,6 @@
 ---
 title: Warum RAMEN?
-description: Warum wissenschaftliche Projekte ein gemeinsames Modell brauchen und wie RAMEN trotzdem Raum für eigene Entscheidungen lässt.
+description: Warum wissenschaftliche Projekte ein gemeinsames Modell brauchen und wie RAMEN dennoch Raum für eigene Entscheidungen lässt.
 slug: /concepts/why-ramen
 ---
 
@@ -8,13 +8,13 @@ import Figure from '@site/src/components/Figure';
 
 # Warum RAMEN?
 
-Wissenschaftliche Projekte wie digitale Editionen arbeiten mit ganz unterschiedlichen Quellen und Forschungsfragen. Ihre Datenmodelle müssen das abbilden. Ist ein Tool aber genau auf das Modell eines Projekts zugeschnitten, muss es für das nächste Projekt oft stark umgebaut werden.
+Wissenschaftliche Projekte wie digitale Editionen arbeiten mit sehr unterschiedlichen Quellen und Fragestellungen, und ihre Datenmodelle müssen das abbilden. Ist ein Tool jedoch auf das Modell eines einzelnen Projekts zugeschnitten, muss es für jedes weitere Projekt aufwendig angepasst werden.
 
-RAMEN gibt Projekten deshalb ein gemeinsames Referenzmodell, das sie für ihr Material verfeinern. Es unterscheidet Inhalte, Sammlungen, Annotationen und Entitäten. Innerhalb dieses Rahmens legen Projekte ihre eigenen Typen, Eigenschaften und Verbindungen fest.
+RAMEN bietet deshalb ein gemeinsames Referenzmodell, das Projekte für ihr Material verfeinern. Es unterscheidet Inhalte, Sammlungen, Annotationen und Entitäten. Innerhalb dieses Rahmens legen Projekte ihre eigenen Typen, Eigenschaften und Verbindungen fest.
 
 ## Tools in mehreren Projekten nutzen \{#reusing-tools-across-projects}
 
-Ein Brief und ein Regest enthalten unterschiedliches Material, sind aber beide Sammlungen. Tools können auf diese gemeinsame Grundlage bauen und aus dem Projektmodell lesen, welche Typen und Verbindungen es gibt.
+Ein Brief und ein Regest enthalten unterschiedliches Material, lassen sich aber beide als Sammlung modellieren. Tools können auf dieser gemeinsamen Grundlage aufbauen und dem Projektmodell entnehmen, welche Typen und Verbindungen es vorsieht.
 
 <Figure
   id="fig:shared-core"
@@ -26,24 +26,24 @@ Ein Brief und ein Regest enthalten unterschiedliches Material, sind aber beide S
   minWidth={600}
 />
 
-Das erleichtert die Wiederverwendung, macht aber nicht automatisch jedes Tool mit jedem Projekt kompatibel. Ein Annotationseditor muss zum Beispiel trotzdem wissen, in welcher Eigenschaft der Text steht und welche Selektoren er unterstützt. Siehe [Das Modell für ein Projekt verfeinern](/concepts#project-specific-refinement).
+Das erleichtert die Wiederverwendung, macht aber nicht jedes Tool automatisch mit jedem Projekt kompatibel. Ein Annotationseditor muss etwa weiterhin wissen, in welcher Eigenschaft der Text steht und welche Selektoren er unterstützt. Mehr dazu unter [Das Modell für ein Projekt verfeinern](/concepts#project-specific-refinement).
 
 ## Aussagen als Annotationen \{#recording-statements-as-annotations}
 
-Ob eine Person richtig identifiziert ist, kann von einer Quelle abhängen, unsicher oder umstritten sein. RAMEN hält solche Aussagen deshalb als eigene Annotationsknoten fest. Projekte können ihnen Eigenschaften für Belege oder Sicherheit geben, und Forschende können weitere Annotationen daran hängen. Ein Kommentar kann eine Identifizierung also infrage stellen, ohne dass die ursprüngliche Aussage verloren geht.
+Ob eine Person richtig identifiziert ist, kann von einer Quelle abhängen, unsicher oder umstritten sein. RAMEN hält solche Aussagen deshalb als eigene Annotationsknoten fest. Projekte können ihnen Eigenschaften für Belege oder den Grad der Sicherheit geben, und Forschende können weitere Annotationen daran anhängen. So lässt sich eine Identifizierung in einem Kommentar infrage stellen, ohne dass die ursprüngliche Aussage verloren geht.
 
-Annotationen stehen getrennt neben den Inhalten, die sie beschreiben. Mehrere Annotationen können sich auf dieselbe oder auf überlappende Textstellen beziehen. So lassen sich verschiedene Deutungen festhalten, ohne den Quellentext anzufassen. Siehe [Wissen modellieren](/concepts/knowledge#commenting-on-statements).
+Annotationen stehen getrennt neben den Inhalten, die sie beschreiben, und mehrere von ihnen können sich auf dieselbe oder auf überlappende Textstellen beziehen. Unterschiedliche Deutungen lassen sich so festhalten, ohne den Quellentext zu verändern. Siehe [Wissen modellieren](/concepts/knowledge#commenting-on-statements).
 
 ## Was RAMEN abdeckt \{#scope}
 
-RAMEN beschreibt, wie editorische Objekte zusammenhängen. Was die einzelnen Typen bedeuten, legt jedes Projekt selbst fest und kann sie dabei auf bestehende Vokabulare oder Ontologien beziehen. TEI-Dokumente und Bilder aus IIIF können bleiben, wie sie sind. Mehr dazu unter [Verwandte Standards](/concepts/related-standards).
+RAMEN beschreibt, wie editorische Objekte zusammenhängen. Was die einzelnen Typen bedeuten, legt jedes Projekt selbst fest und kann sie dabei auf bestehende Vokabulare oder Ontologien beziehen. TEI-Dokumente und Bilder aus IIIF können unverändert bestehen bleiben. Die Seite [Verwandte Standards](/concepts/related-standards) erläutert diese Bezüge.
 
-RAMEN legt Modelle und Austauschformate fest. Speicherung, Oberflächen und Arbeitsabläufe sind Sache der Tools. [RAMEN Core](/specification/validation) prüft Daten gegen das Modell.
+RAMEN legt Modelle und Austauschformate fest. Speicherung, Benutzeroberflächen und Arbeitsabläufe sind Sache der Tools, und [RAMEN Core](/specification/validation) prüft die Daten gegen das Modell.
 
 ## Edieren mit KI \{#ai-assisted-editing}
 
-KI-Tools können Transkriptionen, Namensannotationen oder Identifizierungen vorschlagen. In RAMEN werden solche Vorschläge wie alle anderen Datensätze gespeichert und müssen zum Projektmodell passen. Genau das prüft die Validierung. Ob eine Lesung oder Identifizierung stimmt, kann sie nicht beurteilen.
+KI-Tools können Transkriptionen, Namensannotationen oder Identifizierungen vorschlagen. RAMEN speichert solche Vorschläge wie alle anderen Datensätze, und auch sie müssen zum Projektmodell passen. Genau das prüft die Validierung. Ob eine Lesung oder Identifizierung zutrifft, kann sie dagegen nicht beurteilen.
 
-Weil ein Vorschlag eine Annotation ist, können Forschende ihn prüfen, kommentieren oder verwerfen, und der ursprüngliche Vorschlag bleibt sichtbar. Mit [Provenienz-Eigenschaften](/concepts/related-standards#provenance) kann ein Projekt festhalten, welche Software einen Vorschlag wann gemacht hat. Ob auch Konfidenzwerte gespeichert werden, entscheidet das Projekt.
+Weil ein Vorschlag eine Annotation ist, können Forschende ihn prüfen, kommentieren oder verwerfen, während der ursprüngliche Vorschlag sichtbar bleibt. Mit [Provenienz-Eigenschaften](/concepts/related-standards#provenance) kann ein Projekt festhalten, welche Software einen Vorschlag wann gemacht hat. Ob auch Konfidenzwerte gespeichert werden, entscheidet das Projekt.
 
-Eine vorgeschlagene Textstelle muss außerdem zum Text passen, auf den sie zeigt. Tools berechnen ihre Position deshalb für genau die Fassung des Textes, die gerade vorliegt, siehe [Annotierte Inhalte bearbeiten](/concepts/content#editing-annotated-content). Anwendungen können die verknüpften Textstellen dann abrufen und zitieren. Ob sie eine Antwort wirklich belegen, muss trotzdem ein Mensch prüfen.
+Eine vorgeschlagene Textstelle muss außerdem zu dem Text passen, auf den sie verweist. Tools berechnen ihre Position deshalb für genau die vorliegende Fassung des Textes, wie unter [Annotierte Texte bearbeiten](/concepts/content#editing-annotated-content) beschrieben. Anwendungen können die verknüpften Textstellen anschließend abrufen und zitieren. Ob sie eine Antwort tatsächlich belegen, muss aber weiterhin ein Mensch prüfen.

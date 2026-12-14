@@ -8,7 +8,7 @@ import Screenshot from '@site/src/components/Screenshot';
 
 # Annotationstypen festlegen
 
-Annotationstypen bestimmen, was markiert werden kann: eine in einem Text erwähnte Person, ein Absatz oder der Versand eines Briefs. Jeder Annotationstyp hat eigene Eigenschaften und Regeln dafür, was er annotiert und worauf er verweist. Die Spezifikation nennt diese Definition [annotation shape](/specification/reference-model#annotation-shapes-and-selectors). In diesem Kapitel legst du `person` selbst an und übernimmst `place`, `paragraph` und `sent` aus dem Vokabular von Nori.
+Annotationstypen bestimmen, was markiert werden kann, etwa eine in einem Text erwähnte Person, ein Absatz oder der Versand eines Briefs. Jeder Annotationstyp hat eigene Eigenschaften und Regeln dafür, was er annotiert und worauf er verweist. Die Spezifikation nennt diese Definition [annotation shape](/specification/reference-model#annotation-shapes-and-selectors). In diesem Kapitel legst du `person` selbst an und übernimmst `place`, `paragraph` und `sent` aus dem Vokabular von Nori.
 
 ## Einen Annotationstyp anlegen \{#create-an-annotation-type}
 
@@ -41,9 +41,9 @@ Der Annotationstyp ist der Wert, der im `type` jeder Annotation gespeichert wird
   alt="Das Anzahl-Menü des Verweises auf Person mit Beliebig viele, Optional, Pflicht und Mindestens einer."
 />
 
-**Annotiert** beginnt mit genau einem Ziel, **Verweist** mit beliebig vielen. Wähle die Anzahl neben `Person` und dann **Pflicht**: Eine `person`-Annotation ohne Person oder mit zwei Personen besteht die Prüfung jetzt nicht mehr.
+**Annotiert** beginnt mit genau einem Ziel, **Verweist** mit beliebig vielen. Wähle die Anzahl neben `Person` und dann **Pflicht**. Eine `person`-Annotation ohne Person oder mit zwei Personen besteht die Prüfung jetzt nicht mehr.
 
-Die wählbaren Ziele stammen aus den Beziehungen, die du in [Kapitel 5](/tools/nori/relationships) gezogen hast. Fehlt ein Ziel, ziehe zuerst die Beziehung. Über das Stift-Symbol einer Regel fügst du weitere Ziele hinzu: Eine Regel mit `Person` und `Place` akzeptiert beides.
+Die wählbaren Ziele stammen aus den Beziehungen, die du in [Kapitel 5](/tools/nori/relationships) gezogen hast. Fehlt ein Ziel, ziehe zuerst die Beziehung. Über das Stift-Symbol einer Regel fügst du weitere Ziele hinzu. Eine Regel mit `Person` und `Place` akzeptiert beides.
 
 ## Typen aus dem Vokabular übernehmen \{#take-types-from-the-vocabulary}
 
@@ -59,7 +59,7 @@ Das **Annotationsvokabular** unter dem Editor sammelt gängige Annotationstypen 
 3. Öffne **Textaufbau** und füge `paragraph` hinzu.
 4. Schließe den Dialog. Die neuen Typen erscheinen in der Liste.
 
-Typen aus dem Vokabular halten ihre Quelle und passende Begriffe aus anderen Standards fest, etwa `placeName` aus TEI für `place`. Regeln brauchen sie trotzdem: Gib `place` die Regeln **Annotiert** `Text` und **Verweist** `Place` (**Pflicht**) und `paragraph` die Regel **Annotiert** `Text`.
+Typen aus dem Vokabular halten ihre Quelle und passende Begriffe aus anderen Standards fest, etwa `placeName` aus TEI für `place`. Regeln brauchen sie trotzdem. Gib `place` die Regeln **Annotiert** `Text` und **Verweist** `Place` (**Pflicht**) und `paragraph` die Regel **Annotiert** `Text`.
 
 ## Einem Annotationstyp Eigenschaften geben \{#add-properties-to-an-annotation-type}
 
@@ -68,7 +68,7 @@ Typen aus dem Vokabular halten ihre Quelle und passende Begriffe aus anderen Sta
   alt="Der Annotationstyp sent mit den Eigenschaften date, notBefore und notAfter vom Typ Date, der genau einen Letter annotiert."
 />
 
-`sent` bringt die Eigenschaften `date`, `notBefore` und `notAfter` mit, damit du ein genaues oder ein ungefähres Versanddatum erfassen kannst. Gib ihm die Regeln **Annotiert** `Letter` und **Verweist** `Person`: Eine `sent`-Annotation sagt, wer einen Brief wann verschickt hat.
+`sent` bringt die Eigenschaften `date`, `notBefore` und `notAfter` mit, damit du ein genaues oder ein ungefähres Versanddatum erfassen kannst. Gib ihm die Regeln **Annotiert** `Letter` und **Verweist** `Person`. Eine `sent`-Annotation sagt dann, wer einen Brief wann verschickt hat.
 
 Eigenschaften von Annotationen funktionieren wie Eigenschaften von Knoten, einschließlich Einstellungen und Validierungsregeln. Eine Eigenschaft, die alle Annotationstypen teilen, etwa `certainty`, kannst du stattdessen einmal am Knoten `Annotation` unter **Eigenschaften** festlegen.
 

@@ -48,7 +48,7 @@ Model validation checks the model itself. Recorded data is checked later against
 
 The RAMEN file contains your model together with the RAMEN reference model it builds on, so other tools can load it on its own. It follows the [RAMEN file schema](/specification/json-schemas). Export also serves as a backup of the project stored in your browser.
 
-Before saving, Nori compares each level with its last export and lists the changes. Under **Versions** it suggests a new version for each level: a new major version for changes that are not backward compatible, a new minor version for additions, and a new patch version for editorial changes. You can enter a higher version yourself. **Recent exports** keeps your last exports for download or to restore them. See [Versioning project models](/specification/validation#versioning-project-models) for how changes are classified.
+Before saving, Nori compares each level with its last export and lists the changes. Under **Versions** it suggests a new version for each level. Changes that are not backward compatible raise the major version, additions the minor version, and editorial changes the patch version. You can enter a higher version yourself. **Recent exports** keeps your last exports for download or to restore them. See [Versioning project models](/specification/validation#versioning-project-models) for how changes are classified.
 
 ## Change the look of the graph
 
@@ -58,7 +58,7 @@ Before saving, Nori compares each level with its last export and lists the chang
   width={400}
 />
 
-**Node colours** (<kbd>C</kbd>) sets one colour per base type; your refinements share it. Colours apply to the graph and to exported images, for example for a project description.
+**Node colours** (<kbd>C</kbd>) sets one colour per base type, which your refinements share. Colours apply to the graph and to exported images, for example for a project description.
 
 ## Share and continue
 

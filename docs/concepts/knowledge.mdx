@@ -26,7 +26,7 @@ For example, a name annotation can connect a passage to a person. Another annota
 
 A project can refine `Entity` into types such as `Person`, `Place`, `Work`, or `Event`. Each recorded entity has a `label` and a `uuid`, inherited from RAMEN. The project can add properties such as dates, descriptions, or external identifiers.
 
-One person can be linked to many occurrences of a name. The written name stays in the source text; the entity represents the person identified by the project. See the [content annotation example](/concepts/content#linking-content-annotations).
+One person can be linked to many occurrences of a name. The written name stays in the source text, and the entity represents the person identified by the project. See the [content annotation example](/concepts/content#linking-content-annotations).
 
 ## Statements and References
 
@@ -39,11 +39,11 @@ For a relationship between people, a project might refine `Annotation` into `Kin
   number="2"
   src="/images/concepts/example-entity-refers-entity.svg"
   alt="The Person Antje Brons HAS_ANNOTATION a Kinship annotation of type spouseOf, which REFERS_TO the Person Ysaak Brons."
-  caption="A relationship between two people is recorded as an annotation. Kinship refines Annotation; spouseOf selects its shape."
+  caption="A relationship between two people is recorded as an annotation. Kinship refines Annotation, and spouseOf selects its shape."
   width={700}
 />
 
-The statement can carry properties such as a source, date, or certainty level if the project defines them. Refining `Annotation` is optional: a project can also declare a `spouseOf` shape on the shared type.
+The statement can carry properties such as a source, date, or certainty level if the project defines them. Refining `Annotation` is optional, and a project can also declare a `spouseOf` shape on the shared type.
 
 ### Symmetric Relationships
 
@@ -65,12 +65,12 @@ In this example, a project declares a `comment` shape with a `text` property. A 
   minWidth={600}
 />
 
-The reference model allows annotations as targets of `HAS_ANNOTATION`; `REFERS_TO` targets content, collections, and entities. See the [reference model](/specification/reference-model#relationships) for the available connections.
+`HAS_ANNOTATION` can lead to an annotation, while `REFERS_TO` only leads to content, collections, and entities. See the [reference model](/specification/reference-model#relationships) for the available connections.
 
 ## Connecting Authority Data
 
 A project can store an identifier or URI from an authority service such as the GND or Wikidata as an entity property. An annotation can record the proposed match and its evidence when that identification needs to remain a separate statement.
 
-An external identifier provides a reference; retrieving or synchronising external records depends on the tools. For workflows connecting separate databases, see [NAKAR](https://go.thm.de/nakar).
+An external identifier is only a reference. Whether external records are retrieved or synchronised depends on the tools. For workflows connecting separate databases, see [NAKAR](https://go.thm.de/nakar).
 
 The project model defines which statements and properties can be recorded. See the [specification](/specification) for annotation shapes and validation, or [Nori](/tools/nori) to define these rules visually.

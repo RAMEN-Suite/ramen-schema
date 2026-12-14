@@ -8,7 +8,7 @@ import Screenshot from '@site/src/components/Screenshot';
 
 # Define annotation types
 
-Annotation types decide what can be marked: a person mentioned in a text, a paragraph, or the sending of a letter. Each annotation type has its own properties and rules for what it annotates and what it refers to. The specification calls this definition an [annotation shape](/specification/reference-model#annotation-shapes-and-selectors). In this chapter you create `person` yourself and take `place`, `paragraph`, and `sent` from Nori's vocabulary.
+Annotation types decide what can be marked, such as a person mentioned in a text, a paragraph, or the sending of a letter. Each annotation type has its own properties and rules for what it annotates and what it refers to. The specification calls this definition an [annotation shape](/specification/reference-model#annotation-shapes-and-selectors). In this chapter you create `person` yourself and take `place`, `paragraph`, and `sent` from Nori's vocabulary.
 
 ## Create an annotation type
 
@@ -41,9 +41,9 @@ The annotation type is the value stored in each annotation's `type`, so use shor
   alt="The count menu of the Person reference, offering Any number, Optional, Required, and At least one."
 />
 
-**Annotates** starts at exactly one target; **References** starts at any number. Select the count next to `Person` and choose **Required**: a `person` annotation without a person, or with two, now fails validation.
+**Annotates** starts at exactly one target, **References** at any number. Select the count next to `Person` and choose **Required**. A `person` annotation without a person, or with two, now fails validation.
 
-The targets you can choose come from the relationships you drew in [chapter 5](/tools/nori/relationships). If a target is missing, draw the relationship first. The pencil icon in a rule lets you add more targets: a rule with `Person` and `Place` accepts either.
+The targets you can choose come from the relationships you drew in [chapter 5](/tools/nori/relationships). If a target is missing, draw the relationship first. The pencil icon in a rule lets you add more targets. A rule with `Person` and `Place` accepts either.
 
 ## Take types from the vocabulary
 
@@ -59,7 +59,7 @@ The targets you can choose come from the relationships you drew in [chapter 5](/
 3. Open **Text structure** and add `paragraph`.
 4. Close the dialog. The new types appear in the list.
 
-Vocabulary types record their source and matching terms in other standards, such as TEI's `placeName` for `place`. They still need rules: give `place` the rules **Annotates** `Text` and **References** `Place` (**Required**), and `paragraph` the rule **Annotates** `Text`.
+Vocabulary types record their source and matching terms in other standards, such as TEI's `placeName` for `place`. They still need rules. Give `place` the rules **Annotates** `Text` and **References** `Place` (**Required**), and `paragraph` the rule **Annotates** `Text`.
 
 ## Add properties to an annotation type
 
@@ -68,7 +68,7 @@ Vocabulary types record their source and matching terms in other standards, such
   alt="The annotation type sent with the properties date, notBefore, and notAfter of type Date, annotating exactly one Letter."
 />
 
-`sent` came with the properties `date`, `notBefore`, and `notAfter`, so you can record an exact or an approximate date of sending. Give it the rules **Annotates** `Letter` and **References** `Person`: a `sent` annotation says who sent a letter and when.
+`sent` came with the properties `date`, `notBefore`, and `notAfter`, so you can record an exact or an approximate date of sending. Give it the rules **Annotates** `Letter` and **References** `Person`. A `sent` annotation then says who sent a letter and when.
 
 Annotation properties work like node properties, including settings and validation rules. A property that all annotation types share, such as a `certainty`, can be defined once on the `Annotation` node under **Properties** instead.
 

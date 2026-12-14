@@ -20,7 +20,7 @@ RAMEN distinguishes four kinds of editorial objects. In a graph, each object is 
   id="fig:ramen"
   number="1"
   src="/images/concepts/ramen-overview.svg"
-  alt="The complete RAMEN reference model with round Collection, Content, Annotation, and Entity nodes across the three modelling areas. PART_OF organises content and collections; all four types can have annotations; annotations can refer to collections, content, and entities."
+  alt="The complete RAMEN reference model with round Collection, Content, Annotation, and Entity nodes across the three modelling areas. PART_OF organises content and collections. All four types can have annotations, and annotations can refer to collections, content, and entities."
   caption="The four RAMEN base types and their relationships across context, content, and knowledge modelling."
   width={700}
 />
@@ -28,11 +28,11 @@ RAMEN distinguishes four kinds of editorial objects. In a graph, each object is 
 | Node type    | Purpose                                                        | Example                                                          |
 | ------------ | -------------------------------------------------------------- | ---------------------------------------------------------------- |
 | `Collection` | Groups content and other collections.                          | A letter brings together its surviving copies and their content. |
-| `Content`    | Stores or references source material.                          | A transcription stores text; an image references a scan.         |
+| `Content`    | Stores or references source material.                          | A transcription stores text, an image references a scan.         |
 | `Annotation` | Adds a description, interpretation, or reference to an object. | An annotation marks a name in a text and links it to a person.   |
 | `Entity`     | Represents a person, place, or other object of interest.       | The same person can be mentioned in several letters.             |
 
-Read the arrows in <FigRef id="fig:ramen">Figure 1</FigRef> as statements: content is `PART_OF` a collection, content `HAS_ANNOTATION` an annotation, and an annotation `REFERS_TO` an entity.
+The arrows in <FigRef id="fig:ramen">Figure 1</FigRef> show three relationships. Through `PART_OF`, content belongs to a collection. Through `HAS_ANNOTATION`, it has an annotation, and through `REFERS_TO`, an annotation refers to an entity.
 
 **Annotations connect the modelling areas.** They can describe content, collections, entities, or other annotations. A project can mark a passage, record a source for a person's birth date, or comment on an interpretation.
 
@@ -57,7 +57,7 @@ A **project model** defines the types of objects a project records. A correspond
   number="2"
   src="/images/concepts/ramen-refinement.svg"
   alt="A correspondence project model: Witness and Letter refine Collection, Text refines Content, and Person and Place refine Entity. Annotation is used directly. The nodes are connected by the relationships declared for this project."
-  caption="A correspondence project model. Each node shows its project type above its RAMEN base type; Annotation is used directly."
+  caption="A correspondence project model. Each node shows its project type above its RAMEN base type. Annotation is used directly."
   width={700}
   minWidth={600}
 />
@@ -72,7 +72,7 @@ The word _type_ appears in three roles. A **node type** such as `Letter` or `Per
 
 :::
 
-The model defines the rules; **recorded data** contains the individual letters, transcriptions, annotations, and people. The [specification](/specification) provides the exact definitions, file formats, and validation rules; its [worked example](/specification/example) shows a complete small model with data.
+The model defines the rules, and **recorded data** contains the individual letters, transcriptions, annotations, and people. The [specification](/specification) provides the exact definitions, file formats, and validation rules. Its [worked example](/specification/example) shows a complete small model with data.
 
 ## Working with Existing Standards
 
@@ -84,4 +84,4 @@ A paragraph or table can remain encoded within a document. A separate node is us
 
 Use [Nori](/tools/nori) to define a project model visually. The [specification](/specification) describes the files that tools exchange and how RAMEN Core validates them.
 
-[Why RAMEN?](/concepts/why-ramen) explains the modelling decisions; [Related Standards](/concepts/related-standards) describes the connections to existing approaches.
+[Why RAMEN?](/concepts/why-ramen) explains the modelling decisions, and [Related Standards](/concepts/related-standards) the connections to existing approaches.

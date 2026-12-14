@@ -26,7 +26,7 @@ Auf dieser Seite geht ein kleines Projekt den ganzen Weg vom Modell bis zu gepr�
   minWidth={600}
 />
 
-Beide Dateien kannst du herunterladen: das <a href="/downloads/letters-project.json">Projektmodell</a> und die <a href="/downloads/letters-instances.json">erfassten Daten</a>. Sie bestehen die Prüfung ohne Fehler.
+Du kannst beide Dateien herunterladen, das <a href="/downloads/letters-project.json">Projektmodell</a> und die <a href="/downloads/letters-instances.json">erfassten Daten</a>. Sie bestehen die Prüfung ohne Fehler.
 
 ## Das Projektmodell \{#the-project-model}
 
@@ -100,8 +100,8 @@ Jede Beziehung verfeinert eine der Beziehungen von RAMEN und nennt einen Quellty
 
 Jedes Ende hat seine eigene Anzahl. Sie sagt, wie viele Datensätze an diesem Ende zu einem Datensatz am anderen Ende gehören:
 
-- `to.bounds` ist `1..1`: Ein Text gehört zu genau einem Brief.
-- `from.bounds` ist `0..*`: Ein Brief kann beliebig viele Texte haben. `-1` als Obergrenze heißt: kein Maximum.
+- `to.bounds` ist `1..1`, ein Text gehört also zu genau einem Brief.
+- `from.bounds` ist `0..*`, ein Brief kann also beliebig viele Texte haben. `-1` als Obergrenze bedeutet, dass es kein Maximum gibt.
 
 Die beiden anderen Beziehungen erlauben, dass Texte Annotationen haben und Annotationen auf Personen verweisen. Für beide gilt die Standardanzahl `0..*`.
 

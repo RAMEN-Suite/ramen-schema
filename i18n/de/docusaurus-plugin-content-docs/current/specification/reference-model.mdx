@@ -12,12 +12,12 @@ Das Referenzmodell legt die gemeinsamen Knotentypen und Beziehungen fest, auf de
 
 ## Basistypen \{#base-node-types}
 
-| Typ          | Wofür                                                             | Beispiel für einen Projekttyp   |
-| ------------ | ----------------------------------------------------------------- | ------------------------------- |
-| `Collection` | Ordnet Inhalte und andere Sammlungen.                             | `Letter`                        |
-| `Content`    | Enthält Material wie Text oder ein Bild oder verweist darauf.     | `Text`                          |
-| `Annotation` | Beschreibt, deutet oder verknüpft ein Objekt.                     | Der gemeinsame Typ `Annotation` |
-| `Entity`     | Steht für eine Person, einen Ort oder etwas anderes Bestimmbares. | `Person`                        |
+| Typ          | Aufgabe                                                         | Beispiel für einen Projekttyp   |
+| ------------ | --------------------------------------------------------------- | ------------------------------- |
+| `Collection` | Ordnet Inhalte und andere Sammlungen.                           | `Letter`                        |
+| `Content`    | Enthält Material wie Text oder ein Bild oder verweist darauf.   | `Text`                          |
+| `Annotation` | Beschreibt, deutet oder verknüpft ein Objekt.                   | Der gemeinsame Typ `Annotation` |
+| `Entity`     | Steht für eine Person, einen Ort oder einen anderen Gegenstand. | `Person`                        |
 
 ### Geerbte Eigenschaften \{#inherited-properties}
 
@@ -46,9 +46,9 @@ Alle vier Basistypen können über `HAS_ANNOTATION` Annotationen haben. Über `R
 
 ## Das Modell für ein Projekt verfeinern \{#refining-the-model-for-a-project}
 
-Durch **Verfeinerung** entsteht aus einem vorhandenen Typ ein speziellerer. Ein Projekt kann zum Beispiel `Letter` als Verfeinerung von `Collection` anlegen. `Letter` erbt dann alle Eigenschaften von `Collection` und kann eigene dazubekommen.
+Durch **Verfeinerung** entsteht aus einem vorhandenen Typ ein speziellerer. Ein Projekt kann zum Beispiel `Letter` als Verfeinerung von `Collection` anlegen. `Letter` erbt dann alle Eigenschaften von `Collection` und lässt sich um eigene ergänzen.
 
-Ein Projekt kann einen Basistyp aber auch unverändert verwenden. Bei `Annotation` ist das üblich: Das Projekt legt dann für jede Art von Annotation eine **Annotationsform** an. Sie bestimmt, welche zusätzlichen Eigenschaften und welche Beziehungen diese Art von Annotation haben darf.
+Ein Projekt kann einen Basistyp aber auch unverändert verwenden. Bei `Annotation` ist das sogar üblich. Das Projekt legt dann für jede Art von Annotation eine **Annotationsform** an. Sie bestimmt, welche zusätzlichen Eigenschaften und welche Beziehungen diese Art von Annotation haben darf.
 
 So kann ein Projekt etwa eine Form `person` für Namen im Text anlegen und verlangen, dass jede dieser Annotationen auf genau eine `Person` verweist. Siehe die [Beispiele zu Inhaltsannotationen](/concepts/content).
 
@@ -66,11 +66,11 @@ Eigenschaften beschreiben einzelne Objekte. Für jede Eigenschaft wird festgeleg
 | Von Tools vergeben   | `isReadOnly`  | Ein Tool erzeugt oder berechnet den Wert, niemand gibt ihn von Hand ein. Standard: `false`.                                                     |
 | Regel                | `constraints` | Eine zusätzliche Bedingung, etwa ein Muster oder ein Datumsformat.                                                                              |
 
-Außerdem bringt das Referenzmodell einige Datentypen für Text mit fertigen Regeln mit: `UUID`, `Date` für Kalenderdaten wie `1898-12-19`, `DateTime` für Datum und Uhrzeit mit Zeitzone, `URI` für absolute URIs und `Email`. Projekte können sie direkt verwenden oder [eigene Datentypen](#project-data-types) anlegen.
+Außerdem bringt das Referenzmodell einige Datentypen für Text mit fertigen Regeln mit, nämlich `UUID`, `Date` für Kalenderdaten wie `1898-12-19`, `DateTime` für Datum und Uhrzeit mit Zeitzone, `URI` für absolute URIs und `Email`. Projekte können sie direkt verwenden oder [eigene Datentypen](#project-data-types) anlegen.
 
 Die Anzahl steht in `lowerBound` und `upperBound`. Ein Pflichtwert hat `1` und `1`, ein optionaler einzelner Wert `0` und `1`. Mit `-1` als Obergrenze gibt es kein Maximum, die Untergrenze gilt aber weiter.
 
-`isReadOnly` sagt, wer einen Wert liefert, nicht wie er geprüft wird. Ein Beispiel ist `uuid` in RAMEN: Das Tool erzeugt den Wert, wenn es einen Datensatz anlegt. Ein Tool kann einen Wert auch berechnen, etwa den Zeitpunkt der Erstellung oder der letzten Änderung. Wie es das tut, steht nicht im Modell. Geprüft werden solche Werte wie alle anderen. Ein Tool, das Datensätze anlegt, muss Pflichtwerte also selbst liefern können.
+`isReadOnly` sagt, wer einen Wert liefert, nicht wie er geprüft wird. Ein Beispiel ist `uuid` in RAMEN, das ein Tool beim Anlegen eines Datensatzes erzeugt. Ein Tool kann einen Wert auch berechnen, etwa den Zeitpunkt der Erstellung oder der letzten Änderung. Wie es das tut, steht nicht im Modell. Geprüft werden solche Werte wie alle anderen. Ein Tool, das Datensätze anlegt, muss Pflichtwerte also selbst liefern können.
 
 Regeln schränken ein, welche Werte eine Eigenschaft annimmt. Ein Projekt kann zum Beispiel verlangen, dass ein Titel nicht leer ist, dass eine Kennung einem Muster folgt oder dass ein Wert zwischen `0` und `1` liegt. Jede Regel hat eine Sprache (`language`) und einen Ausdruck (`expression`):
 
@@ -110,7 +110,7 @@ Ein Typ für Signaturen erlaubt zum Beispiel nur Werte wie `BR-0042`:
 }
 ```
 
-**Literale** zählen die erlaubten Werte eines Typs auf. Jedes Literal hat einen `name` und den Wert, der in den Daten steht: `literal` bei `String`, eine Zahl in `value` bei `Integer` oder `Float`. Fehlt `literal`, wird bei `String` der `name` gespeichert. Ein Wert in den Daten muss zu einem der Literale passen. Namen und Werte dürfen innerhalb eines Typs nur einmal vorkommen.
+**Literale** zählen die erlaubten Werte eines Typs auf. Jedes Literal hat einen `name` und einen Wert, der in den Daten steht. Bei `String` ist das `literal`, bei `Integer` oder `Float` eine Zahl in `value`. Fehlt `literal`, wird bei `String` der `name` gespeichert. Ein Wert in den Daten muss zu einem der Literale passen. Namen und Werte dürfen innerhalb eines Typs nur einmal vorkommen.
 
 ```json
 {
@@ -171,13 +171,13 @@ Ein gemeinsames Korrespondenzmodell kann zum Beispiel `Collection` zu `Letter` v
 
 Im Projektmodell steht, welche Knotentypen verbunden werden dürfen und wie oft. Diese Grenzen heißen **Kardinalitäten**. Ein Projekt kann zum Beispiel `Witness` als Verfeinerung von `Collection` anlegen und verlangen, dass jeder Textzeuge zu genau einem `Letter` gehört.
 
-Jedes Ende einer Beziehung hat seine eigene Anzahl. Sie sagt: „So viele Datensätze an diesem Ende gehören zu einem Datensatz am anderen Ende.“ Bei `Witness PART_OF Letter` zählt `to.bounds` die Briefe je Textzeuge, `from.bounds` die Textzeugen je Brief. Wenn jeder Textzeuge zu genau einem Brief gehört, kann ein Brief trotzdem beliebig viele Textzeugen haben.
+Jedes Ende einer Beziehung hat seine eigene Anzahl. Sie gibt an, wie viele Datensätze an diesem Ende zu einem Datensatz am anderen Ende gehören. Bei `Witness PART_OF Letter` zählt `to.bounds` die Briefe je Textzeuge, `from.bounds` die Textzeugen je Brief. Wenn jeder Textzeuge zu genau einem Brief gehört, kann ein Brief trotzdem beliebig viele Textzeugen haben.
 
 <Figure
   id="fig:relationship-bounds"
   number="2"
   src="/images/specification/relationship-bounds.svg"
-  alt="Witness PART_OF Letter. from.bounds 0..* zählt Textzeugen je Brief; to.bounds 1..1 zählt Briefe je Textzeuge."
+  alt="Witness PART_OF Letter. from.bounds 0..* zählt die Textzeugen je Brief, to.bounds 1..1 die Briefe je Textzeuge."
   caption="Nach dieser Regel gehört jeder Textzeuge zu genau einem Brief. Ein Brief kann keinen, einen oder mehrere Textzeugen haben."
   width={700}
   minWidth={600}
@@ -189,8 +189,8 @@ Geerbte Beziehungen lassen sich weiter verfeinern und ihre Anzahl enger fassen. 
 
 `PART_OF` sagt nur, was dazugehört, nicht in welcher Reihenfolge. Braucht ein Projekt eine Reihenfolge, hängt es eine Annotation an die Sammlung und legt dafür passende Eigenschaften an. Zwei Wege sind üblich:
 
-- **Eine Liste:** Eine Annotation verweist auf alle Mitglieder und speichert deren Datensatz-IDs in einer Eigenschaft `sequence`, zum Beispiel `["witness-record-a1", "witness-record-b1"]`.
-- **Eine Position je Mitglied:** Für jedes Mitglied gibt es eine Annotation, die darauf verweist und eine Zahl in `position` speichert, etwa `1` oder `2`.
+- Bei einer Liste verweist eine Annotation auf alle Mitglieder und speichert deren Datensatz-IDs in einer Eigenschaft `sequence`, zum Beispiel `["witness-record-a1", "witness-record-b1"]`.
+- Bei einer Position je Mitglied verweist für jedes Mitglied eine eigene Annotation auf dieses und speichert eine Zahl in `position`, etwa `1` oder `2`.
 
 Die Reihenfolge gilt nur für diese Sammlung. In einer anderen Sammlung kann dasselbe Objekt an anderer Stelle stehen. `sequence`, `position` oder eine Eigenschaft `sort` haben in RAMEN keine feste Bedeutung. Tools werten sie aus und prüfen je nach Projekt, ob alle Mitglieder dazugehören, ob Positionen doppelt vorkommen oder ob Einträge fehlen.
 

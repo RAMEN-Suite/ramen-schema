@@ -48,7 +48,7 @@ Die Modellprüfung prüft das Modell selbst. Erfasste Daten werden später gegen
 
 Die RAMEN-Datei enthält dein Modell zusammen mit dem RAMEN-Referenzmodell, auf dem es aufbaut, sodass andere Tools sie für sich allein laden können. Sie folgt dem [RAMEN-Dateischema](/specification/json-schemas). Der Export dient außerdem als Sicherung des Projekts, das in deinem Browser liegt.
 
-Vor dem Speichern vergleicht Nori jede Ebene mit ihrem letzten Export und listet die Änderungen auf. Unter **Versionen** schlägt Nori für jede Ebene eine neue Version vor: eine neue Hauptversion, wenn Änderungen nicht abwärtskompatibel sind, eine neue Nebenversion bei Ergänzungen und eine neue Patch-Version bei redaktionellen Änderungen. Du kannst auch selbst eine höhere Version eintragen. Unter **Letzte Exporte** liegen deine letzten Exporte zum Herunterladen oder Wiederherstellen bereit. Wie Änderungen eingestuft werden, steht unter [Projektmodelle versionieren](/specification/validation#versioning-project-models).
+Vor dem Speichern vergleicht Nori jede Ebene mit ihrem letzten Export und listet die Änderungen auf. Unter **Versionen** schlägt Nori für jede Ebene eine neue Version vor. Nicht abwärtskompatible Änderungen erhöhen die Hauptversion, Ergänzungen die Nebenversion und redaktionelle Änderungen die Patch-Version. Du kannst auch selbst eine höhere Version eintragen. Unter **Letzte Exporte** liegen deine letzten Exporte zum Herunterladen oder Wiederherstellen bereit. Wie Änderungen eingestuft werden, steht unter [Projektmodelle versionieren](/specification/validation#versioning-project-models).
 
 ## Das Aussehen des Graphen ändern \{#change-the-look-of-the-graph}
 
@@ -58,7 +58,7 @@ Vor dem Speichern vergleicht Nori jede Ebene mit ihrem letzten Export und listet
   width={400}
 />
 
-**Knotenfarben** (<kbd>C</kbd>) legt eine Farbe pro Basistyp fest; deine Verfeinerungen übernehmen sie. Die Farben gelten im Graphen und in exportierten Bildern, etwa für eine Projektbeschreibung.
+**Knotenfarben** (<kbd>C</kbd>) legt eine Farbe pro Basistyp fest, die deine Verfeinerungen übernehmen. Die Farben gelten im Graphen und in exportierten Bildern, etwa für eine Projektbeschreibung.
 
 ## Teilen und weiterarbeiten \{#share-and-continue}
 

@@ -8,7 +8,7 @@ import Figure from '@site/src/components/Figure';
 
 # Capturing Content
 
-A `Content` node stores or references material such as a transcription, an image, or an encoded document. Collections organise this material; annotations add structure, interpretation, or commentary.
+A `Content` node stores or references material such as a transcription, an image, or an encoded document. Collections organise this material, and annotations add structure, interpretation, or commentary.
 
 For example, a transcription can belong to a witness through `PART_OF`. An annotation attached through `HAS_ANNOTATION` can mark a name or comment on a passage.
 
@@ -23,7 +23,7 @@ For example, a transcription can belong to a witness through `PART_OF`. An annot
 
 ## Choosing Content Properties
 
-Projects can refine `Content` into types such as `Text` or `Image`. They define the properties that store or reference the material. These names and properties are project choices; RAMEN does not prescribe them.
+Projects can refine `Content` into types such as `Text` or `Image`. They define the properties that store or reference the material. The project chooses these names and properties. RAMEN does not prescribe them.
 
 | Example type | Example property | What it holds                    |
 | ------------ | ---------------- | -------------------------------- |
@@ -40,11 +40,11 @@ Agree on these properties with the tools that will capture and display the conte
 
 `HAS_ANNOTATION` attaches an annotation to an object. An optional **selector** identifies the passage or region it describes. Without a selector, the annotation describes the whole object.
 
-The text and image examples first show **where** an annotation applies. Their property excerpts omit identifiers and the annotation's own `type`. Complete records still require a project-declared annotation type. A selector's `type` specifies how a passage or region is located; it does not classify the annotation.
+The text and image examples first show **where** an annotation applies. Their property excerpts omit identifiers and the annotation's own `type`. Complete records still require a project-declared annotation type. A selector's `type` only says how a passage or region is located. It does not classify the annotation.
 
 ### Capturing Plain Text
 
-A `TextPositionSelector` identifies a text range by its `start` and `end` positions. Counting starts at zero; the end position is excluded. In “plain text”, positions `0` to `5` select “plain”.
+A `TextPositionSelector` identifies a text range by its `start` and `end` positions. Counting starts at zero, and the end position is excluded. In “plain text”, positions `0` to `5` select “plain”.
 
 <Figure
   id="fig:capturing-text"
@@ -55,9 +55,9 @@ A `TextPositionSelector` identifies a text range by its `start` and `end` positi
   width={700}
 />
 
-:::note[For tool developers: counting positions]
+:::note[Counting positions]
 
-The W3C Web Annotation Data Model counts text positions in Unicode codepoints, not UTF-16 code units or displayed graphemes. It uses extracted text with markup removed and character entities resolved; selections should respect grapheme boundaries.
+The W3C Web Annotation Data Model counts text positions in Unicode codepoints, not UTF-16 code units or displayed graphemes. It uses extracted text with markup removed and character entities resolved. Selections should respect grapheme boundaries.
 
 For exchange, tools also need to agree on the exact text, Unicode normalisation, and treatment of whitespace and line endings. Core stores the selector but does not enforce these conventions or normalise the content. The ASCII examples here give the same offsets under these different counting methods.
 
@@ -67,7 +67,7 @@ Several annotations can describe the same or overlapping passages. Paragraphs, q
 
 ### Capturing Images
 
-An image annotation can identify a region with a `FragmentSelector`. The value `xywh=50,40,120,90` describes a rectangle: `x` and `y` locate its top-left corner, and `w` and `h` give its width and height, in pixels.
+An image annotation can identify a region with a `FragmentSelector`. The value `xywh=50,40,120,90` describes a rectangle. `x` and `y` locate its top-left corner, and `w` and `h` give its width and height, in pixels.
 
 <Figure
   id="fig:capturing-image"
@@ -78,20 +78,20 @@ An image annotation can identify a region with a `FragmentSelector`. The value `
   width={700}
 />
 
-For this fragment syntax, W3C recommends `conformsTo: "http://www.w3.org/TR/media-frags/"` in the selector object; the illustration includes it. This value identifies the Media Fragments syntax. Core preserves the field but does not require or interpret it.
+For this fragment syntax, W3C recommends `conformsTo: "http://www.w3.org/TR/media-frags/"` in the selector object, as the illustration shows. This value identifies the Media Fragments syntax. Core preserves the field but does not require or interpret it.
 
-RAMEN takes these selectors from the W3C Web Annotation Data Model. Core only checks that a selector declares a `type`. The tool interprets the remaining fields and checks whether a selection fits the content; see [Annotation shapes and selectors](/specification/reference-model#annotation-shapes-and-selectors).
+RAMEN takes these selectors from the W3C Web Annotation Data Model. Core only checks that a selector declares a `type`. The tool interprets the remaining fields and checks whether a selection fits the content. See [Annotation shapes and selectors](/specification/reference-model#annotation-shapes-and-selectors).
 
 ## Typing Content Annotations
 
-An annotation's `type` describes the kind of editorial annotation. A project can use a name such as `person` for the occurrence of a personal name. This remains an `Annotation` node; it does not require a separate node type for each kind of annotation.
+An annotation's `type` describes the kind of editorial annotation. A project can use a name such as `person` for the occurrence of a personal name. The node stays an `Annotation`. Each kind of annotation does not need its own node type.
 
 <Figure
   id="fig:typed-annotation"
   number="4"
   src="/images/concepts/example-typed-annotation.svg"
   alt="The shared Annotation node has type person. Its nested selector has type TextPositionSelector and selects Gaius at positions 0 to 5."
-  caption="person is the annotation type; TextPositionSelector is the selector type. They serve different purposes."
+  caption="person is the annotation type, TextPositionSelector the selector type. They serve different purposes."
   width={700}
 />
 
@@ -106,7 +106,7 @@ An annotation can also refer to another editorial object. For example, a `person
   number="5"
   src="/images/concepts/example-content-refers-entity.svg"
   alt="A person annotation selects Gaius in Gaius has … and REFERS_TO a Person entity labelled Gaius van B."
-  caption="The text contains the written name; the annotation marks its occurrence; the entity represents the person."
+  caption="The text contains the written name, the annotation marks where it occurs, and the entity represents the person."
   width={700}
 />
 
@@ -118,7 +118,7 @@ See the [reference model](/specification/reference-model#annotation-shapes-and-s
 
 Changing a transcription can move or remove the passage an annotation selects. For example, inserting text before “Gaius” makes the old `0–5` selector point somewhere else. The W3C model names this limitation of position selectors as well.
 
-Tools need to retain the text revision used by each annotation. They can keep immutable content records or use a separate revision store. When text is edited in place, selectors need to be recalculated and checked; ambiguous matches need editorial review. A project can record the selected quote and its context to help locate a passage again.
+Tools need to retain the text revision used by each annotation. They can keep immutable content records or use a separate revision store. When text is edited in place, selectors need to be recalculated and checked. Ambiguous matches need editorial review. A project can record the selected quote and its context to help locate a passage again.
 
 RAMEN's reference model and Core do not provide a data revision store or automatic selector migration. A valid selector object alone does not establish that it still points to the intended passage.
 
@@ -128,7 +128,7 @@ The following approaches are modelling options. Projects choose what to keep in 
 
 ### Using TEI/XML and RAMEN
 
-A project can reference an existing TEI/XML document and keep its encoding. Alternatively, it can extract text and map selected markup to annotations. The following example maps an `rs` element with `type="person"` and a `ref="#hevelius"` reference to an annotation of type `person` and a person entity. The TEI value `person` becomes the annotation type used in the examples above. The fragment reference points to a person entry with `xml:id="hevelius"` elsewhere in the TEI document; that entry is not shown here.
+A project can reference an existing TEI/XML document and keep its encoding. Alternatively, it can extract text and map selected markup to annotations. The following example maps an `rs` element with `type="person"` and a `ref="#hevelius"` reference to an annotation of type `person` and a person entity. The TEI value `person` becomes the annotation type used in the examples above. The fragment reference points to a person entry with `xml:id="hevelius"` elsewhere in the TEI document, which is not shown here.
 
 <Figure
   id="fig:tei-convert"
@@ -140,7 +140,7 @@ A project can reference an existing TEI/XML document and keep its encoding. Alte
   minWidth={600}
 />
 
-Keeping text and annotation separate follows the general principle of standoff markup ([cf. Palladino et al. 2020](https://ceur-ws.org/Vol-3110/paper8.pdf)). TEI element names or attribute values can provide a vocabulary for annotations; each project still defines its shapes and mapping rules. The example shows selected markup, rather than a complete TEI conversion.
+Keeping text and annotation separate follows the general principle of standoff markup ([cf. Palladino et al. 2020](https://ceur-ws.org/Vol-3110/paper8.pdf)). TEI element names or attribute values can provide a vocabulary for annotations. Each project still defines its own shapes and mapping rules. The example shows selected markup, rather than a complete TEI conversion.
 
 ### Graph-Serialised Text with ATAG
 
@@ -156,4 +156,4 @@ Some projects need to address individual characters or tokens. _Applied Text as 
   minWidth={600}
 />
 
-The RAMEN `Content` node provides access to the text. ATAG describes its internal structure. In this pattern, the character nodes and `STANDOFF_START` and `STANDOFF_END` links are managed by the tool and excluded from the instance graph passed to RAMEN Core. Core validates the RAMEN objects and their declared relationships; the tool checks the ATAG chain and its anchors separately.
+The RAMEN `Content` node provides access to the text. ATAG describes its internal structure. In this pattern, the character nodes and `STANDOFF_START` and `STANDOFF_END` links are managed by the tool and excluded from the instance graph passed to RAMEN Core. Core validates the RAMEN objects and their declared relationships, while the tool checks the ATAG chain and its anchors separately.

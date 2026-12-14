@@ -30,7 +30,7 @@ The base types provide these properties. Project types inherit them and can add 
 | `type`     | `Annotation`              | One name selecting a project-declared annotation shape.          |
 | `selector` | `Annotation`              | An optional object identifying the annotated part of the object. |
 
-Projects define content properties such as `text` or `url`; the base `Content` type does not prescribe them.
+Projects define content properties such as `text` or `url`. The base `Content` type does not prescribe them.
 
 ## Relationships
 
@@ -42,7 +42,7 @@ Relationship direction matters. Read each example from the source on the left to
 | `HAS_ANNOTATION` | Attaches an annotation to an object.                | A `Text` has an `Annotation`.         |
 | `REFERS_TO`      | Connects an annotation to the object it refers to.  | An `Annotation` refers to a `Person`. |
 
-All four base types can have annotations through `HAS_ANNOTATION`. An annotation can `REFERS_TO` a collection, content item, or entity. A project explicitly declares which relationships its types may use: each project relationship refines one of these three and names a source type and a target type.
+All four base types can have annotations through `HAS_ANNOTATION`. An annotation can `REFERS_TO` a collection, content item, or entity. A project explicitly declares which relationships its types may use. Each project relationship refines one of these three and names a source type and a target type.
 
 ## Refining the model for a project
 
@@ -63,14 +63,14 @@ Properties describe individual objects. A property definition specifies its name
 | Key               | `isKey`       | A required, single value that uniquely identifies a record within the declaring type and its refinements in the validated graph. |
 | Unique values     | `isUnique`    | The values of a multi-valued property must not repeat within one record. Default: `true`.                                        |
 | Ordered values    | `isOrdered`   | The order of several values carries meaning. Validation does not check an order. Default: `true`.                                |
-| Assigned by tools | `isReadOnly`  | Tools generate or compute the value; people do not enter it. Default: `false`.                                                   |
+| Assigned by tools | `isReadOnly`  | Tools generate or compute the value. People do not enter it. Default: `false`.                                                   |
 | Constraint        | `constraints` | An additional rule, such as a pattern or a date format.                                                                          |
 
-The reference model also provides string-based data types with predefined constraints: `UUID`, `Date` for calendar dates such as `1898-12-19`, `DateTime` for dates and times with a timezone, `URI` for absolute URIs, and `Email`. Projects can use these types without declaring them again, or declare [their own](#project-data-types).
+The reference model also provides string-based data types with predefined constraints. These are `UUID`, `Date` for calendar dates such as `1898-12-19`, `DateTime` for dates and times with a timezone, `URI` for absolute URIs, and `Email`. Projects can use these types without declaring them again, or declare [their own](#project-data-types).
 
-Bounds are written as `lowerBound` and `upperBound`. A required single value uses `1` and `1`; an optional single value uses `0` and `1`. An upper bound of `-1` sets no maximum; the lower bound still applies.
+Bounds are written as `lowerBound` and `upperBound`. A required single value uses `1` and `1`, an optional single value `0` and `1`. An upper bound of `-1` sets no maximum, but the lower bound still applies.
 
-`isReadOnly` states who supplies a value, not how it is checked. RAMEN's `uuid` is an example: a tool generates it when it creates a record. A tool can also compute a value, such as a creation or modification time. The model does not record how a value is computed. Validation checks these values like any other, so a tool that creates records must be able to supply the required ones.
+`isReadOnly` states who supplies a value, not how it is checked. RAMEN's `uuid` is an example, which a tool generates when it creates a record. A tool can also compute a value, such as a creation or modification time. The model does not record how a value is computed. Validation checks these values like any other, so a tool that creates records must be able to supply the required ones.
 
 Constraints restrict the values a property accepts. For example, a project can require a non-empty title, an identifier matching a pattern, or a score between `0` and `1`. Each constraint names a rule `language` and an `expression`:
 
@@ -80,7 +80,7 @@ Constraints restrict the values a property accepts. For example, a project can r
 | `regex`       | A regular expression tested against a string value.    | `"\\S"` requires at least one non-space character. |
 | `json-schema` | A JSON Schema object applied to the value.             | `{ "minimum": 0, "maximum": 1 }` limits a score.   |
 
-A regular expression matches anywhere in the value unless it is anchored with `^` and `$`; `^[A-Z]{2}[0-9]+$` therefore checks the whole value. A constraint can also carry a `message` shown when the rule fails and a `severity`. The default severity `error` makes validation fail; `warn` and `info` report the finding without failing.
+A regular expression matches anywhere in the value unless it is anchored with `^` and `$`. `^[A-Z]{2}[0-9]+$` therefore checks the whole value. A constraint can also carry a `message` shown when the rule fails and a `severity`. The default severity `error` makes validation fail. `warn` and `info` only report the finding.
 
 ```json
 {
@@ -110,7 +110,7 @@ A shelfmark type, for example, accepts only values such as `BR-0042`:
 }
 ```
 
-**Literals** list the permitted values of a type. Each literal has a `name` and the value stored in the data: `literal` for a `String` type, or a numeric `value` for an `Integer` or `Float` type. Without `literal`, a `String` literal stores its `name`. A recorded value must match one of the literals; names and stored values must be unique within the type.
+**Literals** list the permitted values of a type. Each literal has a `name` and the value stored in the data. That is `literal` for a `String` type and a numeric `value` for an `Integer` or `Float` type. Without `literal`, a `String` literal stores its `name`. A recorded value must match one of the literals. Names and stored values must be unique within the type.
 
 ```json
 {
@@ -141,7 +141,7 @@ A **selector** identifies a part of the annotated object, such as a passage in a
   number="1"
   src="/images/specification/annotation-reference.svg"
   alt="Text contains Gaius wrote, with Gaius selected. HAS_ANNOTATION connects the text to a person annotation with a TextPositionSelector from 0 to 5. REFERS_TO connects the annotation to the Person Gaius van B."
-  caption="The selector locates the name in the text; the reference identifies the person."
+  caption="The selector locates the name in the text, and the reference identifies the person."
   width={700}
   minWidth={600}
 />
@@ -159,7 +159,7 @@ Projects can use other selector types if their tools support them.
 
 The `ext` objects in model and annotation-shape definitions hold metadata such as tool settings or mappings to external vocabularies. For example, a project can document how its [provenance properties](/concepts/related-standards#provenance) correspond to W3C lifecycle terms. Tools should identify their own entries to avoid naming conflicts.
 
-Core preserves `ext` without assigning it model semantics. An extension does not declare instance properties or add validation rules. Properties that belong to validated data must be declared in the model or annotation shape. Tool metadata stored separately from that data remains the tool's responsibility; an underscore prefix does not exempt a property from validation.
+Core preserves `ext` without assigning it model semantics. An extension does not declare instance properties or add validation rules. Properties that belong to validated data must be declared in the model or annotation shape. Tool metadata stored separately from that data remains the tool's responsibility. An underscore prefix does not exempt a property from validation.
 
 ## Model levels
 
@@ -177,7 +177,7 @@ Each end of a relationship has its own bounds. Read the bounds at one end as “
   id="fig:relationship-bounds"
   number="2"
   src="/images/specification/relationship-bounds.svg"
-  alt="Witness PART_OF Letter. from.bounds 0..* counts witnesses per letter; to.bounds 1..1 counts letters per witness."
+  alt="Witness PART_OF Letter. from.bounds 0..* counts witnesses per letter, and to.bounds 1..1 counts letters per witness."
   caption="In this project rule, each witness belongs to exactly one letter. A letter can have zero or more witnesses."
   width={700}
   minWidth={600}
@@ -189,10 +189,10 @@ Inherited relationship definitions can be refined and their bounds narrowed. See
 
 `PART_OF` records membership, not sequence. To record an order, a project attaches an ordering annotation to the collection and declares the properties it needs. Two patterns are common:
 
-- **One list:** the annotation refers to all members and stores their record IDs in a declared `sequence` property, for example `["witness-record-a1", "witness-record-b1"]`.
-- **One position per member:** one annotation per member refers to that member and stores a declared numeric `position`, such as `1` or `2`.
+- In one list, the annotation refers to all members and stores their record IDs in a declared `sequence` property, for example `["witness-record-a1", "witness-record-b1"]`.
+- With one position per member, one annotation per member refers to that member and stores a declared numeric `position`, such as `1` or `2`.
 
-The order belongs to that collection; the same object can have a different position elsewhere. RAMEN assigns no built-in meaning to `sequence`, `position`, or a property called `sort`. Tools interpret these values and check membership, duplicate positions, and missing entries as the project requires.
+The order belongs to that collection, so the same object can have a different position elsewhere. RAMEN assigns no built-in meaning to `sequence`, `position`, or a property called `sort`. Tools interpret these values and check membership, duplicate positions, and missing entries as the project requires.
 
 A tool can also keep a `NEXT` chain between members internally. `NEXT` is not a RAMEN relationship, so such links stay outside the data passed to Core, and the tool checks the chain for cycles, branches, or missing members itself. For exchange as RAMEN data, use a declared ordering annotation.
 

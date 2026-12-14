@@ -8,9 +8,9 @@ import Figure from '@site/src/components/Figure';
 
 # Wissen modellieren
 
-Zu den Quellen eines Projekts gehören Personen, Orte, Werke und Ereignisse. RAMEN stellt sie als **Entitäten** dar. Annotationen halten fest, was über sie gesagt wird, und verbinden sie mit Inhalten, Sammlungen oder anderen Entitäten.
+Zu den Quellen eines Projekts gehören Personen, Orte, Werke und Ereignisse. RAMEN stellt sie als **Entitäten** dar. Annotationen halten fest, was über sie ausgesagt wird, und verbinden sie mit Inhalten, Sammlungen oder anderen Entitäten.
 
-Eine Namensannotation kann zum Beispiel eine Textstelle mit einer Person verbinden. Eine andere Annotation kann festhalten, dass zwei Personen verwandt sind, mit Quellenangabe oder dem Hinweis, dass die Angabe unsicher ist.
+Eine Namensannotation kann zum Beispiel eine Textstelle mit einer Person verbinden. Eine andere Annotation kann festhalten, dass zwei Personen miteinander verwandt sind, und dazu eine Quelle nennen oder die Angabe als unsicher kennzeichnen.
 
 <Figure
   id="fig:knowledge"
@@ -24,36 +24,36 @@ Eine Namensannotation kann zum Beispiel eine Textstelle mit einer Person verbind
 
 ## Entitäten und ihre Eigenschaften \{#entities-and-their-properties}
 
-Ein Projekt kann `Entity` zu Typen wie `Person`, `Place`, `Work` oder `Event` verfeinern. Jede Entität hat ein `label` und eine `uuid`, beides von RAMEN geerbt. Weitere Eigenschaften wie Lebensdaten, Beschreibungen oder externe Kennungen ergänzt das Projekt.
+Ein Projekt kann `Entity` zu Typen wie `Person`, `Place`, `Work` oder `Event` verfeinern. Jede Entität erbt von RAMEN ein `label` und eine `uuid`. Weitere Eigenschaften wie Lebensdaten, Beschreibungen oder externe Kennungen ergänzt das Projekt.
 
-Eine Person kann mit vielen Stellen verknüpft sein, an denen ihr Name vorkommt. Der Name bleibt so im Quellentext stehen, wie er geschrieben ist. Die Entität steht für die Person, die das Projekt dahinter erkannt hat. Siehe das [Beispiel zu Inhaltsannotationen](/concepts/content#linking-content-annotations).
+Eine Person kann mit vielen Stellen verknüpft sein, an denen ihr Name vorkommt. Der Name bleibt im Quellentext so stehen, wie er geschrieben ist, und die Entität steht für die Person, die das Projekt dahinter erkannt hat. Siehe das [Beispiel zu Inhaltsannotationen](/concepts/content#linking-content-annotations).
 
 ## Aussagen und Verweise \{#statements-and-references}
 
-`HAS_ANNOTATION` hängt eine Aussage an das Objekt, um das es geht. `REFERS_TO` verbindet die Annotation mit dem Objekt, auf das sie sich bezieht. Das kann eine Entität, ein Inhalt oder eine Sammlung sein.
+`HAS_ANNOTATION` hängt eine Aussage an das Objekt, das sie beschreibt. `REFERS_TO` verbindet die Annotation mit dem Objekt, auf das sie sich bezieht, sei es eine Entität, ein Inhalt oder eine Sammlung.
 
-Für Beziehungen zwischen Personen kann ein Projekt zum Beispiel `Annotation` zu `Kinship` verfeinern und eine Annotationsform `spouseOf` festlegen. Die Annotation hängt dann an der einen Person und verweist auf die andere.
+Für Beziehungen zwischen Personen kann ein Projekt zum Beispiel `Annotation` zu `Kinship` verfeinern und eine Annotationsform `spouseOf` anlegen. Die Annotation hängt dann an der einen Person und verweist auf die andere.
 
 <Figure
   id="fig:knowledge-entity-connection"
   number="2"
   src="/images/concepts/example-entity-refers-entity.svg"
   alt="Die Person Antje Brons HAS_ANNOTATION eine Kinship-Annotation vom Typ spouseOf, die per REFERS_TO auf die Person Ysaak Brons verweist."
-  caption="Eine Beziehung zwischen zwei Personen als Annotation. Kinship verfeinert Annotation, spouseOf bestimmt die Annotationsform."
+  caption="Eine Beziehung zwischen zwei Personen als Annotation. Kinship verfeinert Annotation, und spouseOf bestimmt die Annotationsform."
   width={700}
 />
 
-Wenn das Projekt es vorsieht, kann die Aussage Eigenschaften wie Quelle, Datum oder Sicherheit haben. `Annotation` zu verfeinern ist dabei kein Muss: Die Form `spouseOf` lässt sich auch direkt am gemeinsamen Typ festlegen.
+Sieht das Projekt es vor, kann die Aussage Eigenschaften wie Quelle, Datum oder Grad der Sicherheit haben. `Annotation` zu verfeinern ist dabei nicht nötig, denn die Form `spouseOf` lässt sich auch direkt am gemeinsamen Typ anlegen.
 
 ### Symmetrische Beziehungen \{#symmetric-relationships}
 
-Im Graphen gibt es immer eine Person, an der die Annotation hängt, und eine, auf die sie verweist. Das gilt auch für Beziehungen wie `spouseOf`, die eigentlich in beide Richtungen gelten. Dass sie symmetrisch gemeint sind, müssen Projekt und Tools selbst festlegen. Wer alle Ehepartner einer Person sucht, muss also die Annotationen an dieser Person und die Annotationen, die auf sie verweisen, berücksichtigen. Core legt die Gegenrichtung nicht automatisch an.
+Im Graphen gibt es immer eine Person, an der die Annotation hängt, und eine, auf die sie verweist. Das gilt auch für Beziehungen wie `spouseOf`, die eigentlich in beide Richtungen gelten. Dass sie symmetrisch gemeint sind, müssen Projekt und Tools selbst festlegen. Wer alle Ehepartner einer Person sucht, muss daher sowohl die Annotationen an dieser Person als auch die auf sie verweisenden Annotationen berücksichtigen. Core legt die Gegenrichtung nicht automatisch an.
 
 ### Aussagen kommentieren \{#commenting-on-statements}
 
-Annotationen können über `HAS_ANNOTATION` selbst annotiert werden. So kann ein Projekt eine Identifizierung kommentieren, Belege ergänzen oder eine andere Deutung festhalten, ohne die ursprüngliche Aussage zu verlieren.
+Annotationen können über `HAS_ANNOTATION` ihrerseits annotiert werden. So kann ein Projekt eine Identifizierung kommentieren, Belege ergänzen oder eine abweichende Deutung festhalten, ohne die ursprüngliche Aussage zu verlieren.
 
-Im folgenden Beispiel hat das Projekt eine Form `comment` mit einer Eigenschaft `text` festgelegt. Ein Kommentar fragt, welche Quelle die Aussage `spouseOf` belegt. Er hängt an der Aussage selbst. Behauptung und Rückfrage bleiben so getrennt.
+Im folgenden Beispiel hat das Projekt eine Form `comment` mit einer Eigenschaft `text` angelegt. Ein Kommentar fragt, welche Quelle die Aussage `spouseOf` belegt. Weil er an der Aussage selbst hängt, bleiben Behauptung und Rückfrage voneinander getrennt.
 
 <Figure
   id="fig:comment-on-statement"
@@ -65,12 +65,12 @@ Im folgenden Beispiel hat das Projekt eine Form `comment` mit einer Eigenschaft 
   minWidth={600}
 />
 
-Im Referenzmodell kann `HAS_ANNOTATION` auch zu Annotationen führen, `REFERS_TO` dagegen nur zu Inhalten, Sammlungen und Entitäten. Alle Verbindungen stehen im [Referenzmodell](/specification/reference-model#relationships).
+Im Referenzmodell kann `HAS_ANNOTATION` auch zu Annotationen führen, `REFERS_TO` dagegen nur zu Inhalten, Sammlungen und Entitäten. Alle Verbindungen beschreibt das [Referenzmodell](/specification/reference-model#relationships).
 
 ## Normdaten anbinden \{#connecting-authority-data}
 
-Eine Kennung oder URI aus einem Normdatendienst wie der GND oder Wikidata kann ein Projekt einfach als Eigenschaft der Entität speichern. Soll die Zuordnung als eigene Aussage sichtbar bleiben, etwa mit Belegen, hält das Projekt sie in einer Annotation fest.
+Eine Kennung oder URI aus einem Normdatendienst wie der GND oder Wikidata kann ein Projekt einfach als Eigenschaft der Entität speichern. Soll die Zuordnung als eigene Aussage mit Belegen sichtbar bleiben, hält das Projekt sie in einer Annotation fest.
 
-Die Kennung ist nur ein Verweis. Ob Tools die externen Datensätze abrufen oder abgleichen, hängt vom Tool ab. Wie sich getrennte Datenbanken verbinden lassen, zeigt [NAKAR](https://go.thm.de/nakar).
+Die Kennung ist dabei nur ein Verweis. Ob externe Datensätze abgerufen oder abgeglichen werden, hängt vom Tool ab. Wie sich getrennte Datenbanken verbinden lassen, zeigt [NAKAR](https://go.thm.de/nakar).
 
-Welche Aussagen und Eigenschaften erfasst werden können, legt das Projektmodell fest. Annotationsformen und Prüfung beschreibt die [Spezifikation](/specification). Mit [Nori](/tools/nori) legst du diese Regeln grafisch fest.
+Welche Aussagen und Eigenschaften erfasst werden können, legt das Projektmodell fest. Annotationsformen und Prüfung beschreibt die [Spezifikation](/specification), und mit [Nori](/tools/nori) legst du diese Regeln grafisch an.
