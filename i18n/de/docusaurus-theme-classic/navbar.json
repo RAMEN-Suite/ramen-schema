@@ -3,13 +3,13 @@
     "message": "RAMEN\nSCHEMA",
     "description": "The title in the navbar"
   },
-  "item.label.Specification": {
-    "message": "Spezifikation",
-    "description": "Navbar item with label Specification"
-  },
   "item.label.Concepts": {
     "message": "Konzepte",
     "description": "Navbar item with label Concepts"
+  },
+  "item.label.Specification": {
+    "message": "Spezifikation",
+    "description": "Navbar item with label Specification"
   },
   "item.label.Tools": {
     "message": "Tools",

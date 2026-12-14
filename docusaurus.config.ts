@@ -91,14 +91,14 @@ const config: Config = {
       },
       items: [
         {
-          to: '/specification',
-          position: 'right',
-          label: 'Specification',
-        },
-        {
           to: '/concepts',
           position: 'right',
           label: 'Concepts',
+        },
+        {
+          to: '/specification',
+          position: 'right',
+          label: 'Specification',
         },
         {
           to: '/tools',
